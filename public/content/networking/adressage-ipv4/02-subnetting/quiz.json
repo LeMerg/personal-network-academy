@@ -1,0 +1,129 @@
+{
+  "id": "net.adr.subnetting.quiz",
+  "title": "Quiz — Le subnetting",
+  "xp": 50,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "sub-q1",
+      "prompt": "Quel est le masque décimal correspondant à /26 ?",
+      "choices": [
+        { "id": "a", "text": "255.255.255.128" },
+        { "id": "b", "text": "255.255.255.192" },
+        { "id": "c", "text": "255.255.255.224" },
+        { "id": "d", "text": "255.255.192.0" }
+      ],
+      "correct": ["b"],
+      "explanation": "/26 = 24 bits (255.255.255) + 2 bits empruntés dans le 4ᵉ octet : 128 + 64 = 192. Donc 255.255.255.192.",
+      "skillIds": ["net.subnetting"]
+    },
+    {
+      "type": "mcq",
+      "id": "sub-q2",
+      "prompt": "Combien d'hôtes utilisables dans un sous-réseau /27 ?",
+      "choices": [
+        { "id": "a", "text": "32" },
+        { "id": "b", "text": "31" },
+        { "id": "c", "text": "30" },
+        { "id": "d", "text": "62" }
+      ],
+      "correct": ["c"],
+      "explanation": "/27 laisse 5 bits d'hôte : 2⁵ = 32 adresses, moins le réseau et le broadcast → 30 hôtes utilisables.",
+      "skillIds": ["net.subnetting"]
+    },
+    {
+      "type": "mcq",
+      "id": "sub-q3",
+      "prompt": "Quelle est l'adresse de réseau de 192.168.1.100/26 ?",
+      "choices": [
+        { "id": "a", "text": "192.168.1.0" },
+        { "id": "b", "text": "192.168.1.64" },
+        { "id": "c", "text": "192.168.1.96" },
+        { "id": "d", "text": "192.168.1.128" }
+      ],
+      "correct": ["b"],
+      "explanation": "Incrément de /26 : 256 − 192 = 64 → sous-réseaux .0, .64, .128, .192. Le plus grand multiple de 64 inférieur ou égal à 100 est 64 → réseau 192.168.1.64 (broadcast .127, plage .65–.126).",
+      "skillIds": ["net.subnetting"]
+    },
+    {
+      "type": "mcq",
+      "id": "sub-q4",
+      "prompt": "Quelle est l'adresse de broadcast du réseau 172.16.4.0/23 ?",
+      "choices": [
+        { "id": "a", "text": "172.16.4.255" },
+        { "id": "b", "text": "172.16.5.255" },
+        { "id": "c", "text": "172.16.7.255" },
+        { "id": "d", "text": "172.16.4.254" }
+      ],
+      "correct": ["b"],
+      "explanation": "/23 → masque 255.255.254.0, incrément 2 dans le 3ᵉ octet. Le réseau 172.16.4.0/23 couvre les 3ᵉ octets 4 et 5 ; le broadcast est la dernière adresse : 172.16.5.255. Piège classique : quand l'octet intéressant est le 3ᵉ, le 4ᵉ octet monte jusqu'à 255.",
+      "skillIds": ["net.subnetting"]
+    },
+    {
+      "type": "mcq",
+      "id": "sub-q5",
+      "prompt": "Il te faut un sous-réseau pour 500 postes. Quel masque choisis-tu (au plus juste) ?",
+      "choices": [
+        { "id": "a", "text": "/24" },
+        { "id": "b", "text": "/23" },
+        { "id": "c", "text": "/22" },
+        { "id": "d", "text": "/25" }
+      ],
+      "correct": ["b"],
+      "explanation": "/24 = 254 hôtes : insuffisant. /23 = 2⁹ − 2 = 510 hôtes : c'est le plus juste qui couvre 500. /22 (1022) fonctionnerait mais gaspille — sauf si tu veux de la marge de croissance, ce qui se défend en conception réelle.",
+      "skillIds": ["net.subnetting"]
+    },
+    {
+      "type": "mcq",
+      "id": "sub-q6",
+      "prompt": "Combien de sous-réseaux /26 peut-on créer dans un /24 ?",
+      "choices": [
+        { "id": "a", "text": "2" },
+        { "id": "b", "text": "4" },
+        { "id": "c", "text": "8" },
+        { "id": "d", "text": "64" }
+      ],
+      "correct": ["b"],
+      "explanation": "De /24 à /26 on emprunte 2 bits : 2² = 4 sous-réseaux (.0, .64, .128, .192), chacun avec 62 hôtes.",
+      "skillIds": ["net.subnetting"]
+    },
+    {
+      "type": "mcq",
+      "id": "sub-q7",
+      "prompt": "Dans quel réseau se trouve l'adresse 10.130.50.60/20 ?",
+      "choices": [
+        { "id": "a", "text": "10.130.50.0/20" },
+        { "id": "b", "text": "10.130.48.0/20" },
+        { "id": "c", "text": "10.130.32.0/20" },
+        { "id": "d", "text": "10.130.0.0/20" }
+      ],
+      "correct": ["b"],
+      "explanation": "/20 → masque 255.255.240.0 → incrément 16 dans le 3ᵉ octet : 0, 16, 32, 48, 64… Le 3ᵉ octet vaut 50, entre 48 et 64 → réseau 10.130.48.0/20 (broadcast 10.130.63.255). Le sous-réseau ne se lit jamais « à l'œil » : seul le calcul compte.",
+      "skillIds": ["net.subnetting"]
+    },
+    {
+      "type": "truefalse",
+      "id": "sub-q8",
+      "prompt": "Dans un sous-réseau classique, la première adresse (tous bits d'hôte à 0) et la dernière (tous à 1) sont attribuables à des machines.",
+      "answer": false,
+      "explanation": "Faux : la première est l'adresse de réseau, la dernière le broadcast — toutes deux réservées, d'où la formule 2ⁿ − 2. (Exception avancée : les liens point à point en /31, RFC 3021, où les 2 adresses sont utilisées — hors périmètre pour l'instant.)",
+      "skillIds": ["net.subnetting"]
+    },
+    {
+      "type": "truefalse",
+      "id": "sub-q9",
+      "prompt": "L'incrément d'un masque /28 est de 16, dans le dernier octet.",
+      "answer": true,
+      "explanation": "Vrai : /28 → 255.255.255.240 → 256 − 240 = 16. Les sous-réseaux /28 démarrent donc à .0, .16, .32, .48… avec 14 hôtes chacun.",
+      "skillIds": ["net.subnetting"]
+    },
+    {
+      "type": "open",
+      "id": "sub-q10",
+      "prompt": "Déroule ta méthode complète pour trouver le réseau, le broadcast et la plage utilisable de 172.19.100.200/21. Rédige chaque étape.",
+      "modelAnswer": "1) /21 → masque 255.255.248.0 : l'octet intéressant est le 3ᵉ. 2) Incrément = 256 − 248 = 8 → sous-réseaux dans le 3ᵉ octet : 0, 8, …, 96, 104… 3) Le 3ᵉ octet vaut 100, entre 96 et 104 → réseau = 172.19.96.0/21. 4) Sous-réseau suivant : 172.19.104.0 → broadcast = 172.19.103.255. Plage utilisable : 172.19.96.1 à 172.19.103.254, soit 2¹¹ − 2 = 2046 hôtes.",
+      "explanation": "Vérifie chaque étape : identification du 3ᵉ octet comme octet intéressant, incrément 8, multiple inférieur 96, broadcast = début du suivant − 1, et le 4ᵉ octet qui va de 0 à 255 puisqu'il est entièrement dans la partie hôte.",
+      "skillIds": ["net.subnetting"]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "net.adr.vlsm.quiz",
+  "title": "Quiz — VLSM et plan d'adressage",
+  "xp": 40,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "vlsm-q1",
+      "prompt": "Quel problème le VLSM résout-il ?",
+      "choices": [
+        { "id": "a", "text": "La lenteur du routage entre sous-réseaux" },
+        { "id": "b", "text": "Le gaspillage d'adresses quand tous les sous-réseaux ont la même taille" },
+        { "id": "c", "text": "L'impossibilité de faire du NAT sur des sous-réseaux" },
+        { "id": "d", "text": "Les conflits d'adresses MAC" }
+      ],
+      "correct": ["b"],
+      "explanation": "VLSM permet d'utiliser des masques différents dans un même plan : un /24 pour 250 postes, un /30 pour un lien routeur. Sans VLSM, tout serait taillé sur le plus gros besoin et l'espace serait gaspillé.",
+      "skillIds": ["net.subnetting"]
+    },
+    {
+      "type": "mcq",
+      "id": "vlsm-q2",
+      "prompt": "Dans quel ordre alloue-t-on les sous-réseaux en VLSM ?",
+      "choices": [
+        { "id": "a", "text": "Du plus petit besoin au plus grand" },
+        { "id": "b", "text": "Du plus grand besoin au plus petit" },
+        { "id": "c", "text": "Par ordre alphabétique des services" },
+        { "id": "d", "text": "L'ordre n'a aucune importance" }
+      ],
+      "correct": ["b"],
+      "explanation": "Toujours du plus grand au plus petit : un sous-réseau ne peut commencer que sur un multiple de sa propre taille. Placer les petits d'abord casse l'alignement des gros et crée des trous inutilisables.",
+      "skillIds": ["net.subnetting"]
+    },
+    {
+      "type": "mcq",
+      "id": "vlsm-q3",
+      "prompt": "Quel masque est adapté à une liaison point à point entre deux routeurs ?",
+      "choices": [
+        { "id": "a", "text": "/24" },
+        { "id": "b", "text": "/28" },
+        { "id": "c", "text": "/30" },
+        { "id": "d", "text": "/32" }
+      ],
+      "correct": ["c"],
+      "explanation": "Un lien routeur-routeur n'a que 2 équipements : /30 offre exactement 2 adresses utilisables. /32 désigne un hôte unique (pas un lien), /28 ou /24 gaspillent. (Les /31 existent aussi pour ce cas, RFC 3021.)",
+      "skillIds": ["net.subnetting"]
+    },
+    {
+      "type": "mcq",
+      "id": "vlsm-q4",
+      "prompt": "Tu alloues 172.16.1.0/25 (téléphonie). Quel est le premier bloc /26 disponible juste après ?",
+      "choices": [
+        { "id": "a", "text": "172.16.1.64/26" },
+        { "id": "b", "text": "172.16.1.128/26" },
+        { "id": "c", "text": "172.16.1.256/26" },
+        { "id": "d", "text": "172.16.2.0/26" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le /25 couvre 172.16.1.0 → 172.16.1.127. Le bloc suivant commence à 172.16.1.128 — qui est bien un multiple de 64, donc un début valide de /26. Chaque réseau démarre exactement après le broadcast du précédent.",
+      "skillIds": ["net.subnetting"]
+    },
+    {
+      "type": "mcq",
+      "id": "vlsm-q5",
+      "prompt": "Le service management a 20 équipements. Quel masque au plus juste ?",
+      "choices": [
+        { "id": "a", "text": "/26" },
+        { "id": "b", "text": "/27" },
+        { "id": "c", "text": "/28" },
+        { "id": "d", "text": "/29" }
+      ],
+      "correct": ["b"],
+      "explanation": "/28 donne 14 hôtes (insuffisant), /27 donne 30 (2⁵ − 2) : c'est le plus juste qui couvre 20, avec un peu de marge. /26 (62) se défendrait pour la croissance mais n'est pas « au plus juste ».",
+      "skillIds": ["net.subnetting"]
+    },
+    {
+      "type": "truefalse",
+      "id": "vlsm-q6",
+      "prompt": "Deux sous-réseaux d'un même plan d'adressage peuvent se chevaucher à condition d'être dans des VLAN différents.",
+      "answer": false,
+      "explanation": "Faux, jamais. Le routage se fait sur les adresses IP, pas sur les VLAN : deux réseaux qui se chevauchent rendent le routage ambigu et provoquent des pannes intermittentes très difficiles à diagnostiquer. Aucun chevauchement, sans exception.",
+      "skillIds": ["net.subnetting"]
+    },
+    {
+      "type": "truefalse",
+      "id": "vlsm-q7",
+      "prompt": "172.16.1.100/26 est une adresse de réseau valide.",
+      "answer": false,
+      "explanation": "Faux : un /26 ne peut commencer que sur un multiple de 64 (.0, .64, .128, .192). 100 n'en est pas un — 172.16.1.100 est une adresse d'hôte à l'intérieur du réseau 172.16.1.64/26.",
+      "skillIds": ["net.subnetting"]
+    },
+    {
+      "type": "open",
+      "id": "vlsm-q8",
+      "prompt": "Ta responsable te demande pourquoi tu « perds du temps » à documenter le plan d'adressage et à laisser la moitié du bloc vide. Défends tes choix en quelques phrases.",
+      "modelAnswer": "La documentation évite les chevauchements : le prochain sous-réseau sera créé en connaissance de l'existant, pas à l'aveugle — un chevauchement provoque des pannes intermittentes qui coûtent des jours de diagnostic. La réserve de croissance évite de re-concevoir tout le plan à chaque évolution : ajouter un service demain prendra cinq minutes au lieu d'un chantier de renumérotation, qui immobiliserait des équipes entières. Ces deux « pertes de temps » sont l'assurance-vie du réseau : elles coûtent une heure aujourd'hui et économisent des semaines sur la durée de vie de l'infrastructure.",
+      "explanation": "Les arguments attendus : (1) la doc prévient les chevauchements et accélère tout diagnostic, (2) la réserve évite les renumérotations (opérations lourdes et risquées), (3) le rapport coût/bénéfice est massivement favorable.",
+      "skillIds": ["net.subnetting"]
+    }
+  ]
+}

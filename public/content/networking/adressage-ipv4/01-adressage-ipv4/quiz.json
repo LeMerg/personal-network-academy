@@ -1,0 +1,116 @@
+{
+  "id": "net.adr.ipv4.quiz",
+  "title": "Quiz — L'adressage IPv4",
+  "xp": 40,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "ipv4-q1",
+      "prompt": "Combien de bits compte une adresse IPv4 ?",
+      "choices": [
+        { "id": "a", "text": "16 bits" },
+        { "id": "b", "text": "32 bits" },
+        { "id": "c", "text": "64 bits" },
+        { "id": "d", "text": "128 bits" }
+      ],
+      "correct": ["b"],
+      "explanation": "IPv4 = 32 bits, soit 4 octets de 8 bits (d'où les 4 nombres de 0 à 255). 128 bits, c'est IPv6.",
+      "skillIds": ["net.ipv4"]
+    },
+    {
+      "type": "mcq",
+      "id": "ipv4-q2",
+      "prompt": "Que vaut l'octet binaire 11000000 en décimal ?",
+      "choices": [
+        { "id": "a", "text": "128" },
+        { "id": "b", "text": "172" },
+        { "id": "c", "text": "192" },
+        { "id": "d", "text": "224" }
+      ],
+      "correct": ["c"],
+      "explanation": "On additionne les poids des bits à 1 : 128 + 64 = 192. Les poids d'un octet sont 128, 64, 32, 16, 8, 4, 2, 1 — à connaître par cœur, tout le subnetting en dépend.",
+      "skillIds": ["net.ipv4"]
+    },
+    {
+      "type": "mcq",
+      "id": "ipv4-q3",
+      "prompt": "Quel est le rôle du masque de sous-réseau ?",
+      "choices": [
+        { "id": "a", "text": "Chiffrer l'adresse IP pour la sécuriser" },
+        { "id": "b", "text": "Séparer la partie réseau de la partie hôte de l'adresse" },
+        { "id": "c", "text": "Cacher l'adresse privée derrière une adresse publique" },
+        { "id": "d", "text": "Définir la vitesse maximale de la connexion" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le masque est un séparateur : ses bits à 1 délimitent la partie réseau, ses bits à 0 la partie hôte. Il ne sécurise ni ne cache rien (la traduction privé→public, c'est le NAT).",
+      "skillIds": ["net.ipv4"]
+    },
+    {
+      "type": "mcq",
+      "id": "ipv4-q4",
+      "prompt": "Quelles adresses appartiennent aux plages privées RFC 1918 ? (plusieurs réponses)",
+      "choices": [
+        { "id": "a", "text": "10.50.1.1" },
+        { "id": "b", "text": "172.20.3.4" },
+        { "id": "c", "text": "172.32.1.1" },
+        { "id": "d", "text": "192.168.0.10" },
+        { "id": "e", "text": "8.8.8.8" }
+      ],
+      "correct": ["a", "b", "d"],
+      "explanation": "Les plages privées sont 10.0.0.0/8, 172.16.0.0/12 (de 172.16 à 172.31 inclus) et 192.168.0.0/16. Le piège : 172.32.1.1 est juste au-dessus de la borne 172.31 → publique. 8.8.8.8 est le DNS public de Google.",
+      "skillIds": ["net.ipv4"]
+    },
+    {
+      "type": "mcq",
+      "id": "ipv4-q5",
+      "prompt": "Combien d'hôtes peut accueillir un réseau /24 ?",
+      "choices": [
+        { "id": "a", "text": "256" },
+        { "id": "b", "text": "255" },
+        { "id": "c", "text": "254" },
+        { "id": "d", "text": "253" }
+      ],
+      "correct": ["c"],
+      "explanation": "/24 laisse 8 bits d'hôte → 2⁸ = 256 adresses, moins l'adresse de réseau (.0) et le broadcast (.255) → 254 hôtes utilisables. Le « −2 » est le réflexe à ne jamais oublier.",
+      "skillIds": ["net.ipv4"]
+    },
+    {
+      "type": "mcq",
+      "id": "ipv4-q6",
+      "prompt": "Un poste affiche l'adresse 169.254.117.43. Qu'est-ce que cela signifie ?",
+      "choices": [
+        { "id": "a", "text": "Il a reçu une adresse publique de l'opérateur" },
+        { "id": "b", "text": "Il n'a pas réussi à joindre un serveur DHCP et s'est auto-attribué une adresse" },
+        { "id": "c", "text": "Il est infecté par un malware" },
+        { "id": "d", "text": "Il utilise le multicast" }
+      ],
+      "correct": ["b"],
+      "explanation": "169.254.0.0/16 est la plage APIPA : le client DHCP n'a obtenu aucune réponse et s'est débrouillé seul. En dépannage, une adresse 169.254 oriente immédiatement vers : câble/Wi-Fi, serveur DHCP en panne, ou mauvais VLAN.",
+      "skillIds": ["net.ipv4", "net.dhcp"]
+    },
+    {
+      "type": "truefalse",
+      "id": "ipv4-q7",
+      "prompt": "Une machine configurée avec une adresse privée peut communiquer directement sur Internet sans mécanisme intermédiaire.",
+      "answer": false,
+      "explanation": "Faux. Les plages RFC 1918 ne sont pas routées sur Internet : les opérateurs rejettent ces adresses. C'est le NAT (sur ta box ou le pare-feu d'entreprise) qui traduit l'adresse privée en adresse publique à la sortie.",
+      "skillIds": ["net.ipv4"]
+    },
+    {
+      "type": "truefalse",
+      "id": "ipv4-q8",
+      "prompt": "L'adresse 192.168.1.255/24 peut être attribuée à un serveur.",
+      "answer": false,
+      "explanation": "Faux. Dans le réseau 192.168.1.0/24, l'adresse .255 a tous ses bits d'hôte à 1 : c'est le broadcast, réservé à la diffusion vers toutes les machines. De même, .0 (adresse de réseau) est inattribuable.",
+      "skillIds": ["net.ipv4"]
+    },
+    {
+      "type": "open",
+      "id": "ipv4-q9",
+      "prompt": "Un collègue debutant te demande : « pourquoi mon PC a une adresse en 192.168 alors que le site whatismyip.com m'affiche une adresse complètement différente ? » Explique-lui en quelques phrases.",
+      "modelAnswer": "Ton PC a une adresse privée (192.168.x.x, réservée aux réseaux locaux par la RFC 1918), qui n'est pas valable sur Internet. Quand tu navigues, ta box remplace cette adresse privée par son adresse publique — c'est le NAT — et redistribue les réponses aux bons appareils de la maison. Le site web ne voit donc que l'adresse publique de la box, partagée par tous les appareils du foyer. C'est ce qui permet à des milliards d'appareils de coexister avec seulement 4,3 milliards d'adresses IPv4.",
+      "explanation": "Les points attendus : (1) 192.168 = plage privée non routée sur Internet, (2) le NAT traduit privé → public à la sortie, (3) l'adresse publique est celle de la box, partagée par tout le réseau local.",
+      "skillIds": ["net.ipv4"]
+    }
+  ]
+}

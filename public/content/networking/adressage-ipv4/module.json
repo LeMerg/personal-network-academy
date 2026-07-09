@@ -1,0 +1,7 @@
+{
+  "id": "net.adressage",
+  "title": "Adressage IPv4 & subnetting",
+  "description": "Comprendre les adresses IP en profondeur, découper des réseaux comme un pro et concevoir un plan d'adressage complet. La compétence la plus demandée en entretien réseau.",
+  "order": 2,
+  "prerequisites": ["net.fondamentaux"]
+}

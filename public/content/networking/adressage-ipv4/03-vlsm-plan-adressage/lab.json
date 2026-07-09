@@ -1,0 +1,47 @@
+{
+  "id": "net.lab.plan-adressage",
+  "kind": "lab",
+  "title": "Concevoir le plan d'adressage du bâtiment 2",
+  "context": "Suite de ta mission chez **Delacroix Assurances** : après l'incident de la boucle réseau, la direction a débloqué un budget pour assainir le bâtiment 2. Ta responsable te confie la conception du nouveau plan d'adressage. Le bloc attribué au bâtiment 2 est **10.20.0.0/22** (1024 adresses).\n\nLes besoins recensés avec les chefs de service :\n\n| Réseau | Besoin |\n|---|---|\n| Postes utilisateurs | 200 postes |\n| Téléphonie IP | 110 téléphones |\n| Caméras & badgeuses | 45 équipements |\n| Wi-Fi invités | 40 clients max |\n| Management (switchs, bornes, ILO) | 25 équipements |\n| Liens vers le bâtiment 1 | 2 liaisons routées |\n\nCe lab se fait sur papier ou dans tes notes — exactement comme tu le ferais en poste, avant toute configuration.",
+  "objective": "Produire un plan d'adressage VLSM complet, sans chevauchement, documenté, avec réserve de croissance.",
+  "difficulty": 3,
+  "skillIds": ["net.subnetting", "net.ipv4"],
+  "tools": ["Tes notes (papier ou l'encart notes ci-dessous)"],
+  "estimatedMinutes": 50,
+  "xp": 100,
+  "steps": [
+    {
+      "title": "Convertir les besoins en masques",
+      "instructions": "Pour chaque réseau du tableau, détermine le masque au plus juste avec la formule 2ⁿ − 2 ≥ besoin. Note aussi la capacité obtenue, pour vérifier la marge.",
+      "hint": "200 → /24 (254). 110 → /25 (126). 45 → /26 (62). 40 → /26 (62). 25 → /27 (30). Liens → /30 (2) chacun."
+    },
+    {
+      "title": "Trier et vérifier la faisabilité",
+      "instructions": "Classe les réseaux par taille décroissante, puis additionne les adresses consommées (taille des blocs, pas les hôtes). Vérifie que le total tient dans les 1024 adresses du /22.",
+      "hint": "256 (/24) + 128 (/25) + 64 + 64 (/26 ×2) + 32 (/27) + 4 + 4 (/30 ×2) = 552 adresses sur 1024. Ça tient largement — presque la moitié restera en réserve."
+    },
+    {
+      "title": "Allouer les blocs",
+      "instructions": "En partant de 10.20.0.0, alloue chaque réseau dans l'ordre décroissant. Pour chacun, note : adresse de réseau, masque, plage utilisable, broadcast. Vérifie que chaque bloc commence sur un multiple de sa taille.",
+      "hint": "Si tu suis l'ordre strict : 10.20.0.0/24, puis 10.20.1.0/25, puis 10.20.1.128/26, puis 10.20.1.192/26, puis 10.20.2.0/27, puis 10.20.2.32/30 et 10.20.2.36/30. Ne regarde cet indice qu'après avoir essayé !"
+    },
+    {
+      "title": "Ajouter les conventions",
+      "instructions": "Complète ton tableau avec : la passerelle de chaque réseau (convention : première adresse utilisable), et une colonne « VLAN » avec un numéro logique (par exemple VLAN 20 = utilisateurs, 21 = voix, 22 = caméras, 23 = invités, 99 = management).",
+      "hint": "Exemple pour le premier réseau : 10.20.0.0/24, passerelle 10.20.0.1, VLAN 20, plage DHCP 10.20.0.50 → 10.20.0.250, statiques .11 → .49."
+    },
+    {
+      "title": "Vérification croisée",
+      "instructions": "Contrôle final, comme avant une mise en production : (1) aucun chevauchement — le début de chaque réseau est strictement supérieur au broadcast du précédent ; (2) chaque début de bloc est un multiple de la taille du bloc ; (3) la réserve restante est identifiée et notée comme telle.",
+      "hint": "La réserve va de 10.20.2.40 à 10.20.3.255 (~470 adresses). Si un de tes blocs commence à une adresse non alignée (ex. un /26 à .100), reprends l'allocation à partir de là."
+    }
+  ],
+  "validation": [
+    { "id": "v1", "criterion": "J'ai déterminé le bon masque pour chacun des 6 besoins avec la formule 2ⁿ − 2." },
+    { "id": "v2", "criterion": "Mon plan alloue tous les réseaux en ordre décroissant, sans chevauchement ni bloc mal aligné." },
+    { "id": "v3", "criterion": "Chaque ligne du tableau contient réseau, masque, plage, broadcast, passerelle et VLAN." },
+    { "id": "v4", "criterion": "J'ai identifié et documenté la réserve de croissance restante." },
+    { "id": "v5", "criterion": "Je peux justifier oralement chaque frontière de mon plan (pourquoi ce bloc commence là)." }
+  ],
+  "debrief": "Le plan de référence : 10.20.0.0/24 utilisateurs (passerelle .0.1), 10.20.1.0/25 téléphonie (.1.1), 10.20.1.128/26 caméras (.1.129), 10.20.1.192/26 Wi-Fi invités (.1.193), 10.20.2.0/27 management (.2.1), 10.20.2.32/30 et 10.20.2.36/30 pour les liens, réserve 10.20.2.40 → 10.20.3.255. Ton plan peut différer (l'ordre des deux /26 est interchangeable, par exemple) tant que les règles sont respectées : ordre décroissant, alignement, zéro chevauchement, documentation. Remarque comme ce plan « raconte » le réseau : 0.x = utilisateurs, 1.x = voix et périphériques, 2.x = infrastructure. C'est exactement ce type de tableau qu'on te demandera de produire en poste — et tu viens de le faire sans aide. Prochaine étape logique de ton parcours : les VLAN, pour donner une réalité physique à ces découpages logiques."
+}
