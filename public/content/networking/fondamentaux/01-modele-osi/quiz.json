@@ -1,0 +1,130 @@
+{
+  "id": "net.fond.osi.quiz",
+  "title": "Quiz — Le modèle OSI",
+  "xp": 40,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "osi-q1",
+      "prompt": "Combien de couches compte le modèle OSI ?",
+      "choices": [
+        { "id": "a", "text": "4" },
+        { "id": "b", "text": "5" },
+        { "id": "c", "text": "7" },
+        { "id": "d", "text": "8" }
+      ],
+      "correct": ["c"],
+      "explanation": "Le modèle OSI compte 7 couches : Physique, Liaison, Réseau, Transport, Session, Présentation, Application. C'est le modèle TCP/IP qui n'en compte que 4.",
+      "skillIds": ["net.osi"]
+    },
+    {
+      "type": "mcq",
+      "id": "osi-q2",
+      "prompt": "Un switch classique opère principalement sur quelle couche ?",
+      "choices": [
+        { "id": "a", "text": "Couche 1 — Physique" },
+        { "id": "b", "text": "Couche 2 — Liaison de données" },
+        { "id": "c", "text": "Couche 3 — Réseau" },
+        { "id": "d", "text": "Couche 4 — Transport" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le switch lit les adresses MAC des trames pour les commuter vers le bon port : c'est la couche 2. Le hub, lui, répète bêtement les signaux (couche 1), et le routeur route les paquets IP (couche 3).",
+      "skillIds": ["net.osi", "net.ethernet"]
+    },
+    {
+      "type": "mcq",
+      "id": "osi-q3",
+      "prompt": "Quelle est l'unité de données (PDU) de la couche 3 ?",
+      "choices": [
+        { "id": "a", "text": "La trame" },
+        { "id": "b", "text": "Le segment" },
+        { "id": "c", "text": "Le paquet" },
+        { "id": "d", "text": "Le bit" }
+      ],
+      "correct": ["c"],
+      "explanation": "Couche 1 = bits, couche 2 = trames, couche 3 = paquets, couche 4 = segments (TCP) ou datagrammes (UDP). Retenir ces PDU permet de comprendre instantanément de quelle couche parle un collègue ou une documentation.",
+      "skillIds": ["net.osi"]
+    },
+    {
+      "type": "mcq",
+      "id": "osi-q4",
+      "prompt": "Quels protocoles appartiennent à la couche Application (7) ? (plusieurs réponses)",
+      "choices": [
+        { "id": "a", "text": "HTTP" },
+        { "id": "b", "text": "TCP" },
+        { "id": "c", "text": "DNS" },
+        { "id": "d", "text": "IP" },
+        { "id": "e", "text": "SMTP" }
+      ],
+      "correct": ["a", "c", "e"],
+      "explanation": "HTTP (web), DNS (résolution de noms) et SMTP (envoi de mail) sont des protocoles applicatifs. TCP est en couche 4 (transport) et IP en couche 3 (réseau).",
+      "skillIds": ["net.osi"]
+    },
+    {
+      "type": "truefalse",
+      "id": "osi-q5",
+      "prompt": "L'adresse MAC d'une trame reste identique de la source jusqu'à la destination finale, même en traversant plusieurs routeurs.",
+      "answer": false,
+      "explanation": "Faux — et c'est un point fondamental. Les adresses MAC sont réécrites à chaque saut : entre ta machine et la passerelle, la trame porte la MAC de la passerelle ; le routeur suivant met la MAC du prochain équipement, etc. Ce sont les adresses IP qui restent stables de bout en bout.",
+      "skillIds": ["net.osi", "net.ethernet"]
+    },
+    {
+      "type": "mcq",
+      "id": "osi-q6",
+      "prompt": "Ton navigateur affiche « site inaccessible ». `ping 8.8.8.8` fonctionne mais `ping google.fr` échoue. Le problème se situe probablement au niveau…",
+      "choices": [
+        { "id": "a", "text": "Du câble réseau (couche 1)" },
+        { "id": "b", "text": "Du switch (couche 2)" },
+        { "id": "c", "text": "Du routage IP (couche 3)" },
+        { "id": "d", "text": "De la résolution DNS (couche 7)" }
+      ],
+      "correct": ["d"],
+      "explanation": "La connectivité IP fonctionne (le ping vers 8.8.8.8 répond), donc les couches 1 à 3 sont saines. Ce qui échoue, c'est la traduction du nom en adresse : le DNS, service de couche application. C'est l'exemple type du diagnostic par couches.",
+      "skillIds": ["net.osi", "net.dns"]
+    },
+    {
+      "type": "mcq",
+      "id": "osi-q7",
+      "prompt": "Quel est le rôle des ports (80, 443, 53…) ?",
+      "choices": [
+        { "id": "a", "text": "Identifier physiquement la prise sur le switch" },
+        { "id": "b", "text": "Identifier l'application destinataire sur la machine" },
+        { "id": "c", "text": "Identifier le réseau de destination" },
+        { "id": "d", "text": "Chiffrer la communication" }
+      ],
+      "correct": ["b"],
+      "explanation": "Une machine exécute de nombreuses applications simultanément : l'adresse IP amène le paquet jusqu'à la machine, le port (couche 4) le livre au bon programme. 80 → serveur web HTTP, 443 → HTTPS, 53 → DNS.",
+      "skillIds": ["net.osi", "net.tcpip"]
+    },
+    {
+      "type": "truefalse",
+      "id": "osi-q8",
+      "prompt": "Un câble Ethernet défectueux est un problème de couche 1.",
+      "answer": true,
+      "explanation": "Vrai. Le support de transmission (câbles, fibre, ondes) appartient à la couche physique. C'est la première chose à vérifier en dépannage — et statistiquement l'une des causes les plus fréquentes de panne.",
+      "skillIds": ["net.osi"]
+    },
+    {
+      "type": "mcq",
+      "id": "osi-q9",
+      "prompt": "Dans l'encapsulation, dans quel ordre les en-têtes sont-ils ajoutés autour d'une requête HTTP (du premier au dernier) ?",
+      "choices": [
+        { "id": "a", "text": "Ethernet → IP → TCP" },
+        { "id": "b", "text": "TCP → IP → Ethernet" },
+        { "id": "c", "text": "IP → TCP → Ethernet" },
+        { "id": "d", "text": "TCP → Ethernet → IP" }
+      ],
+      "correct": ["b"],
+      "explanation": "La donnée descend les couches : TCP (couche 4) encapsule d'abord la requête dans un segment, IP (couche 3) encapsule le segment dans un paquet, puis Ethernet (couche 2) encapsule le paquet dans une trame. Sur le fil, on lit donc les en-têtes dans l'ordre inverse : Ethernet, puis IP, puis TCP, puis HTTP.",
+      "skillIds": ["net.osi"]
+    },
+    {
+      "type": "open",
+      "id": "osi-q10",
+      "prompt": "Explique avec tes mots ce qu'est l'encapsulation, comme si tu l'expliquais à un débutant. Utilise une analogie si possible.",
+      "modelAnswer": "L'encapsulation, c'est le fait que chaque couche ajoute son propre en-tête devant les données reçues de la couche supérieure, comme des enveloppes qu'on emboîte. Exemple d'analogie : j'écris une lettre (la donnée applicative), je la mets dans une enveloppe avec le nom du service destinataire (TCP et son port), cette enveloppe est glissée dans une autre avec l'adresse postale complète (IP), puis le facteur local ajoute une étiquette avec l'adresse du prochain relais (la trame Ethernet et sa MAC). À l'arrivée, chaque enveloppe est ouverte dans l'ordre inverse (désencapsulation) jusqu'à la lettre d'origine.",
+      "explanation": "Les points clés attendus : (1) chaque couche ajoute son en-tête en descendant, (2) l'opération inverse a lieu à la réception, (3) chaque en-tête porte les informations propres à sa couche (ports pour TCP, adresses IP pour IP, MAC pour Ethernet).",
+      "skillIds": ["net.osi"]
+    }
+  ]
+}

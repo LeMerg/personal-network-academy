@@ -1,0 +1,102 @@
+{
+  "id": "net.fond.tcpip.quiz",
+  "title": "Quiz — Le modèle TCP/IP",
+  "xp": 40,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "tcpip-q1",
+      "prompt": "Quelles sont les 4 couches du modèle TCP/IP, de bas en haut ?",
+      "choices": [
+        { "id": "a", "text": "Physique, Liaison, Réseau, Transport" },
+        { "id": "b", "text": "Accès réseau, Internet, Transport, Application" },
+        { "id": "c", "text": "Internet, Transport, Session, Application" },
+        { "id": "d", "text": "Accès réseau, Réseau, Session, Application" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le modèle TCP/IP regroupe les couches OSI 1-2 en « Accès réseau », garde la couche 3 sous le nom « Internet », la couche 4 « Transport », et fusionne les couches 5-6-7 en « Application ».",
+      "skillIds": ["net.tcpip"]
+    },
+    {
+      "type": "mcq",
+      "id": "tcpip-q2",
+      "prompt": "La couche « Internet » du modèle TCP/IP correspond à quelle couche OSI ?",
+      "choices": [
+        { "id": "a", "text": "Couche 2 — Liaison" },
+        { "id": "b", "text": "Couche 3 — Réseau" },
+        { "id": "c", "text": "Couche 4 — Transport" },
+        { "id": "d", "text": "Couche 7 — Application" }
+      ],
+      "correct": ["b"],
+      "explanation": "La couche Internet héberge IP et le routage : c'est l'équivalent exact de la couche 3 OSI (Réseau). C'est là que travaillent les routeurs.",
+      "skillIds": ["net.tcpip", "net.osi"]
+    },
+    {
+      "type": "mcq",
+      "id": "tcpip-q3",
+      "prompt": "Quel est l'ordre correct du three-way handshake TCP ?",
+      "choices": [
+        { "id": "a", "text": "SYN → ACK → SYN-ACK" },
+        { "id": "b", "text": "SYN → SYN-ACK → ACK" },
+        { "id": "c", "text": "ACK → SYN → SYN-ACK" },
+        { "id": "d", "text": "SYN-ACK → SYN → ACK" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le client propose (SYN), le serveur accepte et propose à son tour (SYN-ACK), le client confirme (ACK). La connexion est alors établie dans les deux sens. À retenir absolument : ce handshake apparaît dans les captures Wireshark, les logs de pare-feu et tous les entretiens techniques.",
+      "skillIds": ["net.tcpip"]
+    },
+    {
+      "type": "mcq",
+      "id": "tcpip-q4",
+      "prompt": "Pour quels usages UDP est-il plus adapté que TCP ? (plusieurs réponses)",
+      "choices": [
+        { "id": "a", "text": "Visioconférence" },
+        { "id": "b", "text": "Téléchargement d'un fichier ISO" },
+        { "id": "c", "text": "Requêtes DNS" },
+        { "id": "d", "text": "Envoi d'un e-mail" },
+        { "id": "e", "text": "Jeu en ligne temps réel" }
+      ],
+      "correct": ["a", "c", "e"],
+      "explanation": "Visio et jeu en ligne : une donnée en retard ne vaut plus rien, on préfère la perdre que la retransmettre. DNS : un échange court, le coût d'une connexion TCP serait disproportionné. En revanche un fichier ISO corrompu est inutilisable (TCP obligatoire), et un e-mail doit arriver intact (SMTP utilise TCP).",
+      "skillIds": ["net.tcpip"]
+    },
+    {
+      "type": "mcq",
+      "id": "tcpip-q5",
+      "prompt": "Associe le bon port : SSH, HTTPS, DNS — dans cet ordre.",
+      "choices": [
+        { "id": "a", "text": "22, 443, 53" },
+        { "id": "b", "text": "23, 80, 67" },
+        { "id": "c", "text": "22, 80, 53" },
+        { "id": "d", "text": "3389, 443, 25" }
+      ],
+      "correct": ["a"],
+      "explanation": "SSH écoute sur TCP 22, HTTPS sur TCP 443, DNS sur 53 (UDP pour les requêtes classiques, TCP pour les réponses volumineuses). Le 23 est Telnet (l'ancêtre non chiffré de SSH), le 3389 est RDP, le 25 est SMTP.",
+      "skillIds": ["net.tcpip"]
+    },
+    {
+      "type": "truefalse",
+      "id": "tcpip-q6",
+      "prompt": "Si un segment TCP se perd en route, le protocole le retransmet automatiquement.",
+      "answer": true,
+      "explanation": "Vrai. Chaque segment est numéroté et doit être acquitté. Sans accusé de réception dans le délai imparti, TCP retransmet. C'est ce mécanisme qui garantit qu'un téléchargement arrive toujours intact, même sur un réseau de mauvaise qualité.",
+      "skillIds": ["net.tcpip"]
+    },
+    {
+      "type": "truefalse",
+      "id": "tcpip-q7",
+      "prompt": "DNS utilise exclusivement UDP.",
+      "answer": false,
+      "explanation": "Faux. Les requêtes classiques passent en UDP 53, mais DNS bascule sur TCP 53 pour les transferts de zone entre serveurs et pour les réponses trop volumineuses. Une règle de pare-feu qui n'autorise que UDP 53 finira par provoquer des pannes difficiles à diagnostiquer.",
+      "skillIds": ["net.tcpip", "net.dns"]
+    },
+    {
+      "type": "open",
+      "id": "tcpip-q8",
+      "prompt": "Un collègue te demande pourquoi la visioconférence de l'entreprise utilise UDP alors que « TCP est plus fiable ». Rédige ta réponse en 3-4 phrases.",
+      "modelAnswer": "TCP garantit la livraison en retransmettant les données perdues, mais cette retransmission prend du temps. En visioconférence, une image qui arrive avec deux secondes de retard est inutile : mieux vaut l'ignorer et afficher la suivante. UDP envoie les données sans attendre d'accusé de réception, ce qui minimise la latence — exactement ce dont le temps réel a besoin. La « fiabilité » de TCP serait ici un défaut : elle transformerait chaque perte de paquet en gel d'image, alors qu'avec UDP on a juste une micro-saccade.",
+      "explanation": "Les points clés : (1) la retransmission TCP introduit de la latence, (2) en temps réel une donnée en retard est sans valeur, (3) UDP privilégie la latence minimale et laisse l'application tolérer les pertes.",
+      "skillIds": ["net.tcpip"]
+    }
+  ]
+}

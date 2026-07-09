@@ -1,0 +1,46 @@
+{
+  "id": "net.lab.wireshark-encapsulation",
+  "kind": "lab",
+  "title": "Observer l'encapsulation avec Wireshark",
+  "context": "Tu viens d'apprendre que chaque couche ajoute son en-tête autour des données : trame Ethernet, paquet IP, segment TCP, donnée applicative. Il est temps de le **voir de tes propres yeux** sur ton propre trafic réseau. Wireshark est l'analyseur de trames de référence, gratuit, utilisé quotidiennement par les administrateurs réseau et les analystes sécurité du monde entier.",
+  "objective": "Capturer du trafic réel sur ta machine et identifier, dans une même trame, les en-têtes des couches 2, 3, 4 et 7 du modèle OSI.",
+  "difficulty": 2,
+  "skillIds": ["net.osi", "net.ethernet", "net.tcpip"],
+  "tools": ["Wireshark (wireshark.org, gratuit)", "Un navigateur web"],
+  "estimatedMinutes": 45,
+  "xp": 80,
+  "steps": [
+    {
+      "title": "Installer et lancer Wireshark",
+      "instructions": "Télécharge Wireshark depuis wireshark.org et installe-le (accepte l'installation de Npcap sous Windows). Lance-le : tu vois la liste de tes interfaces réseau avec un mini-graphique d'activité à côté de chacune.",
+      "hint": "L'interface active est celle dont le graphique bouge : ta carte Wi-Fi ou Ethernet selon ta connexion. Ignore les interfaces « virtuelles » (VMware, Loopback…)."
+    },
+    {
+      "title": "Capturer du trafic HTTP non chiffré",
+      "instructions": "Double-clique sur ton interface active pour démarrer la capture. Dans ton navigateur, visite http://neverssl.com (un site volontairement en HTTP, sans chiffrement — parfait pour l'analyse). Reviens dans Wireshark et arrête la capture (bouton carré rouge).",
+      "hint": "Si tu visites un site en HTTPS, la couche 7 sera chiffrée par TLS et illisible. C'est justement pour ça qu'on utilise neverssl.com pour cet exercice."
+    },
+    {
+      "title": "Filtrer et trouver la requête",
+      "instructions": "Dans la barre de filtre en haut, tape `http` et valide. Repère une ligne « GET / HTTP/1.1 » et clique dessus.",
+      "hint": "Le filtre d'affichage `http` ne montre que les trames contenant du HTTP. Tu peux aussi essayer `http.request.method == \"GET\"` pour être plus précis."
+    },
+    {
+      "title": "Disséquer les 4 niveaux d'encapsulation",
+      "instructions": "Dans le panneau du milieu, déplie une par une les sections : « Ethernet II » (couche 2 — note les adresses MAC source et destination), « Internet Protocol » (couche 3 — note les adresses IP), « Transmission Control Protocol » (couche 4 — note les ports source et destination), « Hypertext Transfer Protocol » (couche 7 — la requête elle-même). Note ces valeurs dans tes notes de lab.",
+      "hint": "Clique sur chaque section : Wireshark surligne en bas les octets bruts correspondants dans la trame. Tu vois littéralement les en-têtes emboîtés les uns dans les autres."
+    },
+    {
+      "title": "Vérifier la leçon sur les adresses MAC",
+      "instructions": "Regarde l'adresse MAC de destination de ta requête sortante, puis compare-la avec l'adresse MAC de ta box/passerelle (visible via `arp -a` dans un terminal). Compare aussi l'adresse IP de destination avec celle du serveur web.",
+      "hint": "Tu devrais constater que la MAC de destination est celle de ta **passerelle** (le serveur est hors de ton réseau local), alors que l'IP de destination est bien celle du **serveur** distant. C'est exactement ce que disait la leçon : MAC = locale, IP = de bout en bout."
+    }
+  ],
+  "validation": [
+    { "id": "v1", "criterion": "J'ai réalisé une capture et je sais démarrer/arrêter/filtrer dans Wireshark." },
+    { "id": "v2", "criterion": "J'ai identifié les 4 sections Ethernet / IP / TCP / HTTP dans une même trame." },
+    { "id": "v3", "criterion": "J'ai noté les adresses MAC, IP et les ports de la requête dans mes notes." },
+    { "id": "v4", "criterion": "J'ai vérifié que la MAC de destination est celle de ma passerelle et je sais expliquer pourquoi." }
+  ],
+  "debrief": "Ce que tu viens de voir est la matérialisation exacte de la leçon : la trame Ethernet (couche 2) contient le paquet IP (couche 3), qui contient le segment TCP (couche 4), qui contient la requête HTTP (couche 7). Wireshark présente les couches dans l'ordre où elles apparaissent sur le fil — c'est-à-dire dans l'ordre de désencapsulation. Tu as aussi vérifié un point qui piège beaucoup de débutants : la MAC de destination d'une trame sortante est celle de la passerelle, pas du serveur final. Garde ce réflexe Wireshark : c'est l'outil n°1 pour transformer une intuition réseau en preuve concrète."
+}

@@ -1,0 +1,5 @@
+node_modules/
+dist/
+public/content-manifest.json
+*.local
+.DS_Store

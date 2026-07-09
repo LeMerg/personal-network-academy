@@ -1,0 +1,14 @@
+[
+  { "level": 1, "name": "Novice", "minXp": 0 },
+  { "level": 2, "name": "Curieux", "minXp": 100 },
+  { "level": 3, "name": "Apprenti", "minXp": 250 },
+  { "level": 4, "name": "Initié", "minXp": 450 },
+  { "level": 5, "name": "Technicien", "minXp": 700 },
+  { "level": 6, "name": "Technicien confirmé", "minXp": 1000 },
+  { "level": 7, "name": "Admin junior", "minXp": 1400 },
+  { "level": 8, "name": "Admin", "minXp": 1900 },
+  { "level": 9, "name": "Admin senior", "minXp": 2500 },
+  { "level": 10, "name": "Ingénieur", "minXp": 3200 },
+  { "level": 11, "name": "Ingénieur senior", "minXp": 4000 },
+  { "level": 12, "name": "Architecte", "minXp": 5000 }
+]

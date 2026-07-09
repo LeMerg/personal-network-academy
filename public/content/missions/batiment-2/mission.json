@@ -1,0 +1,52 @@
+{
+  "id": "net.mission.batiment2",
+  "kind": "mission",
+  "title": "Le réseau du bâtiment 2 est instable",
+  "context": "Tu es administrateur réseau chez **Delacroix Assurances**, 200 employés répartis sur deux bâtiments reliés par une fibre. Depuis lundi, le support croule sous les tickets venant du **bâtiment 2** : « Internet rame », « le partage de fichiers se déconnecte », « la VoIP grésille puis coupe ». Le bâtiment 1 ne signale rien. Les problèmes sont **intermittents** : parfois tout va bien pendant une heure, puis tout s'effondre pendant dix minutes. Le Wi-Fi comme le filaire semblent touchés. Ta responsable te demande un diagnostic argumenté avant d'appeler un prestataire.\n\nCette mission se joue **sur papier** : c'est ta démarche de raisonnement qui est évaluée, pas une manipulation. Prends de vraies notes, comme si tu allais les présenter.",
+  "objective": "Conduire un diagnostic méthodique par couches, identifier la cause la plus probable et proposer une remédiation avec des mesures préventives.",
+  "difficulty": 3,
+  "skillIds": ["net.osi", "net.ethernet"],
+  "tools": ["Tes notes (aucun matériel requis)"],
+  "estimatedMinutes": 60,
+  "xp": 120,
+  "steps": [
+    {
+      "title": "Qualifier les symptômes",
+      "instructions": "Avant toute technique : liste dans tes notes les faits établis et les questions à poser au support. Qui exactement est touché ? Depuis quand précisément ? Qu'est-ce qui a changé récemment (travaux, déménagements, nouveaux équipements) ? Les coupures ont-elles un horaire ou un déclencheur ?",
+      "hint": "Les bons diagnostics commencent par « quoi, qui, quand, depuis quand, qu'est-ce qui a changé ». Ici, deux faits sont très discriminants : un seul bâtiment est touché, et le problème est intermittent avec des vagues d'effondrement."
+    },
+    {
+      "title": "Délimiter le périmètre",
+      "instructions": "Trace mentalement (ou sur papier) le chemin des données : postes du bâtiment 2 → prises murales → switches d'étage → switch cœur du bâtiment 2 → fibre → bâtiment 1 → routeur/pare-feu → Internet. Note à quel endroit une panne expliquerait que SEUL le bâtiment 2 souffre, y compris pour le trafic local (partage de fichiers).",
+      "hint": "Le partage de fichiers interne se déconnecte aussi : le problème n'est donc probablement pas la sortie Internet ni le pare-feu. Quelque chose à l'intérieur du réseau du bâtiment 2 perturbe TOUT le trafic qui y transite."
+    },
+    {
+      "title": "Formuler des hypothèses par couche",
+      "instructions": "Pour chaque couche 1 à 3, écris au moins une hypothèse plausible avec ce qui la confirmerait ou l'infirmerait. Exemples de format : « L1 — fibre inter-bâtiments dégradée : mais alors le trafic local du bât. 2 serait sain, or il ne l'est pas ». Classe tes hypothèses de la plus probable à la moins probable.",
+      "hint": "Candidats classiques : L1 — câble/SFP défectueux, interférences ; L2 — boucle de commutation (tempête de broadcast), switch saturé ou défaillant, négociation duplex ratée ; L3 — passerelle surchargée, conflit d'IP sur la passerelle. L'intermittence par vagues + tout le trafic touché + un seul bâtiment ressemble fort à un phénomène de couche 2 qui sature les équipements."
+    },
+    {
+      "title": "Construire le plan de tests",
+      "instructions": "Rédige la séquence de vérifications que tu ferais sur place, dans l'ordre, avec l'outil pour chaque test : observation des LED et compteurs d'erreurs des switches, `ping` continu vers la passerelle depuis un poste touché pendant un incident, consultation CPU/logs des switches, capture Wireshark sur un port miroir, inspection physique des salles de brassage et des zones récemment réaménagées.",
+      "hint": "Un indicateur en or pendant une vague d'instabilité : le taux de broadcast sur les ports des switches et leur CPU. Une tempête de broadcast se voit immédiatement dans Wireshark : des milliers de trames identiques par seconde."
+    },
+    {
+      "title": "Conclure : la cause",
+      "instructions": "Scénario (à lire seulement après avoir écrit tes hypothèses) : sur place, les LED de tous les ports du switch de l'étage 2 clignotent frénétiquement et en cadence, le CPU du switch est à 98 %, et Wireshark montre 40 000 trames de broadcast par seconde. En interrogeant les équipes, tu apprends qu'un service a réaménagé son open space la semaine dernière. Sous un bureau, tu trouves un petit switch non administré à 20 € dont **deux ports sont reliés à deux prises murales différentes**. Rédige dans tes notes l'explication complète du phénomène : pourquoi ce branchement met-il à genoux tout le bâtiment ?",
+      "hint": "Deux prises murales reliées au même réseau via ce petit switch = une **boucle de couche 2**. Sans Spanning Tree pour la bloquer, chaque trame de broadcast tourne indéfiniment dans la boucle en se multipliant : c'est la tempête de broadcast. Les switches saturent, le trafic légitime ne passe plus — par vagues, selon l'activité broadcast du réseau."
+    },
+    {
+      "title": "Remédier et prévenir",
+      "instructions": "Termine tes notes par : (1) l'action immédiate, (2) au moins trois mesures préventives pour que cela ne se reproduise jamais, (3) une phrase de synthèse pour ta responsable, en français non technique.",
+      "hint": "Immédiat : débrancher la boucle. Préventif : activer Spanning Tree (RSTP) partout, activer BPDU Guard et port-security sur les ports d'accès, limiter le taux de broadcast (storm control), étiqueter le brassage, sensibiliser les équipes (« on ne branche pas d'équipement réseau sans l'IT »). Synthèse : « un équipement branché par erreur créait une boucle qui saturait le réseau ; c'est corrigé et des protections empêchent que cela se reproduise »."
+    }
+  ],
+  "validation": [
+    { "id": "v1", "criterion": "J'ai listé les symptômes, le périmètre et les questions de qualification dans mes notes." },
+    { "id": "v2", "criterion": "J'ai formulé au moins 3 hypothèses classées par couche OSI, avec un test pour chacune." },
+    { "id": "v3", "criterion": "J'ai rédigé un plan de tests ordonné avec les outils associés." },
+    { "id": "v4", "criterion": "Je sais expliquer le mécanisme complet de la tempête de broadcast causée par la boucle." },
+    { "id": "v5", "criterion": "J'ai proposé une remédiation immédiate et au moins 3 mesures préventives." }
+  ],
+  "debrief": "Cette panne est un grand classique — presque un rite de passage. Ce qu'il faut en retenir dépasse la boucle L2 : c'est la **méthode** qui t'a mené à la cause. (1) Qualifier les faits avant de toucher quoi que ce soit. (2) Délimiter le périmètre : « seul le bâtiment 2, y compris en local » éliminait d'emblée Internet et le pare-feu. (3) Raisonner par couches, de bas en haut. (4) Confirmer par la mesure (compteurs, CPU, capture) plutôt que par l'intuition. Et côté ingénierie : un réseau d'entreprise sans Spanning Tree, BPDU Guard ni storm control n'est pas un réseau durci — n'importe quel switch à 20 € peut le mettre à terre. Tu recroiseras cette philosophie dans le module Switching avancé."
+}

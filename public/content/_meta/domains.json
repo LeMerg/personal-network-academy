@@ -1,0 +1,10 @@
+[
+  { "id": "networking", "title": "Réseaux", "description": "Modèle OSI, TCP/IP, adressage, commutation, routage, services réseau.", "order": 1, "color": "#818cf8" },
+  { "id": "linux", "title": "Linux", "description": "Ligne de commande, système de fichiers, services, administration.", "order": 2, "color": "#fbbf24" },
+  { "id": "windows", "title": "Windows Server", "description": "Active Directory, GPO, services Windows, administration.", "order": 3, "color": "#38bdf8" },
+  { "id": "virtualisation", "title": "Virtualisation & conteneurs", "description": "Hyperviseurs, VMware, Proxmox, Docker, Kubernetes.", "order": 4, "color": "#a78bfa" },
+  { "id": "cloud", "title": "Cloud", "description": "Azure, AWS, réseaux et sécurité cloud.", "order": 5, "color": "#22d3ee" },
+  { "id": "securite", "title": "Cybersécurité", "description": "Pare-feu, ACL, IDS/IPS, durcissement, Zero Trust.", "order": 6, "color": "#fb7185" },
+  { "id": "automatisation", "title": "Automatisation", "description": "Python, PowerShell, Bash, Ansible, Terraform.", "order": 7, "color": "#34d399" },
+  { "id": "monitoring", "title": "Supervision", "description": "SNMP, Prometheus, Grafana, Zabbix.", "order": 8, "color": "#facc15" }
+]

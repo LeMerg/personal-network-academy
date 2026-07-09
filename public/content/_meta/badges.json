@@ -1,0 +1,13 @@
+[
+  { "id": "premiere-lecon", "name": "Premier pas", "description": "Terminer ta première leçon.", "icon": "footprints", "rule": { "type": "lessons_completed", "count": 1 } },
+  { "id": "studieux", "name": "Studieux", "description": "Terminer 5 leçons.", "icon": "book", "rule": { "type": "lessons_completed", "count": 5 } },
+  { "id": "sans-faute", "name": "Sans faute", "description": "Obtenir 100 % à un quiz.", "icon": "target", "rule": { "type": "quiz_perfect", "count": 1 } },
+  { "id": "perfectionniste", "name": "Perfectionniste", "description": "Obtenir 100 % à 5 quiz différents.", "icon": "crown", "rule": { "type": "quiz_perfect", "count": 5 } },
+  { "id": "serie-3", "name": "Régulier", "description": "Étudier 3 jours d'affilée.", "icon": "flame", "rule": { "type": "streak", "days": 3 } },
+  { "id": "serie-7", "name": "Discipline de fer", "description": "Étudier 7 jours d'affilée.", "icon": "flame", "rule": { "type": "streak", "days": 7 } },
+  { "id": "xp-500", "name": "Monte en grade", "description": "Atteindre 500 XP.", "icon": "zap", "rule": { "type": "xp_reached", "amount": 500 } },
+  { "id": "xp-2000", "name": "Vétéran", "description": "Atteindre 2 000 XP.", "icon": "zap", "rule": { "type": "xp_reached", "amount": 2000 } },
+  { "id": "maitre-des-couches", "name": "Maître des couches", "description": "Maîtriser complètement le modèle OSI.", "icon": "layers", "rule": { "type": "skill_completed", "skillId": "net.osi" } },
+  { "id": "premier-lab", "name": "Les mains dans le cambouis", "description": "Réussir ton premier laboratoire pratique.", "icon": "wrench", "rule": { "type": "labs_completed", "count": 1 } },
+  { "id": "memoire-elephant", "name": "Mémoire d'éléphant", "description": "Réussir 50 révisions espacées.", "icon": "brain", "rule": { "type": "reviews_done", "count": 50 } }
+]

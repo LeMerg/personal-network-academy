@@ -1,0 +1,7 @@
+{
+  "id": "net.fondamentaux",
+  "title": "Fondamentaux des réseaux",
+  "description": "Les modèles qui structurent tout le reste : OSI, TCP/IP et l'encapsulation. Le socle indispensable avant l'adressage IP et la commutation.",
+  "order": 1,
+  "prerequisites": []
+}
