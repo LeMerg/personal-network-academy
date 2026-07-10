@@ -1,0 +1,53 @@
+{
+  "id": "sec.lab.verrouillage-batiment2",
+  "kind": "lab",
+  "title": "Verrouiller le bâtiment 2 avec des ACL (Packet Tracer)",
+  "context": "Le moment que tu attends depuis le lab VLAN : chez **Delacroix Assurances**, le RSSI a lu ton compte-rendu — et il a souligné en rouge ton test 4 : « le Wi-Fi invités accède aux caméras de sécurité ». Ta mission : appliquer la politique de filtrage sur ta maquette existante.\n\nTu repars de **ton fichier .pkt du lab VLAN** (topologie, VLAN, trunks et router-on-a-stick déjà fonctionnels). Tu vas y ajouter un segment « Internet » simulé, puis traduire ta matrice de flux en ACL sur le routeur.\n\nRappel des populations : VLAN 20 utilisateurs (10.20.0.0/24), VLAN 22 caméras (10.20.1.128/26), VLAN 23 invités (10.20.1.192/26), VLAN 99 management (10.20.2.0/27, PC-ADMIN en 10.20.2.10 qui jouera aussi le rôle de NVR).",
+  "objective": "Une maquette où chaque flux suit la matrice : invités isolés de l'interne, caméras muettes sauf vers le NVR, management en forteresse — le tout prouvé par des tests ping/web documentés, y compris ceux qui doivent échouer.",
+  "difficulty": 4,
+  "skillIds": ["sec.firewall", "net.vlan", "net.subnetting"],
+  "tools": ["Cisco Packet Tracer", "Ton fichier .pkt du lab VLAN"],
+  "estimatedMinutes": 90,
+  "xp": 150,
+  "steps": [
+    {
+      "title": "Ajouter l'« Internet » simulé",
+      "instructions": "Ouvre ta maquette du lab VLAN. Ajoute un serveur (SRV-WEB) branché sur l'interface gi0/1 du routeur : configure gi0/1 en 203.0.113.1/24 (`no shutdown`) et le serveur en 203.0.113.10/24, passerelle 203.0.113.1. Active son service HTTP (onglet Services). Vérifie qu'un PC utilisateur ouvre http://203.0.113.10 dans son navigateur — avant tout filtrage, tout doit fonctionner.",
+      "hint": "203.0.113.0/24 est une plage réservée à la documentation (TEST-NET-3) — parfaite pour simuler Internet proprement. Si le web ne répond pas : vérifie le no shutdown de gi0/1 et la passerelle du serveur."
+    },
+    {
+      "title": "Rédiger la matrice avant de configurer",
+      "instructions": "Dans tes notes de lab, rédige la matrice de flux complète (8 lignes, comme dans la leçon) adaptée à la maquette : utilisateurs → Internet allow ; utilisateurs → caméras deny ; invités → Internet allow ; invités → interne deny ; caméras → NVR (10.20.2.10) allow ; caméras → reste deny ; admins → tout allow ; tout → management deny. Pour chaque ligne : la justification.",
+      "hint": "C'est l'étape que les débutants sautent — et c'est la plus importante. La matrice te dit aussi OÙ appliquer chaque contrôle : le trafic d'une population se filtre en « in » sur SA sous-interface. Trois ACL suffiront : invités, caméras, et la protection du management."
+    },
+    {
+      "title": "ACL des invités",
+      "instructions": "Sur le routeur, crée `ip access-list extended ACL-INVITES-IN` : deny du bloc invités (10.20.1.192 0.0.0.63) vers tout l'interne (10.20.0.0 0.0.3.255), puis permit ip any any. Applique-la en « in » sur gi0/0.23. Teste immédiatement : PC-INVITE → http://203.0.113.10 doit marcher, PC-INVITE → ping CAM-1 doit ÉCHOUER.",
+      "hint": "Le wildcard du /22 est 0.0.3.255 (256×4 − 1 dans les deux derniers octets). L'ordre deny-puis-permit est vital : inversé, le permit avale tout. Vérifie avec `show access-lists` que les compteurs du deny s'incrémentent quand l'invité tente son ping."
+    },
+    {
+      "title": "ACL des caméras",
+      "instructions": "Crée `ACL-CAMERAS-IN` : permit ip du bloc caméras (10.20.1.128 0.0.0.63) vers host 10.20.2.10 (le NVR), puis deny ip any any (explicite, pour la lisibilité). Applique en « in » sur gi0/0.22. Tests : CAM-1 → ping 10.20.2.10 OK ; CAM-1 → ping PC-A ÉCHEC ; CAM-1 → http://203.0.113.10 ÉCHEC (la caméra ne « téléphone » plus).",
+      "hint": "Ici on inverse la logique de l'ACL invités : on liste ce qui est permis (une seule destination) et on interdit tout le reste. C'est le moindre privilège à l'état pur — le modèle à suivre pour tous les objets connectés."
+    },
+    {
+      "title": "Protéger le management — et découvrir la limite du stateless",
+      "instructions": "Crée `ACL-VERS-MGMT` appliquée en « out » sur gi0/0.99 : permit ip 10.20.1.128 0.0.0.63 host 10.20.2.10 (flux caméras → NVR), permit icmp any 10.20.2.0 0.0.0.31 echo-reply, deny ip any any. Teste : PC-A → ping PC-ADMIN doit ÉCHOUER (le management est protégé)… et PC-ADMIN → ping PC-A doit MARCHER. Observe bien pourquoi la deuxième règle est indispensable.",
+      "hint": "Sans le « permit icmp … echo-reply », même les pings SORTANTS de l'admin échoueraient : les réponses (echo-reply) qui reviennent vers le VLAN 99 seraient jetées par l'ACL out. Tu viens de toucher du doigt la grande limite du stateless vue en leçon 2 : il faut penser au trafic retour à la main. Un pare-feu stateful gère ça tout seul avec sa table de connexions."
+    },
+    {
+      "title": "Recette finale et documentation",
+      "instructions": "Déroule la campagne de tests complète et note chaque résultat (attendu vs obtenu) : (1) PC-A → web Internet : OK ; (2) PC-A → CAM-1 : échec ; (3) PC-A → PC-ADMIN : échec ; (4) PC-INVITE → web Internet : OK ; (5) PC-INVITE → CAM-1 : échec ; (6) CAM-1 → NVR : OK ; (7) CAM-1 → Internet : échec ; (8) PC-ADMIN → PC-A : OK. Termine par `show access-lists` (compteurs à l'appui) et archive la config (`show run`) dans tes notes.",
+      "hint": "Une recette de filtrage teste AUSSI ce qui doit échouer — la moitié de tes 8 tests sont des échecs attendus, et c'est exactement ça, valider une politique. Si le test 2 passe encore : as-tu pensé à filtrer les utilisateurs, ou seulement les invités ? (Indice : ta ligne 2 de matrice mérite sa propre ACL sur gi0/0.20 — à toi de jouer, sur le modèle des invités.)"
+    }
+  ],
+  "validation": [
+    { "id": "v1", "criterion": "Le segment Internet simulé (203.0.113.0/24) fonctionne et le serveur web répond avant filtrage." },
+    { "id": "v2", "criterion": "Ma matrice de flux est rédigée avec une justification par ligne, AVANT la configuration." },
+    { "id": "v3", "criterion": "Les 3 ACL sont écrites, appliquées sur les bonnes sous-interfaces et dans le bon sens." },
+    { "id": "v4", "criterion": "Ma campagne de 8 tests est documentée — y compris les échecs attendus, tous confirmés." },
+    { "id": "v5", "criterion": "Les compteurs de show access-lists prouvent que mes deny travaillent." },
+    { "id": "v6", "criterion": "Je sais expliquer pourquoi le permit echo-reply est nécessaire, et ce qu'un pare-feu stateful changerait." }
+  ],
+  "debrief": "Regarde le chemin parcouru depuis la première mission : le bâtiment 2 était un réseau plat qui s'effondrait sur une boucle ; c'est maintenant une infrastructure segmentée (VLAN), adressée proprement (VLSM), transportée par des trunks durcis, routée, et désormais FILTRÉE selon une politique écrite et testée. Le ping invité → caméra qui te narguait échoue enfin — et tu peux le prouver, compteurs à l'appui. Retiens trois choses. Un : la matrice d'abord, la config ensuite — c'est elle qui fait de toi un ingénieur et pas un empileur de règles. Deux : une recette de filtrage valide autant les échecs attendus que les succès. Trois : tu as éprouvé physiquement la limite du stateless (le echo-reply manuel) — tu sais maintenant, de l'intérieur, pourquoi les pare-feu stateful existent. La suite logique de ton parcours : les services réseau (DHCP, DNS) pour rendre la maquette autonome, puis le routage dynamique quand le réseau grandira au-delà d'un routeur. Le RSSI, lui, est content : garde précieusement ce .pkt, c'est ton portfolio."
+}

@@ -1,0 +1,115 @@
+{
+  "id": "sec.fw.acl.quiz",
+  "title": "Quiz — Les ACL",
+  "xp": 50,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "acl-q1",
+      "prompt": "Comment une ACL évalue-t-elle un paquet ?",
+      "choices": [
+        { "id": "a", "text": "Toutes les règles sont évaluées, la plus restrictive gagne" },
+        { "id": "b", "text": "De haut en bas, la première règle qui correspond s'applique" },
+        { "id": "c", "text": "De bas en haut, la dernière règle écrite est prioritaire" },
+        { "id": "d", "text": "Les deny sont toujours évalués avant les permit" }
+      ],
+      "correct": ["b"],
+      "explanation": "Premier match gagnant : le routeur lit la liste dans l'ordre et applique la première règle correspondante, sans regarder les suivantes. C'est pour ça que l'ordre des règles est aussi important que leur contenu.",
+      "skillIds": ["sec.firewall"]
+    },
+    {
+      "type": "mcq",
+      "id": "acl-q2",
+      "prompt": "Un paquet ne correspond à aucune règle d'une ACL appliquée. Que devient-il ?",
+      "choices": [
+        { "id": "a", "text": "Il est transmis normalement" },
+        { "id": "b", "text": "Il est mis en file d'attente" },
+        { "id": "c", "text": "Il est jeté par le deny implicite de fin de liste" },
+        { "id": "d", "text": "Le routeur demande confirmation à l'administrateur" }
+      ],
+      "correct": ["c"],
+      "explanation": "Chaque ACL se termine par un « deny any » invisible : ce qui n'est pas explicitement autorisé est jeté. Conséquence pratique : toute ACL doit finir par l'autorisation de ce qui doit légitimement passer.",
+      "skillIds": ["sec.firewall"]
+    },
+    {
+      "type": "mcq",
+      "id": "acl-q3",
+      "prompt": "Quel est le wildcard mask pour cibler le réseau 10.20.1.128/26 ?",
+      "choices": [
+        { "id": "a", "text": "255.255.255.192" },
+        { "id": "b", "text": "0.0.0.63" },
+        { "id": "c", "text": "0.0.0.64" },
+        { "id": "d", "text": "0.0.0.255" }
+      ],
+      "correct": ["b"],
+      "explanation": "Wildcard = 255.255.255.255 − masque. Le /26 a pour masque 255.255.255.192 → wildcard 0.0.0.63. Moyen mnémotechnique : un /26 = blocs de 64 adresses → wildcard = 64 − 1 = 63.",
+      "skillIds": ["sec.firewall", "net.subnetting"]
+    },
+    {
+      "type": "mcq",
+      "id": "acl-q4",
+      "prompt": "Quel wildcard couvre tout le bloc 10.20.0.0/22 du bâtiment 2 ?",
+      "choices": [
+        { "id": "a", "text": "0.0.0.255" },
+        { "id": "b", "text": "0.0.1.255" },
+        { "id": "c", "text": "0.0.3.255" },
+        { "id": "d", "text": "0.3.255.255" }
+      ],
+      "correct": ["c"],
+      "explanation": "/22 → masque 255.255.252.0 → wildcard 255.255.255.255 − 255.255.252.0 = 0.0.3.255. Le /22 couvre 4 valeurs du 3ᵉ octet (0 à 3) et tout le 4ᵉ : les bits libres correspondent exactement à 3.255.",
+      "skillIds": ["sec.firewall", "net.subnetting"]
+    },
+    {
+      "type": "mcq",
+      "id": "acl-q5",
+      "prompt": "Quelle est la différence entre une ACL standard et une ACL étendue ?",
+      "choices": [
+        { "id": "a", "text": "La standard filtre sur la source uniquement ; l'étendue sur source, destination, protocole et ports" },
+        { "id": "b", "text": "La standard est plus rapide, l'étendue plus lente" },
+        { "id": "c", "text": "La standard filtre le trafic entrant, l'étendue le trafic sortant" },
+        { "id": "d", "text": "La standard est pour IPv4, l'étendue pour IPv6" }
+      ],
+      "correct": ["a"],
+      "explanation": "La standard (1-99) ne voit que l'adresse source — d'où son placement près de la destination pour limiter les dégâts collatéraux. L'étendue (100-199) filtre finement (source, destination, protocole, port) et se place près de la source. En pratique moderne : ACL étendue nommée presque partout.",
+      "skillIds": ["sec.firewall"]
+    },
+    {
+      "type": "mcq",
+      "id": "acl-q6",
+      "prompt": "Tu ajoutes « deny ip host 10.20.0.37 any » à la fin d'une ACL qui se termine par « permit ip any any ». Résultat ?",
+      "choices": [
+        { "id": "a", "text": "Le poste 10.20.0.37 est bloqué immédiatement" },
+        { "id": "b", "text": "Le deny ne sert à rien : le permit placé avant l'avale à chaque fois" },
+        { "id": "c", "text": "Le routeur refuse la configuration" },
+        { "id": "d", "text": "Seul le trafic ICMP du poste est bloqué" }
+      ],
+      "correct": ["b"],
+      "explanation": "Premier match gagnant : tout paquet du poste correspond d'abord au « permit ip any any » — le deny placé après n'est jamais évalué (ses compteurs resteront à 0 match, l'indice qui trahit ce genre d'erreur). Il faut insérer le deny AVANT le permit, avec un numéro de séquence inférieur.",
+      "skillIds": ["sec.firewall"]
+    },
+    {
+      "type": "truefalse",
+      "id": "acl-q7",
+      "prompt": "Une ACL écrite en configuration filtre le trafic dès sa création, même sans être appliquée à une interface.",
+      "answer": false,
+      "explanation": "Faux : une ACL n'agit qu'une fois attachée à une interface avec « ip access-group NOM in|out » (ou à une ligne VTY, etc.). Une ACL non appliquée est un texte inerte — vérifie toujours avec « show ip interface » qu'elle est bien en place, et dans le bon sens.",
+      "skillIds": ["sec.firewall"]
+    },
+    {
+      "type": "truefalse",
+      "id": "acl-q8",
+      "prompt": "Dans une ACL, « host 10.20.2.10 » est équivalent à « 10.20.2.10 0.0.0.0 ».",
+      "answer": true,
+      "explanation": "Vrai : le wildcard 0.0.0.0 signifie « tous les bits doivent correspondre exactement », donc une machine unique. Le mot-clé « host » est un raccourci lisible qui évite en plus la confusion masque/wildcard.",
+      "skillIds": ["sec.firewall"]
+    },
+    {
+      "type": "open",
+      "id": "acl-q9",
+      "prompt": "Un collègue a écrit cette ACL et l'a appliquée en « in » sur la sous-interface des utilisateurs : « ip access-list extended TEST » puis une seule ligne « deny tcp any any eq 23 » (pour bloquer Telnet). Depuis, les utilisateurs n'ont plus accès à rien du tout. Explique-lui le problème et donne la correction.",
+      "modelAnswer": "Son ACL bloque bien Telnet… puis le deny implicite de fin de liste jette TOUT le reste : rien n'autorise le trafic légitime, donc plus de web, plus de DNS, plus rien. Toute ACL doit se terminer par l'autorisation explicite de ce qui doit passer. Correction : ip access-list extended TEST → deny tcp any any eq 23 → permit ip any any. Le deny Telnet reste évalué en premier (premier match gagnant), et tout le reste circule normalement. Vérification ensuite avec show access-lists : les compteurs du permit doivent s'incrémenter.",
+      "explanation": "Les points attendus : identifier le deny implicite comme cause, rappeler qu'une ACL se termine toujours par ce qu'on autorise, corriger avec permit ip any any en fin de liste, et vérifier avec les compteurs de matches.",
+      "skillIds": ["sec.firewall"]
+    }
+  ]
+}

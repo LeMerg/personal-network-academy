@@ -1,0 +1,101 @@
+{
+  "id": "sec.fw.politique.quiz",
+  "title": "Quiz — Politique de filtrage",
+  "xp": 40,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "pol-q1",
+      "prompt": "Que signifie le principe du moindre privilège appliqué au filtrage réseau ?",
+      "choices": [
+        { "id": "a", "text": "Donner à chaque population uniquement les flux nécessaires à sa fonction" },
+        { "id": "b", "text": "Limiter le nombre d'administrateurs du pare-feu" },
+        { "id": "c", "text": "Utiliser les règles les plus courtes possibles" },
+        { "id": "d", "text": "Bloquer Internet pour tout le monde sauf la direction" }
+      ],
+      "correct": ["a"],
+      "explanation": "Chaque flux autorisé doit répondre à un besoin métier justifiable : les invités n'ont qu'Internet, les caméras ne parlent qu'au NVR. Toute autorisation au-delà du besoin est une surface d'attaque offerte sans contrepartie.",
+      "skillIds": ["sec.firewall", "sec.hardening"]
+    },
+    {
+      "type": "mcq",
+      "id": "pol-q2",
+      "prompt": "Qu'est-ce qu'une matrice de flux ?",
+      "choices": [
+        { "id": "a", "text": "Le tableau de routage du pare-feu" },
+        { "id": "b", "text": "Un document qui recense qui doit parler à qui, sur quel service, et pourquoi — avant toute configuration" },
+        { "id": "c", "text": "L'historique des connexions du pare-feu" },
+        { "id": "d", "text": "La liste des VLAN du réseau" }
+      ],
+      "correct": ["b"],
+      "explanation": "La matrice de flux est la politique elle-même : source, destination, service, action, justification. Elle se conçoit sur le papier avant de toucher aux équipements, et reste le document de référence — la configuration n'en est que la traduction.",
+      "skillIds": ["sec.firewall"]
+    },
+    {
+      "type": "mcq",
+      "id": "pol-q3",
+      "prompt": "Dans quel ordre organise-t-on les règles d'une politique de filtrage ?",
+      "choices": [
+        { "id": "a", "text": "Par ordre alphabétique des noms de règles" },
+        { "id": "b", "text": "Du général au spécifique, pour simplifier la lecture" },
+        { "id": "c", "text": "Exceptions ciblées d'abord, puis autorisations du spécifique au général, puis deny final journalisé" },
+        { "id": "d", "text": "Les permit d'abord, les deny ensuite" }
+      ],
+      "correct": ["c"],
+      "explanation": "Premier match gagnant oblige : les blocages et exceptions précis passent en premier, les autorisations suivent du plus fin au plus large, et un deny explicite journalisé ferme la marche. Du général au spécifique (réponse b), les règles larges avaleraient les fines.",
+      "skillIds": ["sec.firewall"]
+    },
+    {
+      "type": "mcq",
+      "id": "pol-q4",
+      "prompt": "Pourquoi journaliser les deny inter-zones ?",
+      "choices": [
+        { "id": "a", "text": "Pour ralentir les attaquants" },
+        { "id": "b", "text": "Parce que c'est une obligation légale universelle" },
+        { "id": "c", "text": "Pour détecter scans, infections et erreurs de configuration — le filtrage devient aussi un capteur" },
+        { "id": "d", "text": "Pour facturer les services aux utilisateurs" }
+      ],
+      "correct": ["c"],
+      "explanation": "Un deny silencieux protège sans prévenir. Journalisé, il révèle le poste qui scanne, le malware qui tente de sortir, ou l'application légitime bloquée par erreur — souvent avant même le ticket de l'utilisateur. Les logs de deny sont la moitié de la valeur du filtrage.",
+      "skillIds": ["sec.firewall"]
+    },
+    {
+      "type": "truefalse",
+      "id": "pol-q5",
+      "prompt": "Ajouter une règle « allow any any » en fin de politique est acceptable temporairement pour éviter les tickets pendant une migration.",
+      "answer": false,
+      "explanation": "Faux — c'est l'anti-modèle par excellence : cette règle annule toute la politique (le deny final ne voit plus jamais un paquet), et les « temporaires » de migration ont la fâcheuse habitude de devenir éternels. Si une application casse, on identifie son flux exact et on l'autorise précisément, avec une justification.",
+      "skillIds": ["sec.firewall"]
+    },
+    {
+      "type": "truefalse",
+      "id": "pol-q6",
+      "prompt": "Les équipements comme les caméras et les imprimantes méritent une politique de sortie plus stricte que celle des utilisateurs.",
+      "answer": true,
+      "explanation": "Vrai : ce sont les équipements les moins durcis du réseau (firmwares rarement mis à jour, mots de passe d'usine), donc les plus faciles à compromettre. Une caméra n'a aucun besoin légitime de parler à Internet : son unique flux autorisé est vers le serveur d'enregistrement, tout le reste en deny journalisé.",
+      "skillIds": ["sec.firewall", "sec.hardening"]
+    },
+    {
+      "type": "mcq",
+      "id": "pol-q7",
+      "prompt": "Lors d'une revue de politique, tu trouves une règle allow sans justification, à 0 match depuis un an. Que fais-tu ?",
+      "choices": [
+        { "id": "a", "text": "On la garde : elle ne gêne personne puisqu'elle ne matche pas" },
+        { "id": "b", "text": "On enquête (propriétaire, besoin d'origine), puis on la désactive et on la supprime si rien ne casse" },
+        { "id": "c", "text": "On la transforme en deny pour être sûr" },
+        { "id": "d", "text": "On augmente sa priorité pour vérifier si elle sert" }
+      ],
+      "correct": ["b"],
+      "explanation": "Une règle injustifiée et inutilisée est une dette de sécurité : elle attend qu'une réattribution d'adresse ou un changement de contexte la rende dangereuse (le classique RDP ouvert vers l'ancienne IP d'un prestataire). La démarche propre : enquêter, désactiver, observer, supprimer, documenter.",
+      "skillIds": ["sec.firewall"]
+    },
+    {
+      "type": "open",
+      "id": "pol-q8",
+      "prompt": "Rédige les lignes de la matrice de flux pour le Wi-Fi invités et pour les caméras du bâtiment 2 (sources, destinations, services, actions, justifications).",
+      "modelAnswer": "Invités : (1) Invités → Internet, services HTTP/HTTPS/DNS, allow — navigation des visiteurs ; (2) Invités → tout le réseau interne 10.20.0.0/22, tous services, deny + log — isolation totale, aucun besoin métier. Caméras : (3) Caméras → serveur NVR (zone management), flux vidéo, allow — enregistrement, c'est leur unique fonction ; (4) Caméras → tout le reste, Internet compris, deny + log — une caméra compromise ne doit ni se propager ni téléphoner à l'extérieur. Dans les deux cas, les deny sont journalisés pour détecter les comportements anormaux.",
+      "explanation": "Les attendus : allow minimal justifié (Internet pour les invités, NVR seul pour les caméras), deny + log sur tout le reste, et l'esprit moindre privilège — en particulier le blocage de la sortie Internet des caméras, le piège que la plupart des débutants oublient.",
+      "skillIds": ["sec.firewall"]
+    }
+  ]
+}

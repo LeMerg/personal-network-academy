@@ -1,0 +1,116 @@
+{
+  "id": "sec.fw.parefeu.quiz",
+  "title": "Quiz — Le pare-feu",
+  "xp": 40,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "fw-q1",
+      "prompt": "Quelle est la différence fondamentale entre un filtrage stateless et un pare-feu stateful ?",
+      "choices": [
+        { "id": "a", "text": "Le stateful est matériel, le stateless est logiciel" },
+        { "id": "b", "text": "Le stateful maintient une table de connexions et laisse passer automatiquement le trafic retour des sessions autorisées" },
+        { "id": "c", "text": "Le stateless est plus sécurisé car plus strict" },
+        { "id": "d", "text": "Le stateful ne fonctionne qu'avec TCP" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le stateful se souvient : chaque connexion autorisée est enregistrée, et ses paquets de retour passent sans règle supplémentaire. Le stateless juge chaque paquet isolément — il faudrait ouvrir explicitement les flux retour, avec les failles que ça implique.",
+      "skillIds": ["sec.firewall"]
+    },
+    {
+      "type": "mcq",
+      "id": "fw-q2",
+      "prompt": "Qu'est-ce qu'une DMZ ?",
+      "choices": [
+        { "id": "a", "text": "Une zone sans aucun filtrage, pour les tests" },
+        { "id": "b", "text": "Une zone isolée qui héberge les services exposés à Internet" },
+        { "id": "c", "text": "Le réseau Wi-Fi des invités" },
+        { "id": "d", "text": "La zone de management des équipements réseau" }
+      ],
+      "correct": ["b"],
+      "explanation": "La DMZ accueille les serveurs que l'extérieur doit joindre (web, mail, VPN). Ils sont exposés, donc « sacrifiables » : la compromission d'un serveur en DMZ ne donne pas accès au réseau interne, car les flux DMZ → Inside sont quasi inexistants.",
+      "skillIds": ["sec.firewall"]
+    },
+    {
+      "type": "mcq",
+      "id": "fw-q3",
+      "prompt": "Quelle est la politique par défaut d'un pare-feu correctement configuré ?",
+      "choices": [
+        { "id": "a", "text": "Tout autoriser, puis bloquer les menaces connues" },
+        { "id": "b", "text": "Tout bloquer, puis autoriser explicitement les flux nécessaires" },
+        { "id": "c", "text": "Autoriser le trafic sortant, bloquer tout le trafic entrant" },
+        { "id": "d", "text": "Laisser l'IA du pare-feu décider au cas par cas" }
+      ],
+      "correct": ["b"],
+      "explanation": "Deny all par défaut : on ne décrit que ce qu'on autorise, tout le reste est jeté et journalisé. La réponse c est un piège séduisant : le sortant aussi doit être filtré — c'est par là que les malwares communiquent et que les données s'exfiltrent.",
+      "skillIds": ["sec.firewall"]
+    },
+    {
+      "type": "mcq",
+      "id": "fw-q4",
+      "prompt": "Quels champs composent une règle de pare-feu classique ? (plusieurs réponses)",
+      "choices": [
+        { "id": "a", "text": "Source" },
+        { "id": "b", "text": "Destination" },
+        { "id": "c", "text": "Service / port" },
+        { "id": "d", "text": "Action (allow/deny)" },
+        { "id": "e", "text": "Adresse MAC du switch" }
+      ],
+      "correct": ["a", "b", "c", "d"],
+      "explanation": "Une règle répond toujours aux mêmes questions : qui (source), vers qui (destination), pour quoi faire (service), verdict (action) — plus la journalisation. L'adresse MAC du switch n'a rien à voir : le pare-feu travaille en couches 3-7.",
+      "skillIds": ["sec.firewall"]
+    },
+    {
+      "type": "truefalse",
+      "id": "fw-q5",
+      "prompt": "Le NAT constitue une protection de sécurité suffisante pour un réseau domestique ou une PME.",
+      "answer": false,
+      "explanation": "Faux. Le NAT traduit des adresses, c'est tout : il n'empêche aucune connexion sortante (celles des malwares), n'inspecte rien, ne journalise rien, et une simple redirection de port l'annule. L'obstacle qu'il oppose aux connexions entrantes est un effet de bord, pas une politique. La sécurité vient du filtrage stateful.",
+      "skillIds": ["sec.firewall"]
+    },
+    {
+      "type": "truefalse",
+      "id": "fw-q6",
+      "prompt": "Avec un filtrage stateless, autoriser les utilisateurs à naviguer en HTTPS implique d'écrire aussi une règle pour le trafic de retour.",
+      "answer": true,
+      "explanation": "Vrai — et c'est exactement la faiblesse que le stateful corrige. En stateless, les réponses du serveur (port 443 vers un port aléatoire du client) doivent être explicitement autorisées, ce qui ouvre la porte à des paquets forgés « déguisés » en réponses. Le stateful, lui, ne laisse passer que les retours de connexions réellement établies.",
+      "skillIds": ["sec.firewall"]
+    },
+    {
+      "type": "mcq",
+      "id": "fw-q7",
+      "prompt": "Pourquoi les pare-feu nouvelle génération (NGFW) inspectent-ils la couche applicative ?",
+      "choices": [
+        { "id": "a", "text": "Parce que le chiffrement a disparu du web" },
+        { "id": "b", "text": "Parce qu'aujourd'hui presque tout passe par le port 443 : le port ne dit plus ce que fait le trafic" },
+        { "id": "c", "text": "Pour accélérer le routage des paquets" },
+        { "id": "d", "text": "Pour remplacer les VLAN" }
+      ],
+      "correct": ["b"],
+      "explanation": "Intranet, YouTube, Teams et le tunnel d'un malware utilisent tous TCP/443. Filtrer par port ne distingue plus rien : le NGFW identifie l'application dans le flux, filtre par catégorie d'URL, applique un IPS et des règles par identité d'utilisateur.",
+      "skillIds": ["sec.firewall"]
+    },
+    {
+      "type": "mcq",
+      "id": "fw-q8",
+      "prompt": "L'entreprise veut héberger son site web public en interne. Quelle est la bonne architecture ?",
+      "choices": [
+        { "id": "a", "text": "Serveur dans le LAN + redirection du port 443 sur la box" },
+        { "id": "b", "text": "Serveur en DMZ, règle Outside → DMZ limitée à TCP/443 vers ce seul serveur, aucun flux DMZ → LAN" },
+        { "id": "c", "text": "Serveur dans le VLAN management pour le protéger" },
+        { "id": "d", "text": "Serveur dans le LAN avec une ACL sur le switch" }
+      ],
+      "correct": ["b"],
+      "explanation": "Un service exposé vit en DMZ : s'il est compromis, l'attaquant reste enfermé dans une zone sans accès à l'interne. La redirection de port vers le LAN (réponse a) transforme chaque vulnérabilité du serveur en porte d'entrée directe vers tout le réseau.",
+      "skillIds": ["sec.firewall"]
+    },
+    {
+      "type": "open",
+      "id": "fw-q9",
+      "prompt": "Explique le fonctionnement d'un pare-feu stateful à un collègue débutant, avec une analogie de la vie courante.",
+      "modelAnswer": "Imagine le videur d'un club privé avec une liste : quand quelqu'un de la maison sort chercher une pizza, le videur note « untel est sorti, il va revenir avec une livraison ». Quand le livreur se présente, le videur vérifie sa liste : la commande existe, il correspond → il entre. Un inconnu qui se présente en prétendant « livrer une pizza » sans commande enregistrée est refoulé. Le pare-feu stateful fait pareil : il note chaque connexion sortante autorisée dans sa table (adresses, ports, état), laisse revenir les réponses qui correspondent à une connexion réelle, et jette tout paquet « réponse » qui ne correspond à rien. On n'a donc jamais besoin d'ouvrir grand la porte aux retours : la table s'en charge, connexion par connexion.",
+      "explanation": "Les points attendus : la mémoire des connexions initiées (la « liste »), la vérification des retours contre cette mémoire, le rejet des paquets sans connexion associée, et la conséquence pratique — pas de règle retour à écrire.",
+      "skillIds": ["sec.firewall"]
+    }
+  ]
+}
