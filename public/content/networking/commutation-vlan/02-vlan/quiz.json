@@ -1,0 +1,116 @@
+{
+  "id": "net.comm.vlan.quiz",
+  "title": "Quiz — Les VLAN",
+  "xp": 40,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "vlan-q1",
+      "prompt": "Qu'est-ce qu'un VLAN, fondamentalement ?",
+      "choices": [
+        { "id": "a", "text": "Un réseau Wi-Fi virtuel" },
+        { "id": "b", "text": "Un domaine de broadcast logique découpé dans un ou plusieurs switches" },
+        { "id": "c", "text": "Un tunnel chiffré entre deux sites" },
+        { "id": "d", "text": "Un sous-réseau IP" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le VLAN découpe le domaine de broadcast au niveau 2 : les trames restent confinées dans leur VLAN. Le tunnel chiffré, c'est le VPN (une lettre de différence, deux mondes). Et le sous-réseau IP est le pendant couche 3 du VLAN — associés par convention, mais distincts.",
+      "skillIds": ["net.vlan"]
+    },
+    {
+      "type": "mcq",
+      "id": "vlan-q2",
+      "prompt": "Quelle est la plage des identifiants VLAN utilisables ?",
+      "choices": [
+        { "id": "a", "text": "0 à 255" },
+        { "id": "b", "text": "1 à 4094" },
+        { "id": "c", "text": "1 à 65535" },
+        { "id": "d", "text": "1 à 1024" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le champ VLAN ID du tag 802.1Q fait 12 bits → 4096 valeurs, dont 0 et 4095 sont réservées : la plage utilisable va de 1 à 4094.",
+      "skillIds": ["net.vlan"]
+    },
+    {
+      "type": "mcq",
+      "id": "vlan-q3",
+      "prompt": "Deux PC branchés sur le même switch, l'un dans le VLAN 20, l'autre dans le VLAN 23, correctement configurés en IP. Que se passe-t-il si le premier ping le second ?",
+      "choices": [
+        { "id": "a", "text": "Le ping fonctionne : ils sont sur le même switch" },
+        { "id": "b", "text": "Le ping échoue : les VLAN sont étanches sans routeur" },
+        { "id": "c", "text": "Le ping fonctionne mais lentement" },
+        { "id": "d", "text": "Le switch fusionne automatiquement les deux VLAN" }
+      ],
+      "correct": ["b"],
+      "explanation": "Les trames ne franchissent jamais la frontière d'un VLAN — même ARP n'y parvient pas. Pour que deux VLAN communiquent, il faut un équipement de couche 3 (routeur ou switch L3) : c'est le routage inter-VLAN, objet de la leçon suivante.",
+      "skillIds": ["net.vlan"]
+    },
+    {
+      "type": "mcq",
+      "id": "vlan-q4",
+      "prompt": "Quelles commandes affectent le port fa0/5 au VLAN 20 en mode accès ?",
+      "choices": [
+        { "id": "a", "text": "switchport mode access puis switchport access vlan 20" },
+        { "id": "b", "text": "switchport mode trunk puis switchport trunk vlan 20" },
+        { "id": "c", "text": "vlan 20 enable sur l'interface" },
+        { "id": "d", "text": "ip vlan 20 sur l'interface" }
+      ],
+      "correct": ["a"],
+      "explanation": "Sur l'interface : `switchport mode access` (le port transporte un seul VLAN, sans étiquette) puis `switchport access vlan 20`. Vérification avec `show vlan brief`. Le mode trunk sert aux liens entre équipements, pas aux machines.",
+      "skillIds": ["net.vlan"]
+    },
+    {
+      "type": "mcq",
+      "id": "vlan-q5",
+      "prompt": "Quels sont les bénéfices des VLAN ? (plusieurs réponses)",
+      "choices": [
+        { "id": "a", "text": "Limiter la portée des broadcasts" },
+        { "id": "b", "text": "Cloisonner les populations (invités, caméras, management…)" },
+        { "id": "c", "text": "Augmenter le débit physique des câbles" },
+        { "id": "d", "text": "Réorganiser le réseau sans recâbler" },
+        { "id": "e", "text": "Chiffrer le trafic des utilisateurs" }
+      ],
+      "correct": ["a", "b", "d"],
+      "explanation": "Les VLAN réduisent les domaines de broadcast, cloisonnent logiquement, et permettent de changer un poste de « réseau » par simple configuration du port. Ils n'accélèrent pas les câbles et ne chiffrent rien — la confusion VLAN/VPN est un grand classique.",
+      "skillIds": ["net.vlan"]
+    },
+    {
+      "type": "truefalse",
+      "id": "vlan-q6",
+      "prompt": "En entreprise, chaque VLAN est généralement associé à exactement un sous-réseau IP.",
+      "answer": true,
+      "explanation": "Vrai : c'est la règle « 1 VLAN = 1 sous-réseau ». Le VLAN isole en couche 2, le sous-réseau structure en couche 3, et la passerelle du sous-réseau est l'interface du routeur dans ce VLAN. Ton plan d'adressage et ton plan VLAN sont les deux faces du même document.",
+      "skillIds": ["net.vlan", "net.subnetting"]
+    },
+    {
+      "type": "truefalse",
+      "id": "vlan-q7",
+      "prompt": "Laisser tous les ports dans le VLAN 1 par défaut est acceptable en production tant que le réseau fonctionne.",
+      "answer": false,
+      "explanation": "Faux. Le VLAN 1 est la configuration d'usine : trafic de contrôle du switch et utilisateurs mélangés, comportement connu de tous les attaquants. Bonne pratique : VLAN management dédié, ports utilisateurs dans leurs VLAN respectifs, ports inutilisés éteints dans un VLAN blackhole, VLAN 1 abandonné.",
+      "skillIds": ["net.vlan"]
+    },
+    {
+      "type": "mcq",
+      "id": "vlan-q8",
+      "prompt": "Que fait-on des ports non utilisés d'un switch, selon les bonnes pratiques ?",
+      "choices": [
+        { "id": "a", "text": "On les laisse dans le VLAN 1 pour un brassage rapide" },
+        { "id": "b", "text": "On les met en trunk pour plus de flexibilité" },
+        { "id": "c", "text": "On les éteint (shutdown) et on les parque dans un VLAN inutilisé" },
+        { "id": "d", "text": "On les supprime de la configuration" }
+      ],
+      "correct": ["c"],
+      "explanation": "Un port actif sur une prise murale libre est une porte d'entrée physique dans le réseau. Shutdown + VLAN blackhole (ex. 999) : le port ne sert à rien tant qu'un administrateur ne l'active pas volontairement, avec traçabilité.",
+      "skillIds": ["net.vlan", "sec.hardening"]
+    },
+    {
+      "type": "open",
+      "id": "vlan-q9",
+      "prompt": "Ta responsable te demande : « pourquoi passer deux jours à mettre des VLAN partout alors que le réseau marche déjà ? » Réponds en 3-4 phrases avec des arguments concrets.",
+      "modelAnswer": "Aujourd'hui, tout le bâtiment partage un seul domaine de broadcast : chaque annonce ARP dérange les 200 machines, et un incident comme celui du bâtiment 2 se propage partout instantanément. Les VLAN cloisonnent : un visiteur du Wi-Fi ne peut plus voir les caméras ni les serveurs, et une tempête ou une infection reste confinée à son segment. Ils rendent aussi le réseau lisible et évolutif : déplacer un service devient un changement de configuration, pas un recâblage. Enfin, c'est le prérequis de toute politique de sécurité sérieuse : on ne peut filtrer entre populations que si elles sont d'abord séparées.",
+      "explanation": "Les arguments attendus : réduction des broadcasts et confinement des incidents, cloisonnement de sécurité (invités/caméras/management), souplesse d'exploitation, et fondation pour le filtrage inter-VLAN.",
+      "skillIds": ["net.vlan"]
+    }
+  ]
+}

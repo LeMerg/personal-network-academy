@@ -1,0 +1,115 @@
+{
+  "id": "net.comm.switching.quiz",
+  "title": "Quiz — La commutation Ethernet",
+  "xp": 40,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "sw-q1",
+      "prompt": "Quel champ de la trame le switch utilise-t-il pour remplir sa table MAC ?",
+      "choices": [
+        { "id": "a", "text": "L'adresse MAC de destination" },
+        { "id": "b", "text": "L'adresse MAC source" },
+        { "id": "c", "text": "L'adresse IP source" },
+        { "id": "d", "text": "Le champ EtherType" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le switch apprend en lisant la MAC **source** des trames entrantes : « cette machine parle depuis ce port, donc elle est derrière ». La MAC de destination sert ensuite à décider où commuter — mais l'apprentissage, c'est la source.",
+      "skillIds": ["net.ethernet"]
+    },
+    {
+      "type": "mcq",
+      "id": "sw-q2",
+      "prompt": "Un switch reçoit une trame vers une adresse MAC absente de sa table. Que fait-il ?",
+      "choices": [
+        { "id": "a", "text": "Il jette la trame" },
+        { "id": "b", "text": "Il la renvoie à l'expéditeur avec une erreur" },
+        { "id": "c", "text": "Il la diffuse sur tous les ports sauf celui d'origine" },
+        { "id": "d", "text": "Il interroge le serveur DHCP" }
+      ],
+      "correct": ["c"],
+      "explanation": "Destination inconnue = flooding : la trame sort par tous les ports sauf celui d'arrivée. La machine visée répondra, et cette réponse permettra au switch d'apprendre sa position. Même comportement pour les broadcasts.",
+      "skillIds": ["net.ethernet"]
+    },
+    {
+      "type": "mcq",
+      "id": "sw-q3",
+      "prompt": "Sur un switch 24 ports sans VLAN, combien y a-t-il de domaines de collision et de domaines de broadcast ?",
+      "choices": [
+        { "id": "a", "text": "1 domaine de collision, 24 domaines de broadcast" },
+        { "id": "b", "text": "24 domaines de collision, 1 domaine de broadcast" },
+        { "id": "c", "text": "24 et 24" },
+        { "id": "d", "text": "1 et 1" }
+      ],
+      "correct": ["b"],
+      "explanation": "Chaque port du switch est son propre domaine de collision (et en full duplex, il n'y a même plus de collisions). En revanche les broadcasts traversent tout le switch : un seul domaine de broadcast. C'est précisément ce que les VLAN vont découper.",
+      "skillIds": ["net.ethernet"]
+    },
+    {
+      "type": "truefalse",
+      "id": "sw-q4",
+      "prompt": "En full duplex, les collisions Ethernet n'existent plus.",
+      "answer": true,
+      "explanation": "Vrai : en full duplex, émission et réception utilisent des paires de fils séparées, chacun peut parler en même temps. Les collisions (et CSMA/CD) appartiennent à l'époque des hubs et du half duplex. Des « late collisions » sur un lien moderne = suspecter un duplex mismatch.",
+      "skillIds": ["net.ethernet"]
+    },
+    {
+      "type": "mcq",
+      "id": "sw-q5",
+      "prompt": "Quel est le rôle de Spanning Tree (STP) ?",
+      "choices": [
+        { "id": "a", "text": "Accélérer la commutation des trames" },
+        { "id": "b", "text": "Chiffrer le trafic entre les switches" },
+        { "id": "c", "text": "Bloquer logiquement les liens redondants pour empêcher les boucles" },
+        { "id": "d", "text": "Attribuer les adresses IP aux switches" }
+      ],
+      "correct": ["c"],
+      "explanation": "STP élit un root bridge, calcule un arbre sans boucle et met les liens redondants en blocage. La redondance physique reste disponible en secours, mais aucune trame ne tourne en rond. Sans STP, la première boucle déclenche une tempête de broadcast.",
+      "skillIds": ["net.ethernet"]
+    },
+    {
+      "type": "mcq",
+      "id": "sw-q6",
+      "prompt": "Pourquoi une tempête de broadcast ne s'arrête-t-elle jamais d'elle-même ?",
+      "choices": [
+        { "id": "a", "text": "Parce que les switches sont trop lents pour la stopper" },
+        { "id": "b", "text": "Parce qu'une trame Ethernet n'a pas de TTL : rien ne la fait expirer" },
+        { "id": "c", "text": "Parce que le serveur DHCP relance les trames" },
+        { "id": "d", "text": "Parce que STP amplifie les broadcasts" }
+      ],
+      "correct": ["b"],
+      "explanation": "Contrairement au paquet IP (dont le TTL décrémente à chaque routeur), la trame Ethernet ne porte aucun compteur de vie. Dans une boucle, elle circule et se démultiplie indéfiniment — jusqu'à ce qu'on casse physiquement la boucle ou que STP/storm-control intervienne.",
+      "skillIds": ["net.ethernet", "net.osi"]
+    },
+    {
+      "type": "mcq",
+      "id": "sw-q7",
+      "prompt": "Quelle protection coupe automatiquement un port d'accès si quelqu'un y branche un switch ?",
+      "choices": [
+        { "id": "a", "text": "PortFast" },
+        { "id": "b", "text": "BPDU Guard" },
+        { "id": "c", "text": "Le contrôle de flux 802.3x" },
+        { "id": "d", "text": "L'auto-négociation" }
+      ],
+      "correct": ["b"],
+      "explanation": "BPDU Guard surveille les ports d'accès : si un BPDU (message STP, donc émis par un switch) y arrive, le port passe en err-disabled immédiatement. PortFast, lui, accélère seulement l'activation du port — les deux se configurent ensemble sur les ports utilisateurs.",
+      "skillIds": ["net.ethernet"]
+    },
+    {
+      "type": "truefalse",
+      "id": "sw-q8",
+      "prompt": "Un switch de couche 2 choisit le port de sortie en fonction de l'adresse IP de destination.",
+      "answer": false,
+      "explanation": "Faux : un switch L2 ne lit que les adresses MAC. Il ignore totalement le contenu IP de la trame — c'est le routeur (ou un switch L3) qui travaille avec les adresses IP.",
+      "skillIds": ["net.ethernet", "net.osi"]
+    },
+    {
+      "type": "open",
+      "id": "sw-q9",
+      "prompt": "Table MAC vide. PC-A (port 2) fait un ping vers PC-B (port 9), en commençant par une requête ARP. Décris ce que fait le switch pour chacune des deux premières trames (l'ARP de A, la réponse de B).",
+      "modelAnswer": "Trame 1 — la requête ARP de A est un broadcast : le switch apprend d'abord « MAC de A = port 2 » en lisant la source, puis, la destination étant FF:FF:FF:FF:FF:FF, il diffuse la trame sur tous les ports sauf le 2. Trame 2 — B répond en unicast vers la MAC de A : le switch apprend « MAC de B = port 9 », trouve la MAC de A dans sa table, et commute la réponse uniquement vers le port 2. À partir de là, les échanges A↔B sont commutés port à port sans déranger les autres machines.",
+      "explanation": "Les points clés : apprentissage systématique de la MAC source à chaque trame, flooding du broadcast ARP, puis commutation ciblée dès que la table connaît la destination.",
+      "skillIds": ["net.ethernet"]
+    }
+  ]
+}

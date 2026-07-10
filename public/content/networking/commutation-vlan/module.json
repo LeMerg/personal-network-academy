@@ -1,0 +1,7 @@
+{
+  "id": "net.commutation",
+  "title": "Commutation & VLAN",
+  "description": "Comment un switch pense, comment segmenter un réseau en VLAN, et comment faire communiquer le tout : trunks 802.1Q et routage inter-VLAN. Le module où le bâtiment 2 prend enfin sa revanche.",
+  "order": 3,
+  "prerequisites": ["net.fondamentaux", "net.adressage"]
+}
