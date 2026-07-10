@@ -1,0 +1,53 @@
+{
+  "id": "net.lab.services-batiment2",
+  "kind": "lab",
+  "title": "Rendre le bâtiment 2 autonome : DHCP & DNS (Packet Tracer)",
+  "context": "Ta maquette du bâtiment 2 fonctionne, elle est segmentée en VLAN et filtrée par ACL — mais chaque poste a encore son adresse **saisie à la main**, et personne ne résout de noms. Chez **Delacroix Assurances**, c'est le moment d'industrialiser : un serveur qui distribue les adresses de tous les VLAN, et un DNS interne qui résout les noms des services.\n\nTu repars de **ton fichier .pkt du lab ACL** (VLAN, trunks, routage inter-VLAN et filtrage déjà en place). Le serveur PC-ADMIN / NVR du VLAN management (10.20.2.10) va devenir ton serveur DHCP + DNS.\n\nAttention : ce lab a un twist. Tes ACL du lab précédent vont **casser** le DHCP — et c'est voulu. Tu vas devoir faire évoluer ta politique de filtrage, exactement comme en production quand on ajoute un service.",
+  "objective": "Un bâtiment 2 où chaque VLAN reçoit ses adresses par DHCP relayé, où un DNS interne résout les noms des services, et où la politique de filtrage a été ajustée pour laisser passer ces nouveaux flux — le tout validé par des tests.",
+  "difficulty": 4,
+  "skillIds": ["net.dhcp", "net.dns", "net.vlan"],
+  "tools": ["Cisco Packet Tracer", "Ton fichier .pkt du lab ACL"],
+  "estimatedMinutes": 90,
+  "xp": 160,
+  "steps": [
+    {
+      "title": "Configurer le serveur DHCP",
+      "instructions": "Sur le serveur 10.20.2.10 (onglet Services → DHCP), crée une étendue par VLAN à servir. Pour le VLAN 20 : default gateway 10.20.0.1, DNS server 10.20.2.10, start IP 10.20.0.50, subnet mask 255.255.255.0, max users ~200. Répète pour le VLAN 23 (invités) : gateway 10.20.1.193, start 10.20.1.200, masque /26. Active chaque pool (On).",
+      "hint": "Fais démarrer les pools APRÈS la zone statique de ton plan (.50 pour les utilisateurs, .200 pour les invités) : les passerelles, le serveur et les équipements fixes vivent dans le début de plage, jamais distribué. Chaque étendue reprend exactement le sous-réseau du VLAN correspondant."
+    },
+    {
+      "title": "Activer le relais DHCP sur les passerelles",
+      "instructions": "Sur R-BAT2, ajoute « ip helper-address 10.20.2.10 » sur chaque sous-interface qui doit recevoir le DHCP : gi0/0.20 et gi0/0.23. Passe les postes concernés en « DHCP » (config IP → DHCP au lieu de Static) et observe.",
+      "hint": "Sans le relais, le Discover (broadcast) meurt dans son VLAN et n'atteint jamais le serveur du VLAN management. Le routeur le convertit en unicast et renseigne giaddr, ce qui indique au serveur quelle étendue utiliser. Si un poste tombe en 169.254 : le helper est-il sur la bonne sous-interface ?"
+    },
+    {
+      "title": "Diagnostiquer le blocage (le twist)",
+      "instructions": "Surprise probable : les postes du VLAN 20 restent en 169.254 alors que le relais est bien configuré. Enquête. Souviens-toi de ce que fait ton ACL du lab précédent, et de la façon dont le trafic DHCP relayé circule entre le VLAN 20 et le serveur du VLAN 99 (management). Note ta conclusion dans tes notes AVANT de corriger.",
+      "hint": "Ton ACL-VERS-MGMT (appliquée en out sur gi0/0.99) protège le management en jetant tout sauf le flux caméras et les echo-reply. Or le DHCP relayé arrive vers 10.20.2.10 en UDP 67 (bootps) : il est jeté ! Ta politique de sécurité, écrite avant l'existence du service DHCP, doit maintenant l'autoriser explicitement. C'est exactement ainsi qu'évoluent les vraies politiques."
+    },
+    {
+      "title": "Faire évoluer la politique de filtrage",
+      "instructions": "Ajoute à ACL-VERS-MGMT, AVANT le deny final, une règle autorisant le DHCP relayé vers le serveur : « permit udp any host 10.20.2.10 eq bootps ». Documente ce changement dans ta matrice de flux (nouvelle ligne : relais DHCP → serveur, justification : service d'adressage). Repasse les postes en DHCP et vérifie qu'ils obtiennent enfin une adresse du bon pool.",
+      "hint": "Utilise les numéros de séquence pour insérer la règle avant le deny final (ex. une séquence inférieure). Vérifie avec show access-lists que les compteurs de la nouvelle règle grimpent quand un poste renouvelle. Leçon de fond : ajouter un service = mettre à jour la politique, pas la contourner avec un any-any."
+    },
+    {
+      "title": "Configurer le DNS interne",
+      "instructions": "Sur le même serveur (Services → DNS), active le service et crée des enregistrements A : srv.delacroix.local → 10.20.2.10, nvr.delacroix.local → 10.20.2.10, passerelle.delacroix.local → 10.20.0.1. Assure-toi que les étendues DHCP distribuent bien 10.20.2.10 comme serveur DNS. Ajoute aussi la règle de filtrage nécessaire : permit udp vers le serveur eq domain (53).",
+      "hint": "Le DNS écoute sur le port 53 (domain) : comme pour le DHCP, si les clients d'un VLAN filtré doivent l'interroger, la politique doit l'autoriser vers 10.20.2.10. Même démarche : règle précise, documentée, avant le deny."
+    },
+    {
+      "title": "Recette complète",
+      "instructions": "Déroule et documente : (1) un poste VLAN 20 en DHCP obtient une adresse en 10.20.0.50+, avec la bonne passerelle et le bon DNS (vérifie avec ipconfig /all dans l'invite du poste) ; (2) même chose pour un invité (10.20.1.200+) ; (3) depuis un poste, nslookup srv.delacroix.local renvoie 10.20.2.10 ; (4) les tests de sécurité du lab précédent passent TOUJOURS (invité → caméra échoue encore, etc.). Archive ta config et ta matrice mise à jour.",
+      "hint": "Le point 4 est crucial : en ajoutant des flux, tu ne dois pas avoir rouvert de brèche. Une bonne évolution de politique ajoute le strict nécessaire sans casser l'existant. Si un test de sécurité échoue maintenant, c'est que ta nouvelle règle est trop large — resserre-la."
+    }
+  ],
+  "validation": [
+    { "id": "v1", "criterion": "Le serveur distribue une étendue par VLAN, avec passerelle et DNS corrects, plages démarrant après la zone statique." },
+    { "id": "v2", "criterion": "Le relais (ip helper-address) est en place sur les sous-interfaces concernées." },
+    { "id": "v3", "criterion": "J'ai diagnostiqué par moi-même le blocage DHCP causé par l'ACL de management, et je sais l'expliquer." },
+    { "id": "v4", "criterion": "La politique de filtrage a été mise à jour (DHCP bootps, DNS domain) et documentée dans la matrice." },
+    { "id": "v5", "criterion": "Le DNS interne résout les enregistrements A des services (nslookup à l'appui)." },
+    { "id": "v6", "criterion": "Les tests de sécurité du lab précédent réussissent toujours : aucune brèche rouverte." }
+  ],
+  "debrief": "Ce lab t'a fait vivre une vérité du métier qu'aucun cours ne remplace : les couches du réseau ne sont pas indépendantes. Tu as ajouté un service (DHCP/DNS) et il s'est heurté à une décision de sécurité prise deux modules plus tôt — parce qu'une politique de filtrage écrite à un instant T ne connaît pas les services futurs. Ta réaction a été la bonne : diagnostiquer (le relais était bon, l'ACL bloquait), puis faire évoluer la politique avec une règle précise et documentée, plutôt que d'ouvrir en grand. C'est 80 % du travail réel d'un administrateur : intégrer un nouveau besoin dans un existant contraint, sans rien casser ni rien affaiblir. Ta maquette du bâtiment 2 est maintenant un réseau complet et réaliste : segmenté, adressé, routé, filtré, et autonome. Les prochaines grandes étapes de ton parcours : le routage dynamique (OSPF) quand le réseau s'étendra à plusieurs sites, et le monde Windows Server / Active Directory, où ce même serveur DHCP/DNS s'intègre à un annuaire d'entreprise. Garde ce .pkt : il raconte, à lui seul, tout ce que tu as appris."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "net.services",
+  "title": "Services réseau : DHCP & DNS",
+  "description": "Les deux services invisibles dont tout dépend : distribuer les adresses automatiquement et traduire les noms. Avec le relais DHCP inter-VLAN, le diagnostic méthodique, et un lab qui rend le bâtiment 2 autonome.",
+  "order": 4,
+  "prerequisites": ["net.commutation"]
+}

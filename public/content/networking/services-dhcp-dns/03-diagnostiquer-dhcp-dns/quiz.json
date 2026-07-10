@@ -1,0 +1,115 @@
+{
+  "id": "net.srv.diagnostic.quiz",
+  "title": "Quiz — Diagnostiquer DHCP & DNS",
+  "xp": 40,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "diag-q1",
+      "prompt": "Quelle commande affiche l'adresse IP, la passerelle, les serveurs DNS ET le serveur DHCP qui a répondu, sous Windows ?",
+      "choices": [
+        { "id": "a", "text": "ping" },
+        { "id": "b", "text": "ipconfig /all" },
+        { "id": "c", "text": "nslookup" },
+        { "id": "d", "text": "tracert" }
+      ],
+      "correct": ["b"],
+      "explanation": "ipconfig /all est le point de départ universel : adresse, masque, passerelle, DNS, serveur DHCP ayant répondu, dates du bail. ipconfig tout court ne montre pas les DNS ni le serveur DHCP — d'où le /all.",
+      "skillIds": ["net.dhcp", "net.dns"]
+    },
+    {
+      "type": "mcq",
+      "id": "diag-q2",
+      "prompt": "Dans la sortie de « nslookup www.exemple.fr », à quoi correspond la première ligne « Serveur / Address » ?",
+      "choices": [
+        { "id": "a", "text": "L'adresse IP du site web demandé" },
+        { "id": "b", "text": "Le serveur DNS que tu es en train d'interroger" },
+        { "id": "c", "text": "Ta propre adresse IP" },
+        { "id": "d", "text": "L'adresse de la passerelle" }
+      ],
+      "correct": ["b"],
+      "explanation": "La première ligne indique QUI tu interroges (ton serveur DNS). La réponse (l'IP du site) vient dans le bloc du bas. Confondre les deux fait passer à côté de la moitié des diagnostics : un bon nom résolu par le mauvais serveur reste un problème.",
+      "skillIds": ["net.dns"]
+    },
+    {
+      "type": "mcq",
+      "id": "diag-q3",
+      "prompt": "Un poste est en 169.254.10.5. Quelle est la cause la plus probable ?",
+      "choices": [
+        { "id": "a", "text": "Le serveur DNS est en panne" },
+        { "id": "b", "text": "Le poste n'a reçu aucune réponse DHCP (APIPA)" },
+        { "id": "c", "text": "La passerelle est mal configurée" },
+        { "id": "d", "text": "Le TTL DNS est trop long" }
+      ],
+      "correct": ["b"],
+      "explanation": "169.254.x.x = APIPA = aucune réponse DHCP. À ce stade, inutile de penser au DNS : la machine n'a même pas de config réseau valide pour le joindre. On remonte la chaîne DHCP : VLAN du port, relais (ip helper-address), serveur, étendue.",
+      "skillIds": ["net.dhcp"]
+    },
+    {
+      "type": "mcq",
+      "id": "diag-q4",
+      "prompt": "« ping 8.8.8.8 » fonctionne mais « ping google.fr » échoue. Que conclus-tu ?",
+      "choices": [
+        { "id": "a", "text": "La connectivité IP est OK, le problème est la résolution DNS" },
+        { "id": "b", "text": "Le câble réseau est défectueux" },
+        { "id": "c", "text": "La passerelle est injoignable" },
+        { "id": "d", "text": "Le serveur DHCP est en panne" }
+      ],
+      "correct": ["a"],
+      "explanation": "Joindre 8.8.8.8 en IP prouve que les couches 1 à 3 et le routage sont sains. Seule la traduction du nom échoue → DNS (serveur injoignable, mauvais DNS distribué, enregistrement manquant). C'est l'embranchement clé de l'arbre de décision.",
+      "skillIds": ["net.dns"]
+    },
+    {
+      "type": "mcq",
+      "id": "diag-q5",
+      "prompt": "Quelle commande force un nouveau processus DORA sous Windows ?",
+      "choices": [
+        { "id": "a", "text": "ipconfig /flushdns" },
+        { "id": "b", "text": "ipconfig /release puis ipconfig /renew" },
+        { "id": "c", "text": "ipconfig /displaydns" },
+        { "id": "d", "text": "nslookup /renew" }
+      ],
+      "correct": ["b"],
+      "explanation": "/release rend le bail, /renew en redemande un — un DORA complet. Si la machine récupère une bonne adresse, le DHCP fonctionne ; si elle retombe en 169.254, le problème est en amont. /flushdns, lui, ne touche qu'au cache DNS.",
+      "skillIds": ["net.dhcp"]
+    },
+    {
+      "type": "mcq",
+      "id": "diag-q6",
+      "prompt": "« nslookup intranet.delacroix.fr » échoue, mais « nslookup intranet.delacroix.fr 10.20.2.30 » (le DNS interne) réussit. Que déduis-tu ?",
+      "choices": [
+        { "id": "a", "text": "Le nom n'existe pas" },
+        { "id": "b", "text": "Le serveur DNS distribué par défaut au poste est le mauvais ; le DNS interne, lui, connaît le nom" },
+        { "id": "c", "text": "Internet est en panne" },
+        { "id": "d", "text": "Le serveur intranet est éteint" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le nom résout correctement quand on force le DNS interne : le nom existe et le serveur interne va bien. Le problème est donc le DNS utilisé par défaut (souvent un DNS public distribué par erreur via DHCP à la place du DNS interne). Correction dans l'option DNS de l'étendue DHCP.",
+      "skillIds": ["net.dns", "net.dhcp"]
+    },
+    {
+      "type": "truefalse",
+      "id": "diag-q7",
+      "prompt": "Pour diagnostiquer une panne DNS, tester dans le navigateur est aussi fiable qu'utiliser nslookup.",
+      "answer": false,
+      "explanation": "Faux : le navigateur a son propre cache et ajoute des couches (proxy, HSTS, service workers) qui brouillent le diagnostic. nslookup/dig interrogent directement le serveur DNS choisi, sans intermédiaire — c'est l'outil du diagnostic propre.",
+      "skillIds": ["net.dns"]
+    },
+    {
+      "type": "truefalse",
+      "id": "diag-q8",
+      "prompt": "Une machine peut continuer à joindre une ancienne IP après une migration à cause de son cache DNS local, alors que les autres machines voient déjà la nouvelle.",
+      "answer": true,
+      "explanation": "Vrai : le cache existe à plusieurs étages (navigateur, système, résolveur). Une entrée avec un TTL restant élevé fait qu'un poste « garde » l'ancienne IP. ipconfig /displaydns le révèle, ipconfig /flushdns le corrige. Savoir viser le bon étage de cache fait gagner un temps considérable.",
+      "skillIds": ["net.dns"]
+    },
+    {
+      "type": "open",
+      "id": "diag-q9",
+      "prompt": "Un utilisateur t'appelle : « je n'ai plus Internet ». Décris l'arbre de décision que tu déroules, commande par commande, jusqu'à localiser la panne.",
+      "modelAnswer": "1) ipconfig /all : l'adresse est-elle valide ? Si 169.254 ou absente → problème DHCP (relais, serveur, étendue, VLAN du port), je m'arrête là. Si l'adresse est bonne, je note aussi la passerelle et les DNS. 2) ping <passerelle> : échec → problème local (VLAN du port, câble, passerelle). 3) ping 8.8.8.8 : échec → problème de routage ou de sortie (route, NAT, pare-feu). 4) nslookup google.fr (et au besoin nslookup google.fr 1.1.1.1) : échec → problème DNS, et le test avec un serveur forcé me dit si c'est mon DNS ou le nom. 5) si tout passe jusqu'ici, le réseau est sain et je cherche côté application. Chaque étape est un test binaire qui élimine la moitié des causes ; je remonte les couches dans l'ordre sans en sauter.",
+      "explanation": "Les attendus : partir de la config IP, remonter passerelle → 8.8.8.8 → résolution de nom → application, ne pas sauter d'étape, et savoir que nslookup avec serveur forcé distingue « mon DNS » de « le nom ».",
+      "skillIds": ["net.dhcp", "net.dns"]
+    }
+  ]
+}

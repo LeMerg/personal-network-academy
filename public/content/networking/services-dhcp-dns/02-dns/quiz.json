@@ -1,0 +1,115 @@
+{
+  "id": "net.srv.dns.quiz",
+  "title": "Quiz — DNS",
+  "xp": 40,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "dns-q1",
+      "prompt": "Dans quel sens lit-on un nom de domaine comme www.delacroix.fr ?",
+      "choices": [
+        { "id": "a", "text": "De gauche à droite : www est le plus général" },
+        { "id": "b", "text": "De droite à gauche : le point final (racine), puis .fr, puis delacroix, puis www" },
+        { "id": "c", "text": "L'ordre n'a pas d'importance" },
+        { "id": "d", "text": "Du milieu vers les extrémités" }
+      ],
+      "correct": ["b"],
+      "explanation": "La hiérarchie se lit de droite à gauche : racine (.), TLD (.fr), domaine (delacroix), hôte (www). Chaque niveau ne connaît que le suivant et lui délègue — c'est ce qui rend le DNS mondial sans autorité centrale unique.",
+      "skillIds": ["net.dns"]
+    },
+    {
+      "type": "mcq",
+      "id": "dns-q2",
+      "prompt": "Quel type d'enregistrement associe un nom d'hôte à une adresse IPv4 ?",
+      "choices": [
+        { "id": "a", "text": "A" },
+        { "id": "b", "text": "AAAA" },
+        { "id": "c", "text": "MX" },
+        { "id": "d", "text": "CNAME" }
+      ],
+      "correct": ["a"],
+      "explanation": "L'enregistrement A fait nom → IPv4. AAAA fait nom → IPv6, MX désigne le serveur de messagerie, CNAME est un alias vers un autre nom.",
+      "skillIds": ["net.dns"]
+    },
+    {
+      "type": "mcq",
+      "id": "dns-q3",
+      "prompt": "Quel enregistrement indique le serveur de messagerie d'un domaine ?",
+      "choices": [
+        { "id": "a", "text": "NS" },
+        { "id": "b", "text": "MX" },
+        { "id": "c", "text": "PTR" },
+        { "id": "d", "text": "TXT" }
+      ],
+      "correct": ["b"],
+      "explanation": "MX (Mail eXchanger) désigne le ou les serveurs de messagerie du domaine, avec une priorité. NS liste les serveurs faisant autorité, PTR fait la résolution inverse (IP → nom), TXT porte du texte libre (SPF, DKIM…).",
+      "skillIds": ["net.dns"]
+    },
+    {
+      "type": "mcq",
+      "id": "dns-q4",
+      "prompt": "Dans une résolution récursive, quel est le rôle du résolveur DNS ?",
+      "choices": [
+        { "id": "a", "text": "Il détient la vérité de toutes les zones du monde" },
+        { "id": "b", "text": "Il interroge pour le client la racine, le TLD puis le serveur faisant autorité, et renvoie la réponse finale" },
+        { "id": "c", "text": "Il attribue les adresses IP aux clients" },
+        { "id": "d", "text": "Il ne sert qu'à mettre en cache, sans interroger personne" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le résolveur fait le travail à la place du client : une question entre, il enchaîne les requêtes itératives (racine → TLD → serveur faisant autorité), met en cache, et renvoie la réponse. Le serveur faisant autorité, lui, détient la vérité d'une seule zone.",
+      "skillIds": ["net.dns"]
+    },
+    {
+      "type": "mcq",
+      "id": "dns-q5",
+      "prompt": "À quoi sert le TTL d'un enregistrement DNS ?",
+      "choices": [
+        { "id": "a", "text": "À limiter le nombre de sauts réseau, comme le TTL IP" },
+        { "id": "b", "text": "À définir combien de temps la réponse peut être conservée en cache" },
+        { "id": "c", "text": "À chiffrer l'enregistrement" },
+        { "id": "d", "text": "À définir la priorité entre plusieurs serveurs" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le TTL fixe la durée de vie en cache : tant qu'il n'a pas expiré, résolveurs et systèmes réutilisent la réponse sans réinterroger. C'est pourquoi un changement d'enregistrement ne devient visible partout qu'après expiration du TTL — la fameuse « propagation ».",
+      "skillIds": ["net.dns"]
+    },
+    {
+      "type": "truefalse",
+      "id": "dns-q6",
+      "prompt": "La « propagation DNS » après un changement d'enregistrement est un délai d'acheminement sur le réseau.",
+      "answer": false,
+      "explanation": "Faux : rien ne « voyage ». L'ancienne valeur reste simplement dans les caches jusqu'à expiration de leur TTL. Pour rendre un changement quasi instantané, on abaisse le TTL quelques jours AVANT la modification — la « propagation » n'est que de l'expiration de cache.",
+      "skillIds": ["net.dns"]
+    },
+    {
+      "type": "truefalse",
+      "id": "dns-q7",
+      "prompt": "Un CNAME peut pointer vers une adresse IP.",
+      "answer": false,
+      "explanation": "Faux : un CNAME est un alias vers un autre NOM (ex. boutique → www.delacroix.fr), jamais vers une IP. Pour associer un nom à une IP, c'est un A (IPv4) ou AAAA (IPv6). De plus, un CNAME ne peut pas coexister avec d'autres enregistrements sur le même nom, ce qui l'interdit à l'apex d'un domaine.",
+      "skillIds": ["net.dns"]
+    },
+    {
+      "type": "mcq",
+      "id": "dns-q8",
+      "prompt": "Un utilisateur ne joint plus « intranet.delacroix.fr », mais « ping 10.20.2.30 » (l'IP du serveur) répond. Où est le problème ?",
+      "choices": [
+        { "id": "a", "text": "Le serveur intranet est en panne" },
+        { "id": "b", "text": "La résolution DNS échoue : le serveur est joignable, c'est la traduction nom → IP qui casse" },
+        { "id": "c", "text": "Le câble réseau est débranché" },
+        { "id": "d", "text": "La passerelle par défaut est mal configurée" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le ping par IP passe : couches 1 à 3 et serveur sont sains. Seule la résolution du nom échoue → problème DNS (serveur DNS injoignable, enregistrement manquant, mauvais DNS distribué par DHCP). nslookup confirmerait. Tester en IP directe est le réflexe qui distingue une panne DNS d'une panne de service.",
+      "skillIds": ["net.dns"]
+    },
+    {
+      "type": "open",
+      "id": "dns-q9",
+      "prompt": "Explique à un collègue, étape par étape, ce qui se passe entre le moment où il tape « www.exemple.fr » et l'affichage de la page (partie DNS uniquement). Suppose que rien n'est en cache.",
+      "modelAnswer": "Son PC demande www.exemple.fr à son résolveur DNS (celui reçu par DHCP). Le résolveur, ne connaissant pas la réponse, interroge d'abord un serveur racine, qui répond « je ne sais pas, mais voici les serveurs du TLD .fr ». Il interroge un serveur .fr, qui répond « voici les serveurs faisant autorité pour exemple.fr ». Il interroge enfin le serveur faisant autorité d'exemple.fr, qui renvoie l'enregistrement A : www.exemple.fr = 203.0.113.10. Le résolveur met la réponse en cache (selon le TTL) et la transmet au PC. Le navigateur ouvre alors une connexion TCP vers 203.0.113.10 — et la partie DNS est terminée. Prochaines visites : la réponse sort du cache, sans repasser par toute la chaîne.",
+      "explanation": "Les attendus : le rôle du résolveur qui interroge pour le client, la descente racine → TLD → serveur faisant autorité, la récupération de l'enregistrement A, la mise en cache selon le TTL, et le passage de relais au navigateur une fois l'IP obtenue.",
+      "skillIds": ["net.dns"]
+    }
+  ]
+}
