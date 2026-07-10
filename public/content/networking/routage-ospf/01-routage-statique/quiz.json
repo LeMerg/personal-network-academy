@@ -1,0 +1,115 @@
+{
+  "id": "net.rt.statique.quiz",
+  "title": "Quiz — Le routage statique",
+  "xp": 40,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "rts-q1",
+      "prompt": "Que fait un routeur d'un paquet dont la destination ne correspond à aucune entrée de sa table de routage ?",
+      "choices": [
+        { "id": "a", "text": "Il le diffuse sur toutes ses interfaces" },
+        { "id": "b", "text": "Il le jette (et peut renvoyer un ICMP « destination unreachable »)" },
+        { "id": "c", "text": "Il le garde en mémoire en attendant une route" },
+        { "id": "d", "text": "Il interroge le serveur DNS" }
+      ],
+      "correct": ["b"],
+      "explanation": "Un routeur ne devine jamais : pas de route = paquet jeté. C'est le contraire d'un switch (qui diffuse l'inconnu). D'où l'importance de la route par défaut : elle attrape tout ce que les routes précises ne réclament pas.",
+      "skillIds": ["net.routing"]
+    },
+    {
+      "type": "mcq",
+      "id": "rts-q2",
+      "prompt": "La table contient : 10.0.0.0/8 via A, 10.20.0.0/22 via B, et 10.20.1.0/25 connecté. Par où sort un paquet pour 10.20.1.50 ?",
+      "choices": [
+        { "id": "a", "text": "Via A (la route la plus large)" },
+        { "id": "b", "text": "Via B (la route intermédiaire)" },
+        { "id": "c", "text": "Par l'interface connectée du /25" },
+        { "id": "d", "text": "Le routeur répartit sur les trois" }
+      ],
+      "correct": ["c"],
+      "explanation": "Longest prefix match : les trois entrées correspondent, mais /25 est la plus précise et gagne. La règle est absolue et s'applique avant toute autre considération (y compris la distance administrative, qui ne départage que des préfixes identiques).",
+      "skillIds": ["net.routing", "net.subnetting"]
+    },
+    {
+      "type": "mcq",
+      "id": "rts-q3",
+      "prompt": "Quelle commande crée une route par défaut vers 203.0.113.254 ?",
+      "choices": [
+        { "id": "a", "text": "ip route 0.0.0.0 0.0.0.0 203.0.113.254" },
+        { "id": "b", "text": "ip route 255.255.255.255 0.0.0.0 203.0.113.254" },
+        { "id": "c", "text": "ip default-route 203.0.113.254 permanent" },
+        { "id": "d", "text": "ip route any any 203.0.113.254" }
+      ],
+      "correct": ["a"],
+      "explanation": "0.0.0.0 0.0.0.0 = « n'importe quel réseau, n'importe quel masque » : la route /0, la moins précise possible. Elle n'attrape que ce qu'aucune route plus précise ne réclame — le filet de sécurité vers Internet.",
+      "skillIds": ["net.routing"]
+    },
+    {
+      "type": "mcq",
+      "id": "rts-q4",
+      "prompt": "Une route statique et une route OSPF existent vers le même réseau 10.10.0.0/24. Laquelle est installée dans la table ?",
+      "choices": [
+        { "id": "a", "text": "La route OSPF, car elle est dynamique" },
+        { "id": "b", "text": "La route statique, car sa distance administrative (1) est plus basse que celle d'OSPF (110)" },
+        { "id": "c", "text": "Les deux, en répartition de charge" },
+        { "id": "d", "text": "Celle qui a été configurée en premier" }
+      ],
+      "correct": ["b"],
+      "explanation": "À préfixe identique, la distance administrative arbitre : plus elle est basse, plus la source est crue. Statique = 1, OSPF = 110 : la statique gagne. C'est pourquoi une statique oubliée peut « masquer » une route OSPF et créer des chemins surprenants.",
+      "skillIds": ["net.routing"]
+    },
+    {
+      "type": "mcq",
+      "id": "rts-q5",
+      "prompt": "Qu'est-ce qu'une route statique « flottante » ?",
+      "choices": [
+        { "id": "a", "text": "Une route qui change de prochain saut automatiquement" },
+        { "id": "b", "text": "Une route statique avec une AD volontairement élevée, qui ne s'active que si la route principale disparaît" },
+        { "id": "c", "text": "Une route sans prochain saut défini" },
+        { "id": "d", "text": "Une route apprise par DHCP" }
+      ],
+      "correct": ["b"],
+      "explanation": "En lui donnant une AD supérieure à celle de la route principale (ex. 200 > 110 d'OSPF), la flottante reste en sommeil tant que la principale existe, et prend le relais dès qu'elle disparaît. Un plan B passif, configuré en un ligne : ip route <réseau> <masque> <saut> 200.",
+      "skillIds": ["net.routing"]
+    },
+    {
+      "type": "truefalse",
+      "id": "rts-q6",
+      "prompt": "Une route statique cesse d'envoyer le trafic vers un prochain saut dont le lien est physiquement coupé, et bascule vers un autre chemin.",
+      "answer": false,
+      "explanation": "Faux — c'est LA limite du statique : la route pointe vers son saut, qu'il réponde ou non (elle ne disparaît que si l'interface de sortie locale tombe). Résultat : trou noir silencieux jusqu'à intervention humaine. Le routage dynamique (OSPF) détecte la panne et recalcule seul.",
+      "skillIds": ["net.routing"]
+    },
+    {
+      "type": "mcq",
+      "id": "rts-q7",
+      "prompt": "Dans quel cas le routage statique est-il un choix parfaitement adapté ?",
+      "choices": [
+        { "id": "a", "text": "Un maillage de 20 sites interconnectés" },
+        { "id": "b", "text": "Un petit site en antenne avec une seule sortie : une route par défaut suffit" },
+        { "id": "c", "text": "Un réseau avec des liens redondants nécessitant une bascule automatique" },
+        { "id": "d", "text": "Un cœur de réseau d'opérateur" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le site « stub » n'a qu'un chemin possible : une route par défaut statique est simple, prévisible et sans surcharge. Dès qu'il y a redondance ou volume (maillages, cœurs de réseau), le statique devient ingérable — c'est le domaine du routage dynamique.",
+      "skillIds": ["net.routing"]
+    },
+    {
+      "type": "truefalse",
+      "id": "rts-q8",
+      "prompt": "Dans la commande « ip route », on utilise le wildcard mask, comme dans les ACL.",
+      "answer": false,
+      "explanation": "Faux : ip route utilise le masque classique (255.255.255.0), pas le wildcard (0.0.0.255). Le wildcard, c'est pour les ACL et les network d'OSPF. Cette inversion est le piège classique quand on enchaîne les deux sujets — relis toujours tes commandes.",
+      "skillIds": ["net.routing"]
+    },
+    {
+      "type": "open",
+      "id": "rts-q9",
+      "prompt": "Depuis le bâtiment 1, le ping vers un serveur du bâtiment 2 échoue. Tu vérifies : R-BAT1 a bien une route vers le réseau du serveur. Quelle est ta prochaine vérification, et pourquoi ?",
+      "modelAnswer": "Je vérifie la route RETOUR : sur R-BAT2 (et sur le serveur), existe-t-il une route vers le réseau source du bâtiment 1 ? Un ping est un aller-retour : la requête peut très bien arriver au serveur, mais si R-BAT2 ne sait pas joindre 10.10.0.0/24, la réponse est jetée et le résultat est identique à un aller qui échoue. Le routage se pense toujours dans les deux sens — vérifier show ip route des DEUX côtés est le réflexe, avant de suspecter le lien ou le filtrage. (Ensuite seulement : traceroute pour voir où ça s'arrête, et les ACL sur le chemin.)",
+      "explanation": "Le point attendu : le réflexe de la route retour — l'asymétrie est la cause n°1 des « pings qui échouent alors que la route existe ». Bonus si la démarche mentionne show ip route des deux côtés puis traceroute/ACL.",
+      "skillIds": ["net.routing"]
+    }
+  ]
+}

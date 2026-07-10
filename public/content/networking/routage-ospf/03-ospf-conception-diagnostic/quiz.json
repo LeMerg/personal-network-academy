@@ -1,0 +1,101 @@
+{
+  "id": "net.rt.ospf-pro.quiz",
+  "title": "Quiz — OSPF en pratique",
+  "xp": 40,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "ospfp-q1",
+      "prompt": "Pourquoi fixe-t-on explicitement le router-id OSPF, idéalement sur une interface loopback ?",
+      "choices": [
+        { "id": "a", "text": "Pour accélérer le calcul SPF" },
+        { "id": "b", "text": "Parce qu'un router-id automatique peut changer au redémarrage et déstabiliser la base OSPF ; une loopback n'est jamais physiquement down" },
+        { "id": "c", "text": "Parce que c'est obligatoire pour former des voisins" },
+        { "id": "d", "text": "Pour chiffrer les échanges OSPF" }
+      ],
+      "correct": ["b"],
+      "explanation": "Par défaut, OSPF élit le router-id sur l'IP la plus haute (loopback puis interface active) — qui peut changer si cette interface est down au boot. Un router-id fixe sur une loopback stable évite les incohérences et rend le diagnostic lisible. Une convention (1.1.1.1, 2.2.2.2) aide à lire la topologie.",
+      "skillIds": ["net.routing"]
+    },
+    {
+      "type": "mcq",
+      "id": "ospfp-q2",
+      "prompt": "Que fait « passive-interface » sur une interface OSPF ?",
+      "choices": [
+        { "id": "a", "text": "Elle désactive complètement l'interface" },
+        { "id": "b", "text": "Le réseau reste annoncé, mais l'interface n'envoie plus de paquets Hello (pas de voisinage)" },
+        { "id": "c", "text": "Elle double le coût du lien" },
+        { "id": "d", "text": "Elle force le router-id sur cette interface" }
+      ],
+      "correct": ["b"],
+      "explanation": "Une interface passive participe au routage (son réseau est annoncé) mais cesse d'émettre des Hello : aucune adjacence ne s'y forme. Idéal pour les LAN utilisateurs — inutile d'y parler OSPF, et dangereux (injection de routes par un pirate).",
+      "skillIds": ["net.routing", "sec.hardening"]
+    },
+    {
+      "type": "mcq",
+      "id": "ospfp-q3",
+      "prompt": "Quelle est la bonne posture de sécurité pour les interfaces OSPF donnant sur des LAN utilisateurs ?",
+      "choices": [
+        { "id": "a", "text": "Y activer OSPF normalement pour la redondance" },
+        { "id": "b", "text": "Les rendre passives (passive-interface default puis réactivation ciblée sur les liens inter-routeurs)" },
+        { "id": "c", "text": "Augmenter leur coût à 65535" },
+        { "id": "d", "text": "Les mettre dans une aire différente" }
+      ],
+      "correct": ["b"],
+      "explanation": "passive-interface default rend tout passif, puis on réactive uniquement les liens vers d'autres routeurs. Ainsi OSPF ne parle qu'à des routeurs, jamais aux utilisateurs — inutile d'annoncer là où il n'y a pas de voisin, et on ferme la porte à l'injection de routes.",
+      "skillIds": ["net.routing", "sec.hardening"]
+    },
+    {
+      "type": "mcq",
+      "id": "ospfp-q4",
+      "prompt": "Dans quel ordre diagnostique-t-on un problème OSPF ?",
+      "choices": [
+        { "id": "a", "text": "Routes → base de données → voisins" },
+        { "id": "b", "text": "Voisins (FULL ?) → base de données (LSA présents ?) → routes (coût, statique, retour)" },
+        { "id": "c", "text": "Ping → traceroute → reboot" },
+        { "id": "d", "text": "N'importe quel ordre, c'est équivalent" }
+      ],
+      "correct": ["b"],
+      "explanation": "OSPF construit ses routes en trois temps ; on le diagnostique dans le même ordre. Sans adjacence FULL, pas de base ; sans base complète, pas de routes. Commencer par les routes fait perdre un temps considérable.",
+      "skillIds": ["net.routing"]
+    },
+    {
+      "type": "mcq",
+      "id": "ospfp-q5",
+      "prompt": "Comment forcer OSPF à distinguer un lien 10 Gbps d'un lien 1 Gbps ?",
+      "choices": [
+        { "id": "a", "text": "Ce n'est pas possible avec OSPF" },
+        { "id": "b", "text": "Relever la bande passante de référence (auto-cost reference-bandwidth 10000), de façon cohérente sur tous les routeurs" },
+        { "id": "c", "text": "Changer le router-id" },
+        { "id": "d", "text": "Passer les interfaces en passif" }
+      ],
+      "correct": ["b"],
+      "explanation": "La référence par défaut (100 Mbps) plafonne le coût à 1 pour tout lien ≥ 100 Mbps. En la relevant (10000 pour du 10 Gbps), OSPF re-différencie les liens rapides. Impératif : la même valeur sur TOUS les routeurs, sinon les coûts deviennent incohérents.",
+      "skillIds": ["net.routing"]
+    },
+    {
+      "type": "truefalse",
+      "id": "ospfp-q6",
+      "prompt": "Une adjacence OSPF non authentifiée peut permettre à un routeur pirate d'injecter de fausses routes.",
+      "answer": true,
+      "explanation": "Vrai : sans authentification, tout équipement qui parle OSPF sur un segment atteignable peut s'adjacer et injecter des routes détournant le trafic (man-in-the-middle). Parades : interfaces passives sur les LAN, et authentification des adjacences légitimes. Le routage dynamique accorde sa confiance par défaut — à encadrer.",
+      "skillIds": ["net.routing", "sec.hardening"]
+    },
+    {
+      "type": "truefalse",
+      "id": "ospfp-q7",
+      "prompt": "Si deux routeurs sont voisins FULL mais qu'un réseau n'apparaît pas dans les routes, la cause peut être une interface non couverte par une commande network.",
+      "answer": true,
+      "explanation": "Vrai : une interface qui n'est dans aucune plage network n'est pas « dans » OSPF — son réseau n'est ni annoncé ni visible dans la base. show ip ospf interface brief le confirme. C'est l'étage 2 du diagnostic : voisins OK mais base incomplète.",
+      "skillIds": ["net.routing"]
+    },
+    {
+      "type": "open",
+      "id": "ospfp-q8",
+      "prompt": "Les voisins OSPF sont bien en état FULL, mais depuis le bâtiment 1 tu ne joins pas un serveur du bâtiment 2 : la route existe pourtant dans « show ip route ospf » de R-BAT1. Déroule ta démarche.",
+      "modelAnswer": "Voisins FULL et route présente à l'aller : le problème est probablement ailleurs que dans l'apprentissage OSPF côté R-BAT1. Je vérifie d'abord la route RETOUR : sur R-BAT2, le réseau source du bâtiment 1 est-il bien appris (show ip route ospf) ? Si le réseau du serveur ou du bâtiment 1 n'est pas couvert par un network côté distant, le retour n'a pas de chemin. Ensuite, je suspecte une route statique concurrente : une statique (AD 1) vers ce réseau écraserait la route OSPF (AD 110) et pourrait pointer au mauvais endroit — show ip route montre alors un S au lieu d'un O. Enfin, une ACL sur le chemin (module sécurité) peut jeter le trafic alors que le routage est correct : un traceroute localise où ça s'arrête. Résumé : route retour → statique concurrente → filtrage, dans cet ordre.",
+      "explanation": "Les attendus : réflexe de la route retour (vérifier show ip route des deux côtés), penser à une statique concurrente (AD 1 vs 110) qui masque OSPF, et envisager une ACL sur le chemin (traceroute). Le routage se pense dans les deux sens, même en dynamique.",
+      "skillIds": ["net.routing"]
+    }
+  ]
+}

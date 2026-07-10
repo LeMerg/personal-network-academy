@@ -1,0 +1,7 @@
+{
+  "id": "net.routage",
+  "title": "Routage : statique & OSPF",
+  "description": "Comment un routeur choisit son chemin, pourquoi le statique ne passe pas à l'échelle, et OSPF — le protocole qui fait converger les réseaux d'entreprise. Avec le lab où les deux bâtiments Delacroix se rejoignent enfin.",
+  "order": 5,
+  "prerequisites": ["net.commutation"]
+}

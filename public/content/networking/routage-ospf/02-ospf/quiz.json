@@ -1,0 +1,130 @@
+{
+  "id": "net.rt.ospf.quiz",
+  "title": "Quiz — OSPF",
+  "xp": 50,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "ospf-q1",
+      "prompt": "À quelle famille de protocoles OSPF appartient-il ?",
+      "choices": [
+        { "id": "a", "text": "Vecteur de distance : les routeurs se croient sur parole" },
+        { "id": "b", "text": "État de liens : chaque routeur annonce ses liens et tous construisent la même carte du réseau" },
+        { "id": "c", "text": "Routage statique automatisé" },
+        { "id": "d", "text": "Protocole de résolution de noms" }
+      ],
+      "correct": ["b"],
+      "explanation": "OSPF est à état de liens : chacun décrit ses propres liens (LSA), tous obtiennent une base de données identique (la carte du réseau), puis calculent leur plus court chemin avec Dijkstra. À l'inverse des vecteurs de distance (RIP), qui ne voient pas au-delà de leurs voisins.",
+      "skillIds": ["net.routing"]
+    },
+    {
+      "type": "mcq",
+      "id": "ospf-q2",
+      "prompt": "Quel est le rôle des paquets Hello dans OSPF ?",
+      "choices": [
+        { "id": "a", "text": "Transporter les routes complètes vers les voisins" },
+        { "id": "b", "text": "Découvrir les voisins et maintenir les adjacences" },
+        { "id": "c", "text": "Calculer le plus court chemin" },
+        { "id": "d", "text": "Attribuer les adresses IP" }
+      ],
+      "correct": ["b"],
+      "explanation": "Les Hello (toutes les 10 s par défaut) servent à se découvrir et à vérifier que le voisin est toujours vivant. L'échange des routes se fait via les LSA, et le calcul du chemin par l'algorithme SPF. Une discordance dans les Hello (timers, area, sous-réseau) empêche l'adjacence de se former.",
+      "skillIds": ["net.routing"]
+    },
+    {
+      "type": "mcq",
+      "id": "ospf-q3",
+      "prompt": "Quel algorithme OSPF utilise-t-il pour calculer les meilleurs chemins ?",
+      "choices": [
+        { "id": "a", "text": "Bellman-Ford" },
+        { "id": "b", "text": "Dijkstra (Shortest Path First)" },
+        { "id": "c", "text": "Round-robin" },
+        { "id": "d", "text": "Spanning Tree" }
+      ],
+      "correct": ["b"],
+      "explanation": "Chaque routeur applique Dijkstra (SPF) sur sa base d'états de liens pour construire l'arbre du plus court chemin depuis lui-même vers chaque réseau. D'où le nom : Open Shortest Path First.",
+      "skillIds": ["net.routing"]
+    },
+    {
+      "type": "mcq",
+      "id": "ospf-q4",
+      "prompt": "Comment se calcule le coût OSPF d'un lien (formule Cisco par défaut) ?",
+      "choices": [
+        { "id": "a", "text": "Nombre de sauts jusqu'à la destination" },
+        { "id": "b", "text": "100 Mbps ÷ bande passante du lien" },
+        { "id": "c", "text": "Latence du lien en millisecondes" },
+        { "id": "d", "text": "Bande passante du lien × 100" }
+      ],
+      "correct": ["b"],
+      "explanation": "Coût = bande passante de référence (100 Mbps) ÷ bande passante du lien : plus le lien est rapide, plus le coût est faible. Le coût d'un chemin est la somme des coûts des liens traversés. OSPF choisit la somme la plus faible — pas le moins de sauts.",
+      "skillIds": ["net.routing"]
+    },
+    {
+      "type": "mcq",
+      "id": "ospf-q5",
+      "prompt": "Dans « network 10.20.2.32 0.0.0.3 area 0 », que représente 0.0.0.3 ?",
+      "choices": [
+        { "id": "a", "text": "Le masque de sous-réseau" },
+        { "id": "b", "text": "Le wildcard mask, qui sélectionne les interfaces concernées (ici un /30)" },
+        { "id": "c", "text": "Le coût du lien" },
+        { "id": "d", "text": "Le nombre de voisins autorisés" }
+      ],
+      "correct": ["b"],
+      "explanation": "La commande network d'OSPF prend un wildcard (comme les ACL), pas un masque. 0.0.0.3 correspond à un /30 : elle active OSPF sur les interfaces dont l'adresse tombe dans 10.20.2.32–35 et annonce ce réseau. Mettre un masque ici est l'erreur classique.",
+      "skillIds": ["net.routing"]
+    },
+    {
+      "type": "mcq",
+      "id": "ospf-q6",
+      "prompt": "Quelle commande vérifier EN PREMIER quand « OSPF ne fonctionne pas » ?",
+      "choices": [
+        { "id": "a", "text": "show ip route" },
+        { "id": "b", "text": "show ip ospf neighbor" },
+        { "id": "c", "text": "show running-config" },
+        { "id": "d", "text": "ping" }
+      ],
+      "correct": ["b"],
+      "explanation": "Pas d'adjacence = pas d'échange de LSA = pas de routes. show ip ospf neighbor doit montrer les voisins en état FULL. Un voisin bloqué en INIT/EXSTART/2-WAY (ou absent) oriente vers Hello/timers/area/authentification/ACL — la cause de la moitié des pannes OSPF.",
+      "skillIds": ["net.routing"]
+    },
+    {
+      "type": "mcq",
+      "id": "ospf-q7",
+      "prompt": "Deux routeurs directement connectés ne deviennent pas voisins OSPF. Quelles causes envisager ? (plusieurs réponses)",
+      "choices": [
+        { "id": "a", "text": "Des timers Hello/Dead différents de chaque côté" },
+        { "id": "b", "text": "Des Area ID différents sur le lien" },
+        { "id": "c", "text": "Une ACL qui bloque le protocole OSPF (IP 89)" },
+        { "id": "d", "text": "Des masques/sous-réseaux incohérents sur le lien" },
+        { "id": "e", "text": "Des noms d'hôte identiques" }
+      ],
+      "correct": ["a", "b", "c", "d"],
+      "explanation": "L'adjacence exige la concordance des paramètres Hello : mêmes timers, même area, même sous-réseau, et OSPF (IP protocole 89) non bloqué par une ACL. Le nom d'hôte n'a aucune incidence sur la formation du voisinage.",
+      "skillIds": ["net.routing", "sec.firewall"]
+    },
+    {
+      "type": "truefalse",
+      "id": "ospf-q8",
+      "prompt": "Lorsqu'un lien tombe, OSPF détecte la panne et recalcule automatiquement de nouvelles routes en quelques secondes.",
+      "answer": true,
+      "explanation": "Vrai — c'est l'apport majeur du routage dynamique. La perte des Hello (ou du signal d'interface) change l'état de liens, un nouveau LSA est inondé, chaque routeur relance SPF et le trafic se réachemine sans intervention. C'est précisément ce que le routage statique ne sait pas faire.",
+      "skillIds": ["net.routing"]
+    },
+    {
+      "type": "truefalse",
+      "id": "ospf-q9",
+      "prompt": "Avec la référence par défaut, OSPF distingue correctement un lien 1 Gbps d'un lien 10 Gbps.",
+      "answer": false,
+      "explanation": "Faux : la référence de 100 Mbps donne un coût de 1 à tout lien ≥ 100 Mbps, donc 1 Gbps et 10 Gbps ont le même coût. Il faut relever la référence (auto-cost reference-bandwidth 10000, cohérente sur tous les routeurs) pour qu'OSPF différencie les liens rapides — une optimisation classique.",
+      "skillIds": ["net.routing"]
+    },
+    {
+      "type": "open",
+      "id": "ospf-q10",
+      "prompt": "Explique pourquoi OSPF est un bien meilleur choix que le routage statique pour relier les deux bâtiments de Delacroix par deux fibres redondantes. Donne au moins deux avantages concrets.",
+      "modelAnswer": "1) Bascule automatique : avec deux fibres, OSPF connaît les deux chemins et utilise le moins coûteux ; si la fibre principale est sectionnée, les Hello cessent, l'état de liens change, SPF recalcule et le trafic passe sur la fibre de secours en quelques secondes, sans aucune intervention. En statique, il faudrait une route flottante par destination et la bascule serait limitée ; à la moindre panne non anticipée, c'est le trou noir. 2) Maintenance réduite : OSPF annonce automatiquement les réseaux ; ajouter un sous-réseau ou un site ne demande pas de réécrire des routes sur chaque routeur, alors que le statique impose de retoucher tous les équipements. On y gagne aussi en fiabilité : moins de saisie manuelle, moins d'erreurs de masque, et le chemin optimal est recalculé en continu selon les coûts.",
+      "explanation": "Les avantages attendus : convergence/bascule automatique sur panne (le point clé face à la redondance), et réduction drastique de l'administration/erreurs à l'échelle. Bonus : choix continu du chemin optimal par le coût.",
+      "skillIds": ["net.routing"]
+    }
+  ]
+}
