@@ -1,0 +1,7 @@
+{
+  "id": "auto.ps",
+  "title": "PowerShell : automatiser Windows",
+  "description": "Tout ce que tu as fait à la souris se scripte. Objets, pipeline, cmdlets Active Directory — et le lab où tu crées 20 comptes en une commande. L'outil qui fait passer de « gérer un serveur » à « gérer cinquante ».",
+  "order": 1,
+  "prerequisites": ["win.partages"]
+}
