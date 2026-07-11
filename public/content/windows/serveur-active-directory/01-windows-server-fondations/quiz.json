@@ -1,0 +1,101 @@
+{
+  "id": "win.srv.fondations.quiz",
+  "title": "Quiz — Windows Server, les fondations",
+  "xp": 40,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "wsf-q1",
+      "prompt": "Quelle est la différence entre un rôle et une fonctionnalité dans Windows Server ?",
+      "choices": [
+        { "id": "a", "text": "Aucune, ce sont deux noms pour la même chose" },
+        { "id": "b", "text": "Un rôle rend un service au réseau (AD DS, DNS, DHCP…) ; une fonctionnalité est une brique d'appoint pour le serveur ou un rôle" },
+        { "id": "c", "text": "Les rôles sont gratuits, les fonctionnalités payantes" },
+        { "id": "d", "text": "Les fonctionnalités ne s'installent que sur Server Core" }
+      ],
+      "correct": ["b"],
+      "explanation": "Un rôle définit ce que le serveur EST pour le réseau (contrôleur de domaine, serveur DNS, serveur de fichiers…). Une fonctionnalité l'assiste (sauvegarde, clustering, .NET). La nuance revient dans tous les QCM de certification — et dans le Gestionnaire de serveur, qui les sépare.",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "mcq",
+      "id": "wsf-q2",
+      "prompt": "Pourquoi la production préfère-t-elle Server Core à Desktop Experience ?",
+      "choices": [
+        { "id": "a", "text": "Parce que l'interface graphique est payante" },
+        { "id": "b", "text": "Moins de composants = moins de mises à jour, moins de redémarrages et une surface d'attaque réduite" },
+        { "id": "c", "text": "Parce que Server Core est plus rapide à installer" },
+        { "id": "d", "text": "Parce que les rôles AD ne fonctionnent pas avec l'interface graphique" }
+      ],
+      "correct": ["b"],
+      "explanation": "Server Core supprime le bureau et tout ce qui va avec : chaque composant absent est un correctif en moins à appliquer et une faille potentielle en moins. On l'administre à distance (RSAT, PowerShell). Desktop Experience reste utile pour apprendre ou pour les outils qui l'exigent.",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "mcq",
+      "id": "wsf-q3",
+      "prompt": "Quelle édition de Windows Server choisir pour un hôte destiné à faire tourner de nombreuses machines virtuelles Windows ?",
+      "choices": [
+        { "id": "a", "text": "Standard, qui autorise 2 VM Windows Server par licence" },
+        { "id": "b", "text": "Datacenter, qui autorise une virtualisation illimitée" },
+        { "id": "c", "text": "L'édition d'évaluation, conçue pour la production" },
+        { "id": "d", "text": "N'importe laquelle, la virtualisation n'est pas liée à l'édition" }
+      ],
+      "correct": ["b"],
+      "explanation": "Standard couvre tous les rôles mais limite les droits de virtualisation (2 VM Windows Server) ; Datacenter les rend illimités et ajoute des fonctions de stockage avancées — c'est l'édition des hôtes Hyper-V. L'ISO d'évaluation (180 jours) sert à apprendre et tester, jamais à produire.",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "mcq",
+      "id": "wsf-q4",
+      "prompt": "Quels sont les trois prérequis d'identité à régler AVANT d'installer un rôle d'infrastructure ?",
+      "choices": [
+        { "id": "a", "text": "Antivirus, pare-feu, navigateur à jour" },
+        { "id": "b", "text": "Nom définitif, adresse IP statique, heure juste" },
+        { "id": "c", "text": "Compte Microsoft, licence activée, fond d'écran d'entreprise" },
+        { "id": "d", "text": "RDP activé, session administrateur ouverte, RSAT installé" }
+      ],
+      "correct": ["b"],
+      "explanation": "Renommer un contrôleur de domaine après coup est une plaie ; un serveur DNS/DHCP dont l'adresse change casse le réseau ; et Kerberos tolère 5 minutes d'écart d'horloge maximum. Ces trois gestes triviaux évitent des pannes légendaires — ce sont les premières étapes de ton lab.",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "mcq",
+      "id": "wsf-q5",
+      "prompt": "Qu'est-ce que RSAT ?",
+      "choices": [
+        { "id": "a", "text": "Le pare-feu intégré de Windows Server" },
+        { "id": "b", "text": "Les outils d'administration à distance : les consoles serveur installées sur ton poste de travail" },
+        { "id": "c", "text": "Un rôle de sauvegarde automatique" },
+        { "id": "d", "text": "Le service de bureau à distance" }
+      ],
+      "correct": ["b"],
+      "explanation": "Remote Server Administration Tools : les mêmes consoles MMC que sur le serveur (Utilisateurs et ordinateurs AD, DNS, GPO…), installées sur ton Windows 10/11. On pilote les serveurs depuis son poste — plus sûr et plus efficace que d'ouvrir des sessions RDP partout.",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "truefalse",
+      "id": "wsf-q6",
+      "prompt": "Ouvrir une session RDP sur le serveur pour chaque tâche d'administration est la pratique recommandée.",
+      "answer": false,
+      "explanation": "Faux : sessions oubliées, outils parasites installés au fil de l'eau, erreurs de « mauvaise fenêtre »… Le serveur est un service, pas un poste de travail. La pratique pro : RSAT et PowerShell depuis ton poste, RDP réservé aux cas qui l'exigent vraiment.",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "truefalse",
+      "id": "wsf-q7",
+      "prompt": "Si « le serveur DNS ne répond plus », la première vérification est l'état du service DNS, pas le redémarrage de la machine.",
+      "answer": true,
+      "explanation": "Vrai : la machine et le rôle sont deux choses distinctes. services.msc ou Get-Service DNS montre si le service tourne ; le relancer prend quelques secondes, sans les dégâts collatéraux d'un redémarrage complet (qui couperait aussi les autres rôles du serveur).",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "open",
+      "id": "wsf-q8",
+      "prompt": "Ton responsable hésite à migrer le DHCP du routeur vers Windows Server et te demande si ça va « tout changer ». Rassure-le en expliquant ce qui change et ce qui ne change pas.",
+      "modelAnswer": "Le protocole ne change pas du tout : DORA, les étendues, les exclusions, les réservations liées aux MAC, les options (passerelle, DNS), le relais ip helper-address sur les passerelles — tout ce qui existe aujourd'hui fonctionne à l'identique, car c'est le même standard DHCP. Ce qui change, c'est l'outillage : une console graphique pour gérer les étendues et voir les baux en temps réel, des statistiques, la haute disponibilité par bascule entre deux serveurs, et l'intégration à l'annuaire (autorisation du serveur dans AD, mises à jour DNS dynamiques des clients). En pratique, on recrée les étendues à l'identique côté Windows, on bascule le ip helper-address vers le nouveau serveur, et les clients ne voient aucune différence.",
+      "explanation": "L'attendu : distinguer le protocole (inchangé — les acquis réseau restent valables) de l'implémentation (console, baux visibles, bascule, intégration AD/DNS), et mentionner le geste de bascule concret : rediriger le relais DHCP vers le nouveau serveur.",
+      "skillIds": ["win.services", "net.dhcp"]
+    }
+  ]
+}

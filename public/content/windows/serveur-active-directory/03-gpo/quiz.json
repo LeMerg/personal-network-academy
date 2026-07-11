@@ -1,0 +1,115 @@
+{
+  "id": "win.srv.gpo.quiz",
+  "title": "Quiz — Les GPO",
+  "xp": 40,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "gpo-q1",
+      "prompt": "Quel est l'ordre d'application des GPO ?",
+      "choices": [
+        { "id": "a", "text": "OU → Domaine → Site → Local" },
+        { "id": "b", "text": "Local → Site → Domaine → OU" },
+        { "id": "c", "text": "Domaine → Local → OU → Site" },
+        { "id": "d", "text": "Site → Local → OU → Domaine" }
+      ],
+      "correct": ["b"],
+      "explanation": "LSDOU : Local, Site, Domaine, OU (de la plus haute à la plus profonde). Et la dernière appliquée écrase les précédentes en cas de conflit — donc la GPO liée à l'OU la plus proche de l'objet l'emporte.",
+      "skillIds": ["win.gpo"]
+    },
+    {
+      "type": "mcq",
+      "id": "gpo-q2",
+      "prompt": "Deux GPO en conflit s'appliquent, l'une au domaine, l'autre à l'OU contenant l'objet. Laquelle gagne ?",
+      "choices": [
+        { "id": "a", "text": "Celle du domaine, plus haute dans la hiérarchie" },
+        { "id": "b", "text": "Celle de l'OU, appliquée en dernier" },
+        { "id": "c", "text": "Aucune : le conflit annule les deux" },
+        { "id": "d", "text": "La plus ancienne des deux" }
+      ],
+      "correct": ["b"],
+      "explanation": "La dernière appliquée gagne, et l'OU vient après le domaine dans LSDOU. Exception majeure : si la GPO du domaine est marquée « Appliqué » (Enforced), elle s'impose malgré tout.",
+      "skillIds": ["win.gpo"]
+    },
+    {
+      "type": "mcq",
+      "id": "gpo-q3",
+      "prompt": "Une OU bloque l'héritage. Une GPO du domaine est marquée « Appliqué » (Enforced). Que se passe-t-il ?",
+      "choices": [
+        { "id": "a", "text": "Le blocage l'emporte : la GPO ne s'applique pas" },
+        { "id": "b", "text": "La GPO Enforced traverse le blocage et s'applique quand même" },
+        { "id": "c", "text": "Windows demande à l'administrateur de trancher" },
+        { "id": "d", "text": "L'OU est automatiquement supprimée" }
+      ],
+      "correct": ["b"],
+      "explanation": "Enforced bat Bloquer l'héritage — c'est précisément sa raison d'être : imposer les règles non négociables (sécurité) même aux OU qui se sont isolées. Retenir ce couple est un incontournable de certification.",
+      "skillIds": ["win.gpo"]
+    },
+    {
+      "type": "mcq",
+      "id": "gpo-q4",
+      "prompt": "Une GPO contient uniquement des réglages de « Configuration utilisateur » et elle est liée à une OU ne contenant que des ordinateurs. Résultat ?",
+      "choices": [
+        { "id": "a", "text": "Les réglages s'appliquent à tous les utilisateurs de ces machines" },
+        { "id": "b", "text": "Rien ne s'applique : aucun objet utilisateur n'est dans cette OU" },
+        { "id": "c", "text": "Les réglages s'appliquent uniquement aux administrateurs" },
+        { "id": "d", "text": "La GPO est automatiquement convertie en configuration ordinateur" }
+      ],
+      "correct": ["b"],
+      "explanation": "La branche Utilisateur ne cible que des objets utilisateur, la branche Ordinateur que des machines. Une GPO utilisateur liée à une OU d'ordinateurs ne fait rien (sauf loopback processing). C'est la cause n°1 des « ma GPO ne s'applique pas ».",
+      "skillIds": ["win.gpo"]
+    },
+    {
+      "type": "mcq",
+      "id": "gpo-q5",
+      "prompt": "À quelle fréquence les GPO se rafraîchissent-elles automatiquement sur un poste de travail ?",
+      "choices": [
+        { "id": "a", "text": "Toutes les 5 minutes" },
+        { "id": "b", "text": "Toutes les 90 minutes, avec un aléa de 0 à 30 minutes" },
+        { "id": "c", "text": "Uniquement au démarrage" },
+        { "id": "d", "text": "Toutes les 24 heures" }
+      ],
+      "correct": ["b"],
+      "explanation": "90 minutes + un décalage aléatoire de 0 à 30 minutes, pour éviter que tous les postes n'interrogent le DC simultanément. (Sur les contrôleurs de domaine : toutes les 5 minutes.) Pour ne pas attendre : gpupdate /force.",
+      "skillIds": ["win.gpo"]
+    },
+    {
+      "type": "mcq",
+      "id": "gpo-q6",
+      "prompt": "Quelle commande, lancée sur le poste concerné, révèle les GPO appliquées ET celles qui ont été refusées, avec la raison ?",
+      "choices": [
+        { "id": "a", "text": "gpupdate /force" },
+        { "id": "b", "text": "gpresult /r" },
+        { "id": "c", "text": "dsa.msc" },
+        { "id": "d", "text": "net use" }
+      ],
+      "correct": ["b"],
+      "explanation": "gpresult /r (ou /h rapport.html pour un rapport lisible) liste les GPO appliquées et, surtout, la section des GPO refusées avec le motif : filtrage de sécurité, GPO vide, mauvaise branche… Diagnostiquer, ce n'est pas deviner. gpupdate, lui, force l'application.",
+      "skillIds": ["win.gpo"]
+    },
+    {
+      "type": "truefalse",
+      "id": "gpo-q7",
+      "prompt": "Une bonne pratique consiste à mettre tous les réglages de l'entreprise dans la Default Domain Policy.",
+      "answer": false,
+      "explanation": "Faux : elle devient un fourre-tout impossible à auditer, à désactiver ou à restaurer. On laisse les GPO par défaut tranquilles (hors politique de mot de passe du domaine, cas historique) et on crée ses propres GPO, une par objectif, nommées et documentées.",
+      "skillIds": ["win.gpo"]
+    },
+    {
+      "type": "truefalse",
+      "id": "gpo-q8",
+      "prompt": "Le filtrage de sécurité permet de restreindre l'application d'une GPO à certains groupes ou comptes.",
+      "answer": true,
+      "explanation": "Vrai : plutôt que de créer une OU dédiée, on lie la GPO à un conteneur large et on filtre sur un groupe de sécurité. Utile pour cibler un sous-ensemble — et c'est aussi la première cause de « GPO refusée » dans gpresult, quand le filtrage est mal réglé.",
+      "skillIds": ["win.gpo"]
+    },
+    {
+      "type": "open",
+      "id": "gpo-q9",
+      "prompt": "Un utilisateur signale que le lecteur réseau P: n'apparaît plus chez lui, alors qu'il fonctionne pour ses collègues du même service. Décris ta démarche de diagnostic.",
+      "modelAnswer": "Je commence par lancer gpresult /r sur SON poste, connecté avec SON compte : c'est le seul moyen de voir ce qui s'applique réellement à ce couple utilisateur/machine. Je regarde d'abord si la GPO du lecteur réseau figure dans les GPO utilisateur appliquées. Si elle est absente, je consulte la section des GPO refusées et son motif : filtrage de sécurité (le compte n'est pas dans le groupe ciblé), GPO liée à une OU dont l'utilisateur ne fait pas partie (a-t-il été déplacé d'OU récemment ?), ou branche utilisateur désactivée. Je vérifie aussi son appartenance aux groupes du service, car les collègues fonctionnent : la différence est donc propre à ce compte. Enfin, gpupdate /force puis reconnexion pour valider la correction — le mappage de lecteur s'applique à l'ouverture de session.",
+      "explanation": "Les attendus : lancer gpresult sur le bon poste avec le bon compte, lire la section des GPO refusées et son motif, comparer avec les collègues pour isoler la différence (OU, groupe, filtrage), puis valider par gpupdate /force + reconnexion.",
+      "skillIds": ["win.gpo"]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "win.lab.controleur-domaine",
+  "kind": "lab",
+  "title": "Monter le contrôleur de domaine de Delacroix (VirtualBox)",
+  "context": "Le grand saut. Jusqu'ici, tes labs se jouaient dans un simulateur réseau. Cette fois, tu vas manipuler du **vrai Windows Server**, dans de **vraies machines virtuelles** — exactement ce que tu ferais en poste.\n\nObjectif : construire l'infrastructure d'identité de **Delacroix Assurances**. Un contrôleur de domaine (`SRV-DC01`) qui héberge Active Directory, DNS et DHCP, et un poste client Windows 10/11 qui rejoint le domaine `ad.delacroix.fr`. Puis tu créeras des OU, des utilisateurs, des groupes selon AGDLP, et tu déploieras ta première GPO.\n\nPrévois du temps : les installations sont longues (mais tu peux les lancer et vaquer). Le jeu en vaut la chandelle — à la fin, tu auras monté de tes mains ce qui fait tourner 90 % des entreprises.",
+  "objective": "Un domaine Active Directory fonctionnel, un poste client joint au domaine, une structure d'OU avec des comptes et des groupes conformes à AGDLP, et une GPO vérifiée par gpresult.",
+  "difficulty": 5,
+  "skillIds": ["win.ad", "win.gpo", "win.services", "net.dns"],
+  "tools": ["VirtualBox (gratuit)", "ISO d'évaluation Windows Server 2022 (180 jours, Microsoft Evaluation Center)", "ISO Windows 10/11 (ou une VM de test)", "8 Go de RAM minimum sur ta machine, ~60 Go de disque"],
+  "estimatedMinutes": 180,
+  "xp": 200,
+  "steps": [
+    {
+      "title": "Préparer le laboratoire virtuel",
+      "instructions": "Installe VirtualBox. Télécharge l'ISO d'évaluation de Windows Server 2022 (Microsoft Evaluation Center, gratuit 180 jours) et une ISO Windows 10/11. Crée deux machines virtuelles : SRV-DC01 (4 Go de RAM, 40 Go de disque) et PC-CLI01 (4 Go, 40 Go). Place les DEUX cartes réseau en mode « Réseau interne » (nom : LAB-DELACROIX) — un réseau isolé, entre elles seules.",
+      "hint": "Le mode « Réseau interne » isole ton lab de ta vraie box : indispensable pour qu'un serveur DHCP ne distribue pas d'adresses chez toi ! Si tu veux qu'une VM accède à Internet, ajoute-lui une SECONDE carte en mode NAT — mais garde le réseau interne pour le trafic du domaine."
+    },
+    {
+      "title": "Installer et préparer le serveur",
+      "instructions": "Installe Windows Server 2022 sur SRV-DC01 (choisis « Expérience de bureau » pour apprendre en voyant). Puis applique les trois prérequis de la leçon 1 : renomme la machine en SRV-DC01, donne-lui une IP statique (10.20.2.10/27, passerelle 10.20.2.1, DNS pointant vers elle-même 10.20.2.10), et vérifie l'heure et le fuseau horaire.",
+      "hint": "Le DNS d'un futur contrôleur de domaine pointe vers LUI-MÊME (127.0.0.1 ou sa propre IP) : il va héberger la zone du domaine. C'est le seul cas où cette configuration est correcte. Renommer APRÈS avoir promu le serveur en DC est très pénible — fais-le maintenant."
+    },
+    {
+      "title": "Promouvoir en contrôleur de domaine",
+      "instructions": "Dans le Gestionnaire de serveur : Ajouter des rôles → AD DS. Une fois installé, clique sur le drapeau d'alerte → « Promouvoir ce serveur en contrôleur de domaine ». Choisis « Ajouter une nouvelle forêt », nom du domaine racine : ad.delacroix.fr. Définis un mot de passe DSRM (note-le !). Laisse Windows installer le DNS automatiquement. Le serveur redémarre.",
+      "hint": "Le rôle DNS s'installe avec AD : ils sont indissociables (souviens-toi des enregistrements SRV). Le mot de passe DSRM sert à la restauration d'urgence de l'annuaire — en entreprise, il se conserve dans un coffre. Après redémarrage, ta session s'ouvre en AD\\Administrateur : tu n'es plus sur une machine locale, tu es DANS le domaine."
+    },
+    {
+      "title": "Vérifier que le DNS porte bien AD",
+      "instructions": "Ouvre la console DNS (dnsmgmt.msc). Déplie la zone ad.delacroix.fr et trouve les dossiers _msdcs, _sites, _tcp, _udp : ce sont les enregistrements SRV qui permettront aux clients de trouver le DC. Ajoute un redirecteur (forwarder) vers 8.8.8.8 pour que le serveur résolve aussi Internet.",
+      "hint": "Repère l'enregistrement _ldap._tcp.dc._msdcs.ad.delacroix.fr : c'est LUI que ton futur client interrogera pour trouver le contrôleur. Tu tiens dans la main le lien concret entre ton module DNS et Active Directory."
+    },
+    {
+      "title": "Créer la structure : OU, utilisateurs, groupes AGDLP",
+      "instructions": "Dans dsa.msc (Utilisateurs et ordinateurs AD) : crée les OU Delacroix > Utilisateurs, Postes, Serveurs, Groupes. Crée deux utilisateurs (ex. a.martin et s.bernard) dans l'OU Utilisateurs. Applique AGDLP : crée un groupe global de sécurité GG_Comptabilite (avec a.martin dedans) et un groupe local de domaine DL_Partage_Compta_Modification, puis ajoute GG_Comptabilite comme membre de DL_Partage_Compta_Modification.",
+      "hint": "Coche « L'utilisateur doit changer le mot de passe à la prochaine ouverture de session » pour a.martin : c'est la pratique réelle à la création d'un compte. Et vérifie la logique AGDLP en ouvrant les propriétés de DL_Partage_Compta_Modification : son membre doit être un GROUPE, jamais un utilisateur."
+    },
+    {
+      "title": "Joindre le poste client au domaine",
+      "instructions": "Installe Windows 10/11 sur PC-CLI01. Donne-lui une IP statique dans le même réseau (10.20.2.11/27) et, surtout, comme serveur DNS : 10.20.2.10 (le DC). Puis : Paramètres → Système → Informations système → Renommer ce PC (avancé) → Domaine → ad.delacroix.fr. Authentifie-toi avec le compte administrateur du domaine. Redémarre, puis ouvre une session avec a.martin.",
+      "hint": "Si la jonction échoue avec « le domaine est introuvable » : ton client n'utilise pas le DNS interne. C'est LA panne classique — vérifie ipconfig /all, le serveur DNS doit être 10.20.2.10 et rien d'autre. Après la jonction, retourne dans dsa.msc : un compte ordinateur PC-CLI01 est apparu tout seul."
+    },
+    {
+      "title": "Déployer ta première GPO",
+      "instructions": "Ouvre gpmc.msc. Crée une GPO nommée GPO-Verrouillage-Session-10min, liée à l'OU Postes (déplace d'abord PC-CLI01 dans cette OU). Configuration ordinateur → Stratégies → Paramètres Windows → Paramètres de sécurité → Stratégies locales → Options de sécurité → « Ouverture de session interactive : limite d'inactivité de l'ordinateur » = 600 secondes. Sur le client : gpupdate /force, puis gpresult /r pour vérifier qu'elle est appliquée.",
+      "hint": "Attention à la branche : ce réglage est en Configuration ORDINATEUR, donc la GPO doit être liée à l'OU contenant l'objet ordinateur (Postes), pas à celle des utilisateurs. Si gpresult ne la liste pas : as-tu bien déplacé PC-CLI01 dans l'OU Postes, et redémarré (ou fait gpupdate) ?"
+    },
+    {
+      "title": "Bonus — DHCP et vérification finale",
+      "instructions": "Optionnel mais recommandé : installe le rôle DHCP sur SRV-DC01, crée une étendue pour 10.20.2.0/27 (exclure .1 à .20), et distribue le DNS 10.20.2.10. Passe PC-CLI01 en DHCP et vérifie avec ipconfig /all qu'il obtient l'adresse ET le bon DNS. Termine par un compte-rendu : capture d'écran de gpresult, liste de tes OU/groupes, et la sortie de nslookup ad.delacroix.fr.",
+      "hint": "Tu retrouves ici, en console graphique, exactement ce que tu as appris côté réseau : étendue, exclusions, options DNS. Le protocole est identique — seul l'outillage change. C'est la démonstration que tes acquis réseau sont le socle du monde Windows."
+    }
+  ],
+  "validation": [
+    { "id": "v1", "criterion": "Mes deux VM sont sur un réseau interne isolé ; SRV-DC01 a un nom définitif, une IP statique et l'heure juste." },
+    { "id": "v2", "criterion": "Le domaine ad.delacroix.fr existe et j'ai trouvé les enregistrements SRV dans la console DNS." },
+    { "id": "v3", "criterion": "J'ai créé une structure d'OU, des utilisateurs, et des groupes conformes à AGDLP (un groupe global membre d'un groupe local de domaine)." },
+    { "id": "v4", "criterion": "PC-CLI01 est joint au domaine et je peux ouvrir une session avec un compte du domaine." },
+    { "id": "v5", "criterion": "Ma GPO est appliquée et vérifiée par gpresult /r sur le client." },
+    { "id": "v6", "criterion": "Je sais expliquer pourquoi un client pointant vers un DNS public ne peut pas rejoindre le domaine." }
+  ],
+  "debrief": "Tu viens de monter, seul, l'infrastructure d'identité qui fait tourner la majorité des entreprises. Prends la mesure de ce que ce lab t'a montré : Active Directory n'est pas un monde à part, c'est une couche posée sur ce que tu maîtrisais déjà. Le client trouve son contrôleur par DNS (tes enregistrements SRV) ; il reçoit sa configuration par DHCP (ton DORA, tes étendues, tes options) ; le DC vit dans le VLAN management que tu avais isolé et filtré ; et Kerberos exige l'heure juste, comme le prérequis le disait. Rien de tout cela n'aurait fonctionné sans les six modules réseau qui précèdent — voilà pourquoi l'ordre du parcours n'était pas arbitraire. Deux réflexes à emporter en poste : quand « AD est en panne », suspecte le DNS avant tout le reste ; et quand « la GPO ne s'applique pas », lance gpresult /r avant de deviner. La suite naturelle : les partages de fichiers et les permissions NTFS (où AGDLP prend tout son sens), la sauvegarde et la restauration d'AD, puis PowerShell pour automatiser tout ce que tu viens de faire à la souris. Garde ces VM : elles sont ton laboratoire permanent."
+}
