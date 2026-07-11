@@ -1,0 +1,101 @@
+{
+  "id": "win.fs.smb.quiz",
+  "title": "Quiz — Les partages SMB",
+  "xp": 40,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "smb-q1",
+      "prompt": "Quelle est la syntaxe d'un chemin UNC pour accéder à un partage ?",
+      "choices": [
+        { "id": "a", "text": "http://serveur/partage" },
+        { "id": "b", "text": "\\\\serveur\\partage" },
+        { "id": "c", "text": "serveur:/partage" },
+        { "id": "d", "text": "C:\\serveur\\partage" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le chemin UNC est \\\\serveur\\partage. Le nom du partage n'a pas à correspondre au chemin réel sur le disque : D:\\Donnees\\Compta-2024 peut être partagé sous le nom « Compta ». Le client ne voit jamais l'arborescence réelle du serveur.",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "mcq",
+      "id": "smb-q2",
+      "prompt": "Un utilisateur a « Modification » côté partage et « Lecture » côté NTFS. Que peut-il faire via le réseau ?",
+      "choices": [
+        { "id": "a", "text": "Modifier les fichiers" },
+        { "id": "b", "text": "Seulement lire : le plus restrictif des deux l'emporte" },
+        { "id": "c", "text": "Contrôle total, par cumul" },
+        { "id": "d", "text": "Rien du tout" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le droit réseau est l'intersection des deux jeux : le plus restrictif gagne. Modification (partage) ∩ Lecture (NTFS) = Lecture. C'est la source n°1 des tickets « je devrais pouvoir écrire mais je ne peux pas ».",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "mcq",
+      "id": "smb-q3",
+      "prompt": "Quelle est la stratégie professionnelle recommandée pour gérer partage et NTFS ?",
+      "choices": [
+        { "id": "a", "text": "Faire toute la finesse côté partage, laisser NTFS ouvert" },
+        { "id": "b", "text": "Partage large (Contrôle total au groupe), et toute la finesse côté NTFS" },
+        { "id": "c", "text": "Mettre les deux jeux au plus restrictif partout" },
+        { "id": "d", "text": "Désactiver NTFS et ne garder que le partage" }
+      ],
+      "correct": ["b"],
+      "explanation": "Partage large, NTFS fin : le partage laisse toujours passer, et NTFS (le seul jeu fin, hérité, actif aussi en local) porte toute la sécurité. Un seul endroit à raisonner et à diagnostiquer. Faire la finesse côté partage est ingérable : 3 niveaux, pas d'héritage, inactif en local.",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "mcq",
+      "id": "smb-q4",
+      "prompt": "Que signifie un nom de partage se terminant par « $ », comme Compta$ ?",
+      "choices": [
+        { "id": "a", "text": "Le partage est chiffré" },
+        { "id": "b", "text": "Le partage est caché : invisible en navigation, mais accessible si on tape son chemin exact" },
+        { "id": "c", "text": "Le partage est réservé à la comptabilité" },
+        { "id": "d", "text": "Le partage est en lecture seule" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le $ masque le partage de la navigation, sans le protéger : le chemin \\\\SRV\\Compta$ reste accessible et le nom se devine. Ce n'est PAS une mesure de sécurité — seul NTFS sécurise. C'est du rangement visuel. (C$, D$, ADMIN$ sont les partages administratifs automatiques.)",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "mcq",
+      "id": "smb-q5",
+      "prompt": "À quoi sert l'énumération basée sur l'accès (ABE) ?",
+      "choices": [
+        { "id": "a", "text": "À chiffrer le trafic SMB" },
+        { "id": "b", "text": "À masquer aux utilisateurs les dossiers auxquels ils n'ont pas accès" },
+        { "id": "c", "text": "À accélérer la copie de fichiers" },
+        { "id": "d", "text": "À sauvegarder automatiquement les partages" }
+      ],
+      "correct": ["b"],
+      "explanation": "Avec ABE activé sur le serveur, l'utilisateur ne voit que les dossiers auxquels il a droit ; les autres disparaissent de sa vue au lieu d'afficher un « accès refusé ». Confort (pas de dossiers frustrants) et discrétion (on ne dévoile pas l'existence des dossiers sensibles).",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "truefalse",
+      "id": "smb-q6",
+      "prompt": "Les permissions de partage s'appliquent aussi à un administrateur connecté localement sur la console du serveur.",
+      "answer": false,
+      "explanation": "Faux : les permissions de partage ne s'appliquent QU'aux accès réseau. Quelqu'un connecté localement au serveur les ignore totalement — seul NTFS le contrôle. C'est une raison de plus de porter toute la sécurité sur NTFS, actif dans les deux cas.",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "truefalse",
+      "id": "smb-q7",
+      "prompt": "SMB 1 doit être désactivé car c'est un protocole obsolète et dangereux.",
+      "answer": true,
+      "explanation": "Vrai : SMB 1 est le protocole qu'exploitaient WannaCry et NotPetya pour se propager en 2017. On le désactive partout (fonctionnalité Windows à retirer) et on n'utilise que SMB 2/3, avec chiffrement SMB pour les données sensibles. Les vieux protocoles ne meurent que si on les tue.",
+      "skillIds": ["win.services", "sec.hardening"]
+    },
+    {
+      "type": "open",
+      "id": "smb-q8",
+      "prompt": "Un utilisateur se plaint : il ouvre les fichiers du partage \\\\SRV-FIC\\Projets mais ne peut enregistrer aucune modification. Côté NTFS, son groupe a bien « Modification ». Où chercher, et comment corriger durablement ?",
+      "modelAnswer": "Le blocage vient de l'autre porte : les permissions de PARTAGE. Comme NTFS accorde Modification mais que l'accès réseau est l'intersection des deux jeux, le partage est probablement resté en « Lecture » (créé via l'assistant rapide, qui met souvent Lecture par défaut). Le plus restrictif gagne : Lecture. Vérification : Propriétés du partage → onglet Partage → Autorisations, et l'onglet Sécurité pour NTFS, puis comparer. Correction durable : appliquer la stratégie « partage large, NTFS fin » — mettre le partage en Contrôle total (ou Modification) pour le groupe concerné, et laisser NTFS porter la finesse. Ainsi le partage ne bloquera plus jamais, et il n'y aura qu'un seul endroit (NTFS) à raisonner pour les droits.",
+      "explanation": "Les attendus : identifier les permissions de partage comme cause (l'intersection avec NTFS, le plus restrictif gagne), vérifier les deux onglets, et corriger durablement via la convention partage large / NTFS fin plutôt que par un rustine ponctuelle.",
+      "skillIds": ["win.services"]
+    }
+  ]
+}

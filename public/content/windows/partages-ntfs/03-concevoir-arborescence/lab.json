@@ -1,0 +1,58 @@
+{
+  "id": "win.lab.serveur-fichiers",
+  "kind": "lab",
+  "title": "Monter le serveur de fichiers de Delacroix (VirtualBox)",
+  "context": "Ton contrôleur de domaine `ad.delacroix.fr` tourne, avec ses OU, ses utilisateurs et ses groupes. Il est temps de lui donner sa raison d'être la plus concrète : un **serveur de fichiers** que les employés utiliseront tous les jours.\n\nTu repars de **tes VM du lab précédent** (SRV-DC01 et PC-CLI01, domaine ad.delacroix.fr). Tu vas créer une arborescence de partages pour la comptabilité et la direction, appliquer AGDLP de bout en bout, publier les dossiers en SMB avec la stratégie « partage large, NTFS fin », et déployer les lecteurs réseau par GPO. À la fin, un utilisateur ordinaire ouvrira une session et trouvera **ses** lecteurs, avec exactement **ses** droits — sans que tu aies touché à son poste.\n\nC'est la synthèse de tout le domaine Windows : AD, GPO, NTFS et SMB réunis dans le service le plus utilisé de l'entreprise.",
+  "objective": "Un serveur de fichiers fonctionnel où les permissions suivent AGDLP, où le partage ne bloque jamais (toute la finesse est sur NTFS), et où les lecteurs réseau apparaissent automatiquement selon le service de l'utilisateur — le tout vérifié par des tests d'accès documentés.",
+  "difficulty": 4,
+  "skillIds": ["win.services", "win.ad", "win.gpo"],
+  "tools": ["Tes VM VirtualBox du lab contrôleur de domaine (SRV-DC01, PC-CLI01)"],
+  "estimatedMinutes": 120,
+  "xp": 180,
+  "steps": [
+    {
+      "title": "Créer l'arborescence à plat",
+      "instructions": "Sur SRV-DC01, crée un volume de données (ou utilise D:). Crée l'arborescence : D:\\Partages, et dedans trois dossiers de premier niveau : Commun, Compta, Direction. On reste plat : chaque dossier de premier niveau sera une frontière de sécurité.",
+      "hint": "Si ta VM n'a qu'un disque C:, tu peux ajouter un second disque virtuel dans les paramètres VirtualBox, ou simplement créer C:\\Partages pour l'exercice. L'important est la structure et les permissions, pas la lettre du lecteur."
+    },
+    {
+      "title": "Créer les groupes AGDLP",
+      "instructions": "Dans dsa.msc, crée les groupes globaux métier : GG_Comptabilite et GG_Direction (mets a.martin dans GG_Comptabilite, s.bernard dans GG_Direction). Puis les groupes locaux de domaine, un par dossier et par niveau : DL_Compta_M, DL_Compta_L, DL_Direction_M, DL_Commun_M. Enfin, les appartenances : GG_Comptabilite ∈ DL_Compta_M ; GG_Direction ∈ DL_Compta_L (la direction lit la compta) et ∈ DL_Direction_M ; GG_Comptabilite et GG_Direction ∈ DL_Commun_M.",
+      "hint": "Respecte la convention : GG_ pour les groupes métier (des comptes dedans), DL_ pour les groupes de ressource (des groupes GG dedans, jamais de comptes directs). Vérifie en ouvrant DL_Compta_M : son seul membre doit être GG_Comptabilite, pas a.martin."
+    },
+    {
+      "title": "Poser les permissions NTFS",
+      "instructions": "Sur chaque dossier, onglet Sécurité → Avancé. Sur Compta : désactive l'héritage (Convertir), retire les groupes trop larges, et ajoute DL_Compta_M en Modification, DL_Compta_L en Lecture, Administrateurs en Contrôle total. Sur Direction : DL_Direction_M en Modification, Administrateurs en Contrôle total (et RIEN pour la compta). Sur Commun : DL_Commun_M en Modification. Vérifie avec l'onglet Accès effectif pour a.martin sur Compta (Modification attendu) et sur Direction (aucun accès attendu).",
+      "hint": "Ne mets jamais un utilisateur nommé sur une ACL : uniquement des groupes DL et les administrateurs. L'onglet Accès effectif est ton juge de paix : il calcule le droit réel, cumuls et refus compris. a.martin ne doit avoir AUCUN accès à Direction — c'est le test qui prouve le cloisonnement."
+    },
+    {
+      "title": "Partager en SMB (partage large, NTFS fin)",
+      "instructions": "Partage les trois dossiers (clic droit → Propriétés → Partage → Partage avancé). Nomme les partages Commun, Compta, Direction. Dans les Autorisations DU PARTAGE, applique la stratégie large : Utilisateurs authentifiés en Contrôle total (ou Modification). Toute la finesse reste sur NTFS, que tu viens de configurer. Vérifie l'accès depuis PC-CLI01 : \\\\SRV-DC01\\Compta.",
+      "hint": "« Partage large » ne compromet rien : NTFS reste la deuxième porte. a.martin, absent des groupes NTFS de Direction, ne verra rien dans \\\\SRV-DC01\\Direction même si le partage est en Contrôle total. C'est exactement le but : un seul endroit (NTFS) porte la décision."
+    },
+    {
+      "title": "Activer l'énumération basée sur l'accès",
+      "instructions": "Sur le serveur, active l'ABE (via le Gestionnaire de serveur → Services de fichiers, ou les propriétés du partage selon la version). Reconnecte-toi en a.martin depuis le client et vérifie : il ne doit voir QUE les dossiers auxquels il a droit — le dossier Direction doit être invisible pour lui, pas seulement inaccessible.",
+      "hint": "ABE transforme « accès refusé » (frustrant et bavard) en « le dossier n'existe pas pour toi » (discret). C'est du confort et de la discrétion : on ne révèle même pas l'existence des dossiers sensibles à ceux qui n'y ont pas droit."
+    },
+    {
+      "title": "Déployer les lecteurs par GPO",
+      "instructions": "Dans gpmc.msc, crée une GPO GPO-Lecteurs-Reseau liée à l'OU des utilisateurs. Configuration utilisateur → Préférences → Paramètres Windows → Mappages de lecteurs. Crée : P: vers \\\\SRV-DC01\\Commun (pour tous) ; S: vers \\\\SRV-DC01\\Compta avec un ciblage au niveau de l'élément « membre de GG_Comptabilite ». Sur le client : gpupdate /force, déconnexion/reconnexion en a.martin.",
+      "hint": "Le ciblage au niveau de l'élément (bouton Ciblage dans l'onglet Commun de chaque mappage) est la clé : c'est lui qui fait qu'un comptable voit S: et pas un autre. Rappelle-toi : le mappage étant en Configuration UTILISATEUR, la GPO doit être liée à l'OU des utilisateurs, pas des ordinateurs."
+    },
+    {
+      "title": "Recette : tester les accès et documenter",
+      "instructions": "Campagne de tests documentée, connecté en a.martin (compta) puis en s.bernard (direction) : (1) a.martin voit P: et S:, peut écrire dans Compta ; (2) a.martin ne voit PAS Direction ; (3) s.bernard voit P:, accède à Compta en LECTURE seule (essaie d'écrire → refusé), et à Direction en modification. Puis rédige le tableau de référence : pour chaque dossier, chemin / partage / groupes DL et niveaux / groupes GG membres.",
+      "hint": "Le test (2) et le test « s.bernard écrit dans Compta → refusé » sont les preuves du cloisonnement : une recette valide autant les accès autorisés que les accès refusés. Ton tableau de référence est LE livrable — c'est lui, pas les clics, qui documente durablement l'infrastructure."
+    }
+  ],
+  "validation": [
+    { "id": "v1", "criterion": "L'arborescence est plate (Commun, Compta, Direction) avec l'héritage rompu à la racine de chaque service." },
+    { "id": "v2", "criterion": "Les groupes suivent AGDLP : GG_ métier membres de DL_ ressource, aucun compte directement sur une ACL." },
+    { "id": "v3", "criterion": "Les permissions NTFS sont vérifiées à l'onglet Accès effectif (a.martin : Modification sur Compta, aucun accès à Direction)." },
+    { "id": "v4", "criterion": "Les partages appliquent « partage large, NTFS fin » et l'ABE masque les dossiers non autorisés." },
+    { "id": "v5", "criterion": "Les lecteurs réseau apparaissent par GPO selon l'appartenance aux groupes (S: pour la compta)." },
+    { "id": "v6", "criterion": "Ma campagne de tests et mon tableau de référence (dossier/partage/groupes) sont documentés." }
+  ],
+  "debrief": "Tu viens de monter le service que les employés d'une entreprise utilisent le plus, chaque jour, sans y penser — et tu l'as fait proprement, ce qui est rare. Mesure la convergence : AGDLP (module AD) structure les groupes, NTFS (leçon 1) porte la finesse, SMB (leçon 2) publie sans jamais bloquer, et les GPO (module précédent) livrent les lecteurs au bon utilisateur. Aucune de ces briques ne suffisait seule ; ensemble, elles produisent une administration où muter un employé = changer un groupe, et où plus rien ne se touche à la main sur les postes ou les ACL. Deux réflexes à graver : toute la sécurité sur NTFS avec des groupes DL (jamais d'utilisateur, jamais de Refuser), et un tableau de référence documenté qui est la vraie vérité de ton infrastructure. La suite de ton parcours Windows : la sauvegarde et la restauration (protéger ce que tu viens de construire), puis PowerShell — car tout ce que tu as fait à la souris dans ces deux labs se scripte, et c'est ainsi qu'on gère 50 serveurs au lieu d'un. Garde tes VM : elles sont devenues une vraie petite infrastructure d'entreprise."
+}

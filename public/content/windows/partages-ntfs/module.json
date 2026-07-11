@@ -1,0 +1,7 @@
+{
+  "id": "win.partages",
+  "title": "Partages de fichiers & permissions NTFS",
+  "description": "Le service le plus utilisé de toute entreprise : les fichiers partagés. Permissions NTFS, partages SMB, et la méthode pour concevoir une arborescence qui survivra aux années — AGDLP en action.",
+  "order": 2,
+  "prerequisites": ["win.fondations"]
+}

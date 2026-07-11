@@ -1,0 +1,115 @@
+{
+  "id": "win.fs.ntfs.quiz",
+  "title": "Quiz — Les permissions NTFS",
+  "xp": 50,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "ntfs-q1",
+      "prompt": "Quelle est la différence essentielle entre « Modification » et « Contrôle total » ?",
+      "choices": [
+        { "id": "a", "text": "Contrôle total permet en plus de modifier les permissions et de devenir propriétaire" },
+        { "id": "b", "text": "Modification ne permet pas de supprimer des fichiers" },
+        { "id": "c", "text": "Contrôle total est plus rapide à l'exécution" },
+        { "id": "d", "text": "Aucune différence pratique" }
+      ],
+      "correct": ["a"],
+      "explanation": "Modification couvre lire, écrire et supprimer — le travail quotidien. Contrôle total ajoute le pouvoir de changer les permissions elles-mêmes et de s'approprier l'objet : un utilisateur en Contrôle total peut verrouiller le dossier ou exclure ses collègues. À réserver aux administrateurs.",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "mcq",
+      "id": "ntfs-q2",
+      "prompt": "Un utilisateur est membre d'un groupe autorisé en Lecture et d'un autre autorisé en Modification sur le même dossier. Quel est son droit effectif ?",
+      "choices": [
+        { "id": "a", "text": "Lecture, le droit le plus restrictif" },
+        { "id": "b", "text": "Modification : les autorisations se cumulent" },
+        { "id": "c", "text": "Aucun accès : le conflit annule les deux" },
+        { "id": "d", "text": "Windows demande à l'utilisateur de choisir" }
+      ],
+      "correct": ["b"],
+      "explanation": "Les autorisations NTFS se cumulent : l'utilisateur obtient l'union des droits de tous ses groupes, ici Modification. Ce sont les REFUS qui priment sur les autorisations — d'où la règle de conception : fonctionner par absence d'autorisation, pas par refus.",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "mcq",
+      "id": "ntfs-q3",
+      "prompt": "Quel est l'ordre de préséance exact des entrées NTFS ?",
+      "choices": [
+        { "id": "a", "text": "Refus explicite > autorisation explicite > refus hérité > autorisation héritée" },
+        { "id": "b", "text": "Tout refus prime toujours sur toute autorisation, sans exception" },
+        { "id": "c", "text": "Autorisation explicite > refus explicite > autorisation héritée > refus hérité" },
+        { "id": "d", "text": "L'entrée la plus ancienne l'emporte" }
+      ],
+      "correct": ["a"],
+      "explanation": "La subtilité qui piège tout le monde : une AUTORISATION explicite posée sur l'objet bat un REFUS hérité du parent. C'est pourquoi « le refus prime toujours » est une simplification fausse — et pourquoi les ACL pleines de refus deviennent indiagnosticables.",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "mcq",
+      "id": "ntfs-q4",
+      "prompt": "Un fichier est DÉPLACÉ de D:\\Direction vers D:\\Commun (même volume). Que deviennent ses permissions ?",
+      "choices": [
+        { "id": "a", "text": "Il hérite des permissions de D:\\Commun" },
+        { "id": "b", "text": "Il conserve ses permissions d'origine (celles de Direction)" },
+        { "id": "c", "text": "Il perd toutes ses permissions" },
+        { "id": "d", "text": "Windows fusionne les deux jeux de permissions" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le déplacement sur le MÊME volume conserve les permissions d'origine — le piège légendaire. Copie ou déplacement vers un AUTRE volume : héritage de la destination. Symptôme typique : un fichier « aux droits bizarres » au milieu d'un dossier commun = un déplacement intra-volume.",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "mcq",
+      "id": "ntfs-q5",
+      "prompt": "Quel outil calcule les droits réels d'un utilisateur sur un dossier, cumuls et refus compris ?",
+      "choices": [
+        { "id": "a", "text": "L'onglet Accès effectif (Sécurité → Avancé)" },
+        { "id": "b", "text": "gpresult /r" },
+        { "id": "c", "text": "Le Gestionnaire des tâches" },
+        { "id": "d", "text": "nslookup" }
+      ],
+      "correct": ["a"],
+      "explanation": "L'Accès effectif simule le calcul complet (appartenances aux groupes, cumuls, refus, héritage) pour un utilisateur donné. Plus fiable que la lecture manuelle de l'ACL. En ligne de commande, icacls affiche et sauvegarde les ACL. gpresult, lui, concerne les GPO.",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "mcq",
+      "id": "ntfs-q6",
+      "prompt": "Quand on désactive l'héritage sur un dossier, quels sont les deux choix proposés ?",
+      "choices": [
+        { "id": "a", "text": "Convertir les permissions héritées en explicites, ou les supprimer toutes" },
+        { "id": "b", "text": "Bloquer les GPO ou les appliquer" },
+        { "id": "c", "text": "Chiffrer le dossier ou le compresser" },
+        { "id": "d", "text": "Transférer la propriété ou la conserver" }
+      ],
+      "correct": ["a"],
+      "explanation": "Convertir garde une copie des permissions actuelles (qu'on élague ensuite) — le choix habituel et prudent. Supprimer repart de zéro, avec le risque de s'enfermer dehors. Et la règle d'architecte : rompre l'héritage rarement, à des endroits prévus (racine des dossiers de service).",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "truefalse",
+      "id": "ntfs-q7",
+      "prompt": "La bonne pratique consiste à placer sur les ACL des groupes locaux de domaine (DL), jamais des utilisateurs nommés.",
+      "answer": true,
+      "explanation": "Vrai — c'est AGDLP appliqué aux fichiers : l'ACL ne contient que des groupes DL par ressource et par niveau (DL_Compta_M, DL_Compta_L) plus les administrateurs. Donner un accès = un ajout de groupe dans l'annuaire, zéro clic sur le serveur. Les utilisateurs nommés dans les ACL deviennent des cimetières de comptes.",
+      "skillIds": ["win.services", "win.ad"]
+    },
+    {
+      "type": "truefalse",
+      "id": "ntfs-q8",
+      "prompt": "Utiliser « Refuser » est la méthode recommandée pour exclure un service d'un dossier.",
+      "answer": false,
+      "explanation": "Faux : la conception correcte fonctionne par ABSENCE d'autorisation — qui n'est pas dans le groupe n'a pas d'accès. Le refus explicite prime sur presque tout et transforme l'ACL en champ de mines. On le réserve aux exceptions rares et documentées.",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "open",
+      "id": "ntfs-q9",
+      "prompt": "Tu ajoutes a.martin au groupe GG_Comptabilite pour lui donner accès au dossier Compta. Il réessaie immédiatement : « toujours refusé ! ». Le groupe et les permissions sont pourtant corrects. Explique la cause et la solution.",
+      "modelAnswer": "Son jeton d'accès n'est pas à jour. À l'ouverture de session, Kerberos construit un ticket contenant la liste des groupes de l'utilisateur À CE MOMENT-LÀ ; les appartenances ajoutées ensuite n'y figurent pas. Le serveur de fichiers évalue l'ACL contre ce jeton : a.martin y apparaît sans GG_Comptabilite, donc l'accès est refusé — les permissions ont beau être parfaites, son identité réseau date d'avant l'ajout. Solution : fermer la session et se reconnecter (ou verrouiller/déverrouiller ne suffit pas — il faut une vraie déconnexion) pour obtenir un nouveau ticket incluant le groupe. C'est le grand classique du « j'ai ajouté au groupe mais ça ne marche pas ».",
+      "explanation": "Le point attendu : le lien avec Kerberos — les groupes sont figés dans le ticket à l'ouverture de session, donc tout ajout de groupe exige une déconnexion/reconnexion pour prendre effet. Bonus si la réponse précise que verrouiller la session ne suffit pas.",
+      "skillIds": ["win.services", "win.ad"]
+    }
+  ]
+}

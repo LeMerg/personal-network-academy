@@ -1,0 +1,87 @@
+{
+  "id": "win.fs.arborescence.quiz",
+  "title": "Quiz — Concevoir une arborescence",
+  "xp": 40,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "arb-q1",
+      "prompt": "Quel principe structure une bonne arborescence de serveur de fichiers ?",
+      "choices": [
+        { "id": "a", "text": "Imbriquer les dossiers le plus profondément possible pour tout ranger" },
+        { "id": "b", "text": "Rester plat en haut : chaque dossier de premier niveau = une frontière de sécurité (un périmètre de droits)" },
+        { "id": "c", "text": "Un dossier par utilisateur" },
+        { "id": "d", "text": "Tout mettre dans un seul dossier Commun" }
+      ],
+      "correct": ["b"],
+      "explanation": "On structure par périmètre de droits : chaque dossier de premier niveau correspond à une population et un jeu de permissions, l'héritage est rompu une fois à sa racine, et le contenu suit. Les arborescences profondes avec des permissions à chaque étage deviennent indiagnosticables.",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "mcq",
+      "id": "arb-q2",
+      "prompt": "Selon la convention AGDLP, comment donner au service compta un accès en modification au dossier Compta ?",
+      "choices": [
+        { "id": "a", "text": "Ajouter chaque comptable directement sur l'ACL du dossier" },
+        { "id": "b", "text": "GG_Comptabilite (comptes) → membre de DL_Compta_M (Modification sur le dossier)" },
+        { "id": "c", "text": "Mettre le dossier en Contrôle total pour Tout le monde" },
+        { "id": "d", "text": "Créer une OU Compta et lui donner les permissions" }
+      ],
+      "correct": ["b"],
+      "explanation": "Les comptes vont dans un groupe global métier GG_Comptabilite, membre du groupe local de domaine DL_Compta_M qui porte la permission Modification sur le dossier. Une OU ne reçoit jamais de permissions (c'est un groupe qui donne des droits) — piège classique.",
+      "skillIds": ["win.services", "win.ad"]
+    },
+    {
+      "type": "mcq",
+      "id": "arb-q3",
+      "prompt": "Comment déploie-t-on les lecteurs réseau (P:, S:…) selon le service de l'utilisateur ?",
+      "choices": [
+        { "id": "a", "text": "En tapant le chemin UNC à la main sur chaque poste" },
+        { "id": "b", "text": "Par une GPO de préférences (mappage de lecteurs) ciblée sur l'appartenance au groupe" },
+        { "id": "c", "text": "En créant un lecteur physique par service" },
+        { "id": "d", "text": "Via le serveur DHCP" }
+      ],
+      "correct": ["b"],
+      "explanation": "Les Préférences de stratégie de groupe mappent les lecteurs avec un ciblage au niveau de l'élément sur le groupe (« S: vers \\\\SRV-FIC\\Compta si membre de GG_Comptabilite »). Chacun voit automatiquement les lecteurs de ses services — la convergence des modules GPO et partages.",
+      "skillIds": ["win.services", "win.gpo"]
+    },
+    {
+      "type": "mcq",
+      "id": "arb-q4",
+      "prompt": "Quel outil Windows permet de poser des quotas et du filtrage de fichiers sur un serveur de fichiers ?",
+      "choices": [
+        { "id": "a", "text": "Le Gestionnaire de ressources du serveur de fichiers (FSRM)" },
+        { "id": "b", "text": "gpresult" },
+        { "id": "c", "text": "Le Gestionnaire des tâches" },
+        { "id": "d", "text": "nslookup" }
+      ],
+      "correct": ["a"],
+      "explanation": "FSRM gère les quotas (par dossier, souples avec alertes par palier ou stricts) et le filtrage de fichiers (interdire .mp4, .exe…). Un quota souple à 80 % qui prévient l'utilisateur évite le classique « disque plein le vendredi soir ».",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "truefalse",
+      "id": "arb-q5",
+      "prompt": "L'audit d'accès NTFS empêche la suppression des fichiers sensibles.",
+      "answer": false,
+      "explanation": "Faux : l'audit ne protège pas, il TRACE. Il journalise qui a lu, modifié ou supprimé quoi — indispensable le jour où « un fichier de paie a disparu » pour répondre autrement que parole contre parole. La protection vient des permissions ; l'audit est leur complément sur les données sensibles.",
+      "skillIds": ["win.services"]
+    },
+    {
+      "type": "truefalse",
+      "id": "arb-q6",
+      "prompt": "Une convention de nommage stricte des groupes (GG_, DL_..._M/_L) rend l'infrastructure auto-documentée.",
+      "answer": true,
+      "explanation": "Vrai : des noms parlants (GG_Comptabilite, DL_Compta_M) disent immédiatement à quoi sert chaque groupe, même des années plus tard. À l'inverse, Groupe1 ou Test_droits obligent à enquêter. La convention est une forme de documentation intégrée.",
+      "skillIds": ["win.services", "win.ad"]
+    },
+    {
+      "type": "open",
+      "id": "arb-q7",
+      "prompt": "Un comptable est muté au service RH. Décris ce que tu fais concrètement pour ajuster ses accès aux fichiers, et ce qui se passe pour lui à sa prochaine connexion.",
+      "modelAnswer": "Une seule action, dans l'annuaire : je retire son compte de GG_Comptabilite et je l'ajoute à GG_RH. Je ne touche ni au serveur de fichiers, ni aux ACL, ni à son poste. Grâce à AGDLP, GG_Comptabilite était membre de DL_Compta_M et GG_RH est membre de DL_RH_M : en changeant son appartenance, ses permissions sur les dossiers suivent automatiquement. Et comme les lecteurs réseau sont mappés par GPO avec un ciblage sur les groupes, à sa prochaine ouverture de session (nécessaire pour rafraîchir son jeton Kerberos), le lecteur Compta disparaît, le lecteur RH apparaît, et ses accès sont exactement ceux de son nouveau service. Tout est réorchestré par un seul changement de groupe.",
+      "explanation": "Les attendus : une seule action = changer les groupes globaux dans l'annuaire, le lien AGDLP qui propage les permissions, le mappage des lecteurs par GPO ciblé sur les groupes, et la nécessité d'une reconnexion pour rafraîchir le jeton. C'est la récompense d'une conception rigoureuse.",
+      "skillIds": ["win.services", "win.ad"]
+    }
+  ]
+}
