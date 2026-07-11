@@ -1,0 +1,121 @@
+{
+  "id": "linux.f.admin.quiz",
+  "title": "Quiz — Paquets, services et journaux",
+  "xp": 50,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "lxad-q1",
+      "prompt": "Quel est le bon ordre pour installer un logiciel sur Ubuntu ?",
+      "choices": [
+        { "id": "a", "text": "sudo apt install nginx, sans autre étape" },
+        { "id": "b", "text": "sudo apt update, puis sudo apt install nginx" },
+        { "id": "c", "text": "Télécharger le .exe depuis le site officiel" },
+        { "id": "d", "text": "sudo apt upgrade nginx" }
+      ],
+      "correct": ["b"],
+      "explanation": "apt update rafraîchit d'abord la liste des paquets disponibles, puis apt install récupère le paquet et ses dépendances depuis les dépôts signés. Sans update préalable, on risque une version périmée ou un « paquet introuvable ». Pas de .exe : tout vient des dépôts.",
+      "skillIds": ["linux.services"]
+    },
+    {
+      "type": "mcq",
+      "id": "lxad-q2",
+      "prompt": "Quelle commande affiche l'état d'un service, y compris ses dernières lignes de journal ?",
+      "choices": [
+        { "id": "a", "text": "sudo systemctl status nginx" },
+        { "id": "b", "text": "sudo apt status nginx" },
+        { "id": "c", "text": "ls -l nginx" },
+        { "id": "d", "text": "ping nginx" }
+      ],
+      "correct": ["a"],
+      "explanation": "systemctl status <service> montre si le service est actif, depuis quand, et affiche ses dernières lignes de log — souvent la cause d'une panne y est directement lisible. systemctl est le services.msc de Linux, piloté par systemd.",
+      "skillIds": ["linux.services"]
+    },
+    {
+      "type": "mcq",
+      "id": "lxad-q3",
+      "prompt": "Quelle est la différence entre systemctl start et systemctl enable ?",
+      "choices": [
+        { "id": "a", "text": "Aucune, ce sont des synonymes" },
+        { "id": "b", "text": "start démarre le service maintenant ; enable le programme pour démarrer automatiquement au boot" },
+        { "id": "c", "text": "start est pour root, enable pour les utilisateurs" },
+        { "id": "d", "text": "enable désinstalle le service" }
+      ],
+      "correct": ["b"],
+      "explanation": "start = maintenant (mais pas après un redémarrage) ; enable = au démarrage du système (mais pas tout de suite). Un service de production a besoin des deux : systemctl enable --now les fait d'un coup. Oublier enable, c'est le service qui disparaît au premier reboot.",
+      "skillIds": ["linux.services"]
+    },
+    {
+      "type": "mcq",
+      "id": "lxad-q4",
+      "prompt": "Un service refuse de démarrer. Quelle commande consulter en PREMIER ?",
+      "choices": [
+        { "id": "a", "text": "sudo journalctl -u <service> (les logs du service)" },
+        { "id": "b", "text": "sudo apt remove <service>" },
+        { "id": "c", "text": "sudo reboot" },
+        { "id": "d", "text": "chmod 777 sur tout le disque" }
+      ],
+      "correct": ["a"],
+      "explanation": "journalctl -u <service> (et status) montrent exactement ce que le service a raconté, souvent la cause de l'échec en toutes lettres (« Permission denied », « port déjà utilisé »…). On lit le journal AVANT de redémarrer en boucle ou de tout casser.",
+      "skillIds": ["linux.services"]
+    },
+    {
+      "type": "mcq",
+      "id": "lxad-q5",
+      "prompt": "Comment se connecte-t-on à un serveur Linux distant depuis un poste Windows moderne ?",
+      "choices": [
+        { "id": "a", "text": "Uniquement avec le logiciel tiers PuTTY" },
+        { "id": "b", "text": "En tapant ssh utilisateur@adresse dans PowerShell ou le Terminal (SSH est intégré à Windows)" },
+        { "id": "c", "text": "Avec le Bureau à distance (RDP)" },
+        { "id": "d", "text": "En branchant un câble console obligatoirement" }
+      ],
+      "correct": ["b"],
+      "explanation": "SSH (Secure Shell) est intégré à Windows moderne : ssh mergim@192.168.1.50 depuis PowerShell suffit, plus besoin de PuTTY. C'est la porte d'entrée de 99 % des serveurs Linux, souvent dépourvus d'écran — le pont direct entre tes deux mondes.",
+      "skillIds": ["linux.services"]
+    },
+    {
+      "type": "mcq",
+      "id": "lxad-q6",
+      "prompt": "Quel est l'avantage de l'authentification SSH par clé plutôt que par mot de passe ?",
+      "choices": [
+        { "id": "a", "text": "Elle est plus lente mais plus jolie" },
+        { "id": "b", "text": "Une clé ne se devine ni ne se rejoue : plus pratique ET plus sûre, elle élimine la force brute quand le mot de passe est désactivé" },
+        { "id": "c", "text": "Elle permet de se passer complètement de SSH" },
+        { "id": "d", "text": "Elle stocke le mot de passe en clair sur le serveur" }
+      ],
+      "correct": ["b"],
+      "explanation": "La paire de clés (privée gardée sur ton poste, publique déposée sur le serveur) authentifie sans mot de passe : rien à taper, rien à deviner. En production, on désactive l'authentification par mot de passe, ce qui neutralise les milliers de tentatives de force brute quotidiennes — la sécurité rejoint la commodité.",
+      "skillIds": ["linux.services", "sec.hardening"]
+    },
+    {
+      "type": "mcq",
+      "id": "lxad-q7",
+      "prompt": "Quelle commande vérifie l'espace disque disponible, en format lisible ?",
+      "choices": [
+        { "id": "a", "text": "df -h" },
+        { "id": "b", "text": "top" },
+        { "id": "c", "text": "ps aux" },
+        { "id": "d", "text": "uptime" }
+      ],
+      "correct": ["a"],
+      "explanation": "df -h affiche l'espace par partition en Go/Mo (-h = human-readable). « Le disque est-il plein ? » est la cause n°1 des pannes bizarres, donc df -h est un premier réflexe. top/free surveillent CPU et mémoire, ps aux liste les processus.",
+      "skillIds": ["linux.services", "linux.cli"]
+    },
+    {
+      "type": "truefalse",
+      "id": "lxad-q8",
+      "prompt": "systemctl enable suffit à lancer un service immédiatement.",
+      "answer": false,
+      "explanation": "Faux : enable programme le démarrage au boot mais ne lance PAS le service tout de suite. Pour les deux à la fois : systemctl enable --now, ou start + enable. La confusion start/enable est l'un des pièges les plus courants du débutant Linux.",
+      "skillIds": ["linux.services"]
+    },
+    {
+      "type": "open",
+      "id": "lxad-q9",
+      "prompt": "Sur un Ubuntu neuf, décris les commandes pour installer le serveur web nginx, le rendre actif immédiatement ET au démarrage, puis vérifier qu'il tourne. Justifie chaque étape.",
+      "modelAnswer": "1) sudo apt update : rafraîchir la liste des paquets pour installer une version à jour depuis les dépôts. 2) sudo apt install nginx : installer nginx et toutes ses dépendances automatiquement. 3) sudo systemctl enable --now nginx : le --now démarre le service immédiatement, et enable le programme pour redémarrer automatiquement à chaque boot — un service de production a besoin des deux, sinon il disparaît au prochain redémarrage. 4) sudo systemctl status nginx : vérifier qu'il affiche « active (running) » ; en cas de problème, cette même commande (ou journalctl -u nginx) montrerait la cause. Optionnellement, un navigateur vers l'IP du serveur affiche la page par défaut de nginx pour confirmer de bout en bout. Quatre commandes, et un serveur web opérationnel et persistant.",
+      "explanation": "Les attendus : apt update avant install (dépôts à jour), install qui gère les dépendances, enable --now qui couvre « maintenant » ET « au boot » (avec la justification start vs enable), et la vérification par status (ou journalctl). Bonus : test navigateur.",
+      "skillIds": ["linux.services"]
+    }
+  ]
+}

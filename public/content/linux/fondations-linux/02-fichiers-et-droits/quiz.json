@@ -1,0 +1,121 @@
+{
+  "id": "linux.f.droits.quiz",
+  "title": "Quiz — Système de fichiers et permissions",
+  "xp": 50,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "lxdr-q1",
+      "prompt": "Dans quel dossier trouve-t-on les fichiers de configuration du système ?",
+      "choices": [
+        { "id": "a", "text": "/home" },
+        { "id": "b", "text": "/etc" },
+        { "id": "c", "text": "/tmp" },
+        { "id": "d", "text": "/dev" }
+      ],
+      "correct": ["b"],
+      "explanation": "/etc contient la configuration de tout le système, en fichiers texte. Avec /var/log (les journaux), c'est l'un des deux dossiers où se concentre 80 % du travail d'administration : un problème de config → /etc, un diagnostic → /var/log.",
+      "skillIds": ["linux.fs"]
+    },
+    {
+      "type": "mcq",
+      "id": "lxdr-q2",
+      "prompt": "Dans « -rwxr-xr-- », que représentent les trois derniers caractères « r-- » ?",
+      "choices": [
+        { "id": "a", "text": "Les droits du propriétaire" },
+        { "id": "b", "text": "Les droits du groupe" },
+        { "id": "c", "text": "Les droits des autres (tout le reste du monde) : lecture seule" },
+        { "id": "d", "text": "Le type de fichier" }
+      ],
+      "correct": ["c"],
+      "explanation": "Les neuf caractères après le type se lisent en trois triplets : propriétaire (rwx), groupe (r-x), autres (r--). Ici les « autres » n'ont que la lecture. C'est le modèle Unix : trois catégories, trois permissions chacune.",
+      "skillIds": ["linux.fs"]
+    },
+    {
+      "type": "mcq",
+      "id": "lxdr-q3",
+      "prompt": "À quelle notation octale correspond « rwxr-xr-x » ?",
+      "choices": [
+        { "id": "a", "text": "744" },
+        { "id": "b", "text": "755" },
+        { "id": "c", "text": "777" },
+        { "id": "d", "text": "644" }
+      ],
+      "correct": ["b"],
+      "explanation": "r=4, w=2, x=1. rwx = 7, r-x = 5, r-x = 5 → 755. C'est l'octal des programmes, scripts et dossiers publics : le propriétaire fait tout, les autres lisent et exécutent/traversent.",
+      "skillIds": ["linux.fs"]
+    },
+    {
+      "type": "mcq",
+      "id": "lxdr-q4",
+      "prompt": "Sur un DOSSIER, que signifie la permission x ?",
+      "choices": [
+        { "id": "a", "text": "Exécuter le dossier comme un programme" },
+        { "id": "b", "text": "Le droit de traverser le dossier (y entrer, accéder à son contenu)" },
+        { "id": "c", "text": "Supprimer le dossier" },
+        { "id": "d", "text": "Rien, x n'a pas de sens sur un dossier" }
+      ],
+      "correct": ["b"],
+      "explanation": "Sur un dossier, x = traverser : sans lui, impossible d'y entrer (cd) ni d'accéder à son contenu, même avec r. Cette subtilité (x ≠ « exécuter » ici) est une cause fréquente de « permission denied » déroutants.",
+      "skillIds": ["linux.fs"]
+    },
+    {
+      "type": "mcq",
+      "id": "lxdr-q5",
+      "prompt": "Un script deploiement.sh renvoie « permission denied » au lancement, alors que le code est correct. Quelle commande le corrige ?",
+      "choices": [
+        { "id": "a", "text": "chmod +x deploiement.sh" },
+        { "id": "b", "text": "chmod 000 deploiement.sh" },
+        { "id": "c", "text": "chown root deploiement.sh" },
+        { "id": "d", "text": "rm deploiement.sh" }
+      ],
+      "correct": ["a"],
+      "explanation": "Il manque le bit d'exécution : chmod +x l'ajoute. C'est LE premier « permission denied » de tout apprenti Linux — un ls -l montrant -rw-r--r-- (pas de x) confirme le diagnostic.",
+      "skillIds": ["linux.fs"]
+    },
+    {
+      "type": "mcq",
+      "id": "lxdr-q6",
+      "prompt": "Pourquoi utilise-t-on sudo plutôt que de travailler directement en root ?",
+      "choices": [
+        { "id": "a", "text": "sudo est plus rapide que root" },
+        { "id": "b", "text": "sudo accorde le privilège commande par commande, de façon tracée — moindre privilège et sécurité" },
+        { "id": "c", "text": "root n'existe pas sur Linux" },
+        { "id": "d", "text": "sudo contourne les permissions" }
+      ],
+      "correct": ["b"],
+      "explanation": "root ignore toutes les permissions : une faute de frappe y est irréversible et un logiciel malveillant y a tous les pouvoirs. sudo fait DEMANDER le pouvoir pour une action précise, et journalise chaque usage. C'est le moindre privilège appliqué à l'administration.",
+      "skillIds": ["linux.users"]
+    },
+    {
+      "type": "mcq",
+      "id": "lxdr-q7",
+      "prompt": "Un site web renvoie « 403 Forbidden » : les fichiers appartiennent à mergim, pas à www-data. Quelle correction ?",
+      "choices": [
+        { "id": "a", "text": "sudo chmod -R 777 /var/www/monsite" },
+        { "id": "b", "text": "sudo chown -R www-data:www-data /var/www/monsite (puis vérifier les permissions)" },
+        { "id": "c", "text": "rm -rf /var/www/monsite" },
+        { "id": "d", "text": "Passer en session root en permanence" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le serveur web tourne sous www-data, qui doit posséder ou pouvoir lire les fichiers : chown -R www-data:www-data règle la propriété (avec des permissions type 755). 777 « marcherait » mais ouvre un trou de sécurité : on corrige la vraie cause, on n'ouvre pas en grand.",
+      "skillIds": ["linux.fs", "linux.users"]
+    },
+    {
+      "type": "truefalse",
+      "id": "lxdr-q8",
+      "prompt": "Lancer chmod -R 777 est une bonne façon de régler définitivement les problèmes de permissions.",
+      "answer": false,
+      "explanation": "Faux : 777 donne tous les droits à tout le monde — c'est un trou de sécurité, pas une correction. La bonne démarche : identifier si le problème est la propriété (chown) ou un droit précis (chmod ciblé), et corriger juste ce qu'il faut. 777 est un signal d'alarme dans tout audit.",
+      "skillIds": ["linux.fs"]
+    },
+    {
+      "type": "open",
+      "id": "lxdr-q9",
+      "prompt": "Explique la règle « on ne travaille jamais en root au quotidien » à un débutant tenté de tout faire en root pour éviter les « permission denied ». Donne au moins deux arguments concrets.",
+      "modelAnswer": "root ignore toutes les protections du système : c'est justement ce qui le rend dangereux. Premier argument : l'irréversibilité — une faute de frappe comme rm -rf sur le mauvais chemin efface tout sans corbeille ni confirmation, alors qu'un utilisateur normal aurait été bloqué par un « permission denied » salvateur. Deuxième argument : la surface d'attaque — un logiciel ou un script malveillant lancé en root hérite du pouvoir total sur la machine, tandis qu'en utilisateur normal ses dégâts restent limités. Troisième bénéfice : la traçabilité — sudo journalise chaque commande privilégiée, ce qui permet de savoir qui a fait quoi. La bonne pratique est donc d'utiliser sudo commande par commande : on demande le pouvoir pour une action précise et tracée, au lieu de le détenir en permanence. C'est exactement le principe du moindre privilège vu en sécurité.",
+      "explanation": "Les attendus : au moins deux arguments parmi l'irréversibilité des erreurs (rm -rf), la surface d'attaque d'un processus root, et la traçabilité de sudo — le tout relié au moindre privilège, avec la conclusion « sudo commande par commande ».",
+      "skillIds": ["linux.users", "linux.fs"]
+    }
+  ]
+}
