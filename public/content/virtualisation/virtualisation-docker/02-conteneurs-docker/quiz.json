@@ -1,0 +1,115 @@
+{
+  "id": "virt.f.docker.quiz",
+  "title": "Quiz — Les conteneurs et Docker",
+  "xp": 50,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "vdk-q1",
+      "prompt": "Quelle est la différence architecturale principale entre un conteneur et une VM ?",
+      "choices": [
+        { "id": "a", "text": "Le conteneur partage le noyau du système hôte ; la VM embarque son propre OS complet" },
+        { "id": "b", "text": "Le conteneur est plus lent à démarrer que la VM" },
+        { "id": "c", "text": "La VM ne peut faire tourner qu'une seule application" },
+        { "id": "d", "text": "Il n'y a aucune différence" }
+      ],
+      "correct": ["a"],
+      "explanation": "Une VM virtualise le matériel : chaque VM a un OS complet (Go, démarrage lent, isolation forte). Un conteneur partage le noyau de l'hôte et n'embarque que l'appli et ses dépendances (Mo, démarrage quasi instantané). L'analogie : maison individuelle (VM) vs appartement (conteneur).",
+      "skillIds": ["virt.docker"]
+    },
+    {
+      "type": "mcq",
+      "id": "vdk-q2",
+      "prompt": "Quelle est la différence entre une image et un conteneur Docker ?",
+      "choices": [
+        { "id": "a", "text": "Aucune, ce sont des synonymes" },
+        { "id": "b", "text": "L'image est un modèle immuable en lecture seule ; le conteneur est une instance en cours d'exécution de cette image" },
+        { "id": "c", "text": "L'image tourne, le conteneur est le fichier stocké" },
+        { "id": "d", "text": "L'image est payante, le conteneur gratuit" }
+      ],
+      "correct": ["b"],
+      "explanation": "L'image est le modèle (le plan de la maison, le moule) ; le conteneur est l'instance qui tourne (la maison construite). Une seule image donne autant de conteneurs identiques qu'on veut. docker images liste les modèles, docker ps les instances actives.",
+      "skillIds": ["virt.docker"]
+    },
+    {
+      "type": "mcq",
+      "id": "vdk-q3",
+      "prompt": "Que fait « docker run -d -p 8080:80 nginx » ?",
+      "choices": [
+        { "id": "a", "text": "Lance nginx en arrière-plan et rend son port 80 accessible sur le port 8080 de l'hôte" },
+        { "id": "b", "text": "Télécharge 8080 images nginx" },
+        { "id": "c", "text": "Limite nginx à 80 Mo de RAM" },
+        { "id": "d", "text": "Supprime le conteneur nginx" }
+      ],
+      "correct": ["a"],
+      "explanation": "-d = detached (arrière-plan) ; -p 8080:80 crée un pont entre le port 80 du conteneur (où écoute nginx) et le port 8080 de l'hôte. On ouvre alors http://localhost:8080. Sans -p, le conteneur tourne mais reste injoignable de l'extérieur.",
+      "skillIds": ["virt.docker"]
+    },
+    {
+      "type": "mcq",
+      "id": "vdk-q4",
+      "prompt": "Quelle commande consulter EN PREMIER quand un conteneur ne se comporte pas comme prévu ?",
+      "choices": [
+        { "id": "a", "text": "docker logs <id>" },
+        { "id": "b", "text": "docker images" },
+        { "id": "c", "text": "docker rm <id>" },
+        { "id": "d", "text": "docker run" }
+      ],
+      "correct": ["a"],
+      "explanation": "docker logs <id> affiche ce que le conteneur écrit — c'est le journalctl des conteneurs, le premier réflexe de diagnostic (souvent la cause de l'échec y est écrite). docker exec -it <id> bash ouvre ensuite un shell DANS le conteneur pour explorer avec tes compétences Linux.",
+      "skillIds": ["virt.docker"]
+    },
+    {
+      "type": "mcq",
+      "id": "vdk-q5",
+      "prompt": "Qu'est-ce que le Docker Hub ?",
+      "choices": [
+        { "id": "a", "text": "Un logiciel de montage vidéo" },
+        { "id": "b", "text": "Un registre mondial d'images prêtes à l'emploi (nginx, mysql, python...), téléchargeables en une commande" },
+        { "id": "c", "text": "Le tableau de bord de monitoring de Docker" },
+        { "id": "d", "text": "Le pare-feu intégré de Docker" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le Docker Hub est le catalogue public d'images : des dizaines de milliers d'applications prêtes. docker run mysql télécharge et lance une base sans installation. Règle de sécurité : privilégier les images officielles ou vérifiées — une image inconnue peut cacher un malware.",
+      "skillIds": ["virt.docker"]
+    },
+    {
+      "type": "mcq",
+      "id": "vdk-q6",
+      "prompt": "Comment garantir qu'une base de données conteneurisée ne perde pas ses données quand on supprime le conteneur ?",
+      "choices": [
+        { "id": "a", "text": "C'est impossible, un conteneur perd toujours ses données" },
+        { "id": "b", "text": "En utilisant un volume (-v dossier_hôte:dossier_conteneur) qui stocke les données hors du conteneur" },
+        { "id": "c", "text": "En ne supprimant jamais le conteneur" },
+        { "id": "d", "text": "En augmentant la RAM du conteneur" }
+      ],
+      "correct": ["b"],
+      "explanation": "Un conteneur est éphémère : docker rm efface son contenu. Le volume (-v /data/mysql:/var/lib/mysql) relie un dossier de l'hôte au conteneur, les données vivent sur l'hôte et survivent. Règle d'or : le conteneur est jetable, les données vont dans un volume.",
+      "skillIds": ["virt.docker"]
+    },
+    {
+      "type": "truefalse",
+      "id": "vdk-q7",
+      "prompt": "Conteneurs et machines virtuelles s'opposent : on choisit l'un OU l'autre, jamais les deux.",
+      "answer": false,
+      "explanation": "Faux : ils se combinent très souvent. En production, on fait tourner les conteneurs DANS des VM pour cumuler l'isolation forte de la VM et la légèreté des conteneurs. Tes conteneurs du lab tourneront d'ailleurs dans ta VM Ubuntu.",
+      "skillIds": ["virt.docker"]
+    },
+    {
+      "type": "truefalse",
+      "id": "vdk-q8",
+      "prompt": "Docker aide à résoudre le problème du « ça marche sur ma machine ».",
+      "answer": true,
+      "explanation": "Vrai — c'est sa raison d'être n°1. Une image contient l'application ET tout son environnement figés ensemble : elle tourne à l'identique sur le portable du développeur, le serveur de test, la production et le cloud. On livre la machine avec l'appli, donc « ça marche sur ma machine » devient « ça marche, point ».",
+      "skillIds": ["virt.docker"]
+    },
+    {
+      "type": "open",
+      "id": "vdk-q9",
+      "prompt": "Un développeur veut une base MySQL de test, l'utiliser une heure, puis n'en garder aucune trace sur son système. Explique pourquoi Docker est idéal ici, avec les commandes et le raisonnement sur les données.",
+      "modelAnswer": "Docker évite d'installer et de configurer MySQL sur le système (une heure de travail et un encombrement permanent). Il lance une base isolée en une commande : docker run -d -e MYSQL_ROOT_PASSWORD=test -p 3306:3306 mysql — l'image officielle est téléchargée du Docker Hub, le conteneur démarre en quelques secondes, le -p 3306:3306 le rend joignable. Point clé sur les données : comme c'est une base de TEST jetable, on ne monte volontairement PAS de volume — ainsi tout ce que contient la base est éphémère. À la fin, docker stop puis docker rm suppriment le conteneur, et il ne reste aucune trace sur le système (on peut même retirer l'image avec docker rmi mysql). Le raisonnement inverse s'appliquerait pour une base de PRODUCTION : là, il faudrait un volume (-v) pour que les données survivent à la suppression du conteneur. Ici, l'absence de volume est un choix : on veut justement que tout disparaisse.",
+      "explanation": "Les attendus : docker run avec l'image officielle et -p, le gain (pas d'installation ni de pollution système), et surtout le raisonnement sur les données — pas de volume car base jetable (le contraire d'une base de prod qui en exigerait un), puis docker rm pour ne rien laisser.",
+      "skillIds": ["virt.docker"]
+    }
+  ]
+}

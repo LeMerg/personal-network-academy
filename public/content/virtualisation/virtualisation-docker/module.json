@@ -1,0 +1,7 @@
+{
+  "id": "virt.fondations",
+  "title": "Virtualisation & Docker",
+  "description": "Comprendre enfin ce qui se passe sous VirtualBox, puis franchir l'étape suivante : les conteneurs. Hyperviseurs, machines virtuelles, Docker, images et Dockerfile — et le lab où le site de Delacroix devient un conteneur en trois lignes.",
+  "order": 1,
+  "prerequisites": ["linux.fondations"]
+}

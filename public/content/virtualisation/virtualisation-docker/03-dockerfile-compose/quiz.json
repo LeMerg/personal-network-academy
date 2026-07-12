@@ -1,0 +1,115 @@
+{
+  "id": "virt.f.dockerfile.quiz",
+  "title": "Quiz — Dockerfile et Compose",
+  "xp": 50,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "vdf-q1",
+      "prompt": "Par quelle instruction commence obligatoirement un Dockerfile ?",
+      "choices": [
+        { "id": "a", "text": "FROM (l'image de base dont on part)" },
+        { "id": "b", "text": "RUN" },
+        { "id": "c", "text": "CMD" },
+        { "id": "d", "text": "COPY" }
+      ],
+      "correct": ["a"],
+      "explanation": "FROM définit l'image de base et vient toujours en premier : on ne construit jamais à partir de rien, on part d'une image existante (nginx, python, node...) qu'on personnalise. Sans FROM, Docker ne sait pas sur quoi bâtir.",
+      "skillIds": ["virt.docker"]
+    },
+    {
+      "type": "mcq",
+      "id": "vdf-q2",
+      "prompt": "Que fait l'instruction CMD dans un Dockerfile ?",
+      "choices": [
+        { "id": "a", "text": "Elle copie des fichiers dans l'image" },
+        { "id": "b", "text": "Elle définit la commande lancée au démarrage du conteneur" },
+        { "id": "c", "text": "Elle installe un paquet pendant la construction" },
+        { "id": "d", "text": "Elle expose un port réseau" }
+      ],
+      "correct": ["b"],
+      "explanation": "CMD est la commande exécutée quand le conteneur démarre (le processus principal). À ne pas confondre avec RUN, qui exécute une commande pendant la CONSTRUCTION de l'image (ex. installer une dépendance). COPY copie des fichiers, EXPOSE documente un port.",
+      "skillIds": ["virt.docker"]
+    },
+    {
+      "type": "mcq",
+      "id": "vdf-q3",
+      "prompt": "Que fait « docker build -t delacroix-site . » ?",
+      "choices": [
+        { "id": "a", "text": "Il lance un conteneur existant" },
+        { "id": "b", "text": "Il construit une image nommée delacroix-site à partir du Dockerfile du dossier courant" },
+        { "id": "c", "text": "Il télécharge l'image delacroix-site du Docker Hub" },
+        { "id": "d", "text": "Il supprime l'image delacroix-site" }
+      ],
+      "correct": ["b"],
+      "explanation": "docker build lit le Dockerfile, -t nomme l'image (delacroix-site), et le « . » désigne le contexte de construction (le dossier courant). Le résultat est TON image, reproductible à l'identique partout, qu'on lance ensuite avec docker run.",
+      "skillIds": ["virt.docker"]
+    },
+    {
+      "type": "mcq",
+      "id": "vdf-q4",
+      "prompt": "Pourquoi place-t-on les dépendances (stables) en haut du Dockerfile et le code (changeant) en bas ?",
+      "choices": [
+        { "id": "a", "text": "Pour des raisons esthétiques" },
+        { "id": "b", "text": "Grâce au cache des couches : modifier le code ne reconstruit que les dernières couches, pas les dépendances déjà en cache" },
+        { "id": "c", "text": "Parce que FROM doit être en bas" },
+        { "id": "d", "text": "L'ordre n'a aucune importance" }
+      ],
+      "correct": ["b"],
+      "explanation": "Chaque instruction crée une couche mise en cache. Une couche modifiée invalide toutes les suivantes. En mettant le stable en haut et le changeant en bas, une modification de code ne reconstruit que la fin — reconstructions en secondes au lieu de minutes. L'ordre, c'est de la performance.",
+      "skillIds": ["virt.docker"]
+    },
+    {
+      "type": "mcq",
+      "id": "vdf-q5",
+      "prompt": "À quoi sert Docker Compose ?",
+      "choices": [
+        { "id": "a", "text": "À composer de la musique" },
+        { "id": "b", "text": "À décrire et orchestrer plusieurs conteneurs (une pile applicative) dans un seul fichier, démarrés d'une commande" },
+        { "id": "c", "text": "À remplacer le Dockerfile" },
+        { "id": "d", "text": "À signer les images" }
+      ],
+      "correct": ["b"],
+      "explanation": "Une appli réelle a plusieurs services (web + base + cache...). Compose les décrit dans compose.yaml (images, ports, volumes, dépendances) et démarre toute la pile avec docker compose up -d. Le fichier EST la documentation vivante de l'application.",
+      "skillIds": ["virt.docker"]
+    },
+    {
+      "type": "mcq",
+      "id": "vdf-q6",
+      "prompt": "Quelle est la différence entre Docker Compose et Kubernetes ?",
+      "choices": [
+        { "id": "a", "text": "Compose orchestre des conteneurs sur une seule machine ; Kubernetes sur des dizaines/centaines de machines (un cluster)" },
+        { "id": "b", "text": "Compose est payant, Kubernetes gratuit" },
+        { "id": "c", "text": "Kubernetes ne gère qu'un seul conteneur" },
+        { "id": "d", "text": "Ce sont deux noms du même outil" }
+      ],
+      "correct": ["a"],
+      "explanation": "Hiérarchie : docker run (un conteneur) → Compose (une pile sur une machine, idéal dev/tests/petites apps) → Kubernetes (une flotte sur un cluster, avec répartition de charge et haute disponibilité). On apprend Compose d'abord ; k8s quand l'échelle l'impose vraiment.",
+      "skillIds": ["virt.docker"]
+    },
+    {
+      "type": "truefalse",
+      "id": "vdf-q7",
+      "prompt": "Dans un fichier compose.yaml, on peut indifféremment utiliser des espaces ou des tabulations pour l'indentation.",
+      "answer": false,
+      "explanation": "Faux : YAML n'accepte QUE des espaces pour l'indentation, cohérents partout — jamais de tabulations. Un mélange ou un décalage fait échouer Compose avec une erreur parfois obscure. C'est la faute n°1 des débutants (même règle que le frontmatter des leçons).",
+      "skillIds": ["virt.docker"]
+    },
+    {
+      "type": "truefalse",
+      "id": "vdf-q8",
+      "prompt": "Pour un serveur unique ou une petite application, Kubernetes est le meilleur choix par défaut.",
+      "answer": false,
+      "explanation": "Faux : Kubernetes est une complexité écrasante pour un seul serveur ou une petite app. Docker Compose couvre l'immense majorité des besoins réels. On passe à k8s quand l'échelle l'impose (nombreuses machines, forte charge, haute disponibilité) — pas avant. Choisir le bon outil, pas le plus impressionnant.",
+      "skillIds": ["virt.docker"]
+    },
+    {
+      "type": "open",
+      "id": "vdf-q9",
+      "prompt": "Tu veux empaqueter le site statique de Delacroix (des fichiers HTML dans un dossier ./site) dans une image nginx, puis la construire et la lancer sur le port 8080. Écris le Dockerfile et les deux commandes, en expliquant chaque étape.",
+      "modelAnswer": "Dockerfile :\nFROM nginx:alpine\nCOPY ./site /usr/share/nginx/html\nEXPOSE 80\n\nExplications : FROM nginx:alpine part de l'image officielle nginx (version alpine, légère) — nginx est déjà configuré pour démarrer et servir /usr/share/nginx/html. COPY ./site /usr/share/nginx/html place mes fichiers HTML là où nginx les sert. EXPOSE 80 documente le port d'écoute (nginx écoute sur 80). Pas besoin de CMD : l'image de base démarre déjà nginx automatiquement.\n\nCommandes :\ndocker build -t delacroix-site .  → construit l'image nommée delacroix-site à partir du Dockerfile du dossier courant (le « . » est le contexte).\ndocker run -d -p 8080:80 delacroix-site  → lance un conteneur en arrière-plan (-d) et relie le port 80 du conteneur au 8080 de l'hôte (-p), donc le site est accessible sur http://localhost:8080.",
+      "explanation": "Les attendus : un Dockerfile correct (FROM nginx en base, COPY des fichiers vers le bon dossier, EXPOSE), la mention que nginx démarre seul (pas de CMD nécessaire), puis docker build -t . et docker run -d -p 8080:80 avec l'explication du mapping de ports.",
+      "skillIds": ["virt.docker"]
+    }
+  ]
+}
