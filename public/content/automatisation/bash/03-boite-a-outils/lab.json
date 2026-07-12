@@ -1,0 +1,58 @@
+{
+  "id": "auto.lab.sauvegarde-cron",
+  "kind": "lab",
+  "title": "Sauvegarde automatique nocturne en Bash + cron (VirtualBox)",
+  "context": "Ton serveur web Ubuntu de Delacroix tourne — mais rien n'est sauvegardé. Le jour où quelqu'un efface le site ou où le disque lâche, tout est perdu. Ta mission : écrire un vrai script de sauvegarde Bash, robuste et journalisé, puis le planifier avec cron pour qu'il s'exécute **chaque nuit sans intervention**.\n\nTu repars de **ta VM Ubuntu du lab précédent** (SRV-WEB01, nginx installé, ta page dans /var/www/html), pilotée en SSH depuis Windows. Tu vas y appliquer tout le module : variables, contrôle d'entrées, substitution de commande pour dater les archives, redirections vers un journal, fonction log(), tar, et cron. À la fin, ton serveur se protège tout seul — et tu sauras le prouver en restaurant une archive.",
+  "objective": "Un script de sauvegarde Bash robuste (daté, journalisé, avec contrôle d'entrées et purge des anciennes archives), planifié par cron chaque nuit, et dont tu as vérifié la restauration.",
+  "difficulty": 4,
+  "skillIds": ["auto.bash", "linux.services", "linux.fs"],
+  "tools": ["Ta VM Ubuntu du lab serveur web (SRV-WEB01)", "SSH depuis Windows", "nano ou vim sur le serveur"],
+  "estimatedMinutes": 120,
+  "xp": 190,
+  "steps": [
+    {
+      "title": "Préparer l'environnement",
+      "instructions": "Connecte-toi en SSH à ta VM Ubuntu. Crée les dossiers de travail : sudo mkdir -p /opt/scripts /backups /var/log, et donne-toi la main dessus si besoin (sudo chown $USER /opt/scripts /backups). Vérifie que ta page existe toujours : ls -l /var/www/html.",
+      "hint": "/opt est l'emplacement conventionnel des scripts et logiciels ajoutés manuellement. Travailler avec ton utilisateur (via sudo ponctuel) plutôt qu'en root permanent reste la bonne pratique — souviens-toi du moindre privilège."
+    },
+    {
+      "title": "Écrire le squelette du script",
+      "instructions": "Crée /opt/scripts/sauvegarde-www.sh avec nano. Commence par : le shebang #!/bin/bash, set -euo pipefail, puis les variables de configuration en tête (SOURCE=\"/var/www/html\", DEST=\"/backups\", LOG=\"/var/log/sauvegarde.log\", et DATE=$(date +%Y-%m-%d)). Ajoute une fonction log() qui horodate ses messages et les ajoute au fichier LOG avec >>. Rends le script exécutable : chmod +x /opt/scripts/sauvegarde-www.sh.",
+      "hint": "La fonction : log() { echo \"[$(date '+%F %T')] $1\" >> \"$LOG\"; }. Mettre tous les chemins dans des variables EN TÊTE permet de tout modifier à un seul endroit — et set -euo pipefail rendra le script rigoureux dès la première erreur. N'oublie pas les guillemets doubles autour de chaque variable à l'usage."
+    },
+    {
+      "title": "Coder la sauvegarde avec archive datée",
+      "instructions": "Dans le script, après un log \"Début de la sauvegarde\", construis le nom d'archive : ARCHIVE=\"$DEST/www-$DATE.tar.gz\", puis crée-la : tar -czf \"$ARCHIVE\" \"$SOURCE\". Ajoute un log de fin indiquant le nom de l'archive et sa taille (astuce : $(du -h \"$ARCHIVE\" | cut -f1)). Lance le script à la main et vérifie : ls -lh /backups et cat /var/log/sauvegarde.log.",
+      "hint": "L'archive DATÉE ($DATE dans le nom) est cruciale : sans elle, chaque sauvegarde écraserait la précédente — le piège classique. Après exécution, tu dois voir www-2026-XX-XX.tar.gz dans /backups et deux lignes horodatées dans le log. tar peut afficher un avertissement « suppression du / initial » : c'est normal et sans gravité."
+    },
+    {
+      "title": "Ajouter le contrôle d'entrées et la purge",
+      "instructions": "Renforce le script : avant la sauvegarde, vérifie que le dossier source existe (if [ ! -d \"$SOURCE\" ]; then log \"ERREUR : source introuvable\"; exit 1; fi). Après la sauvegarde, purge les archives de plus de 30 jours : find \"$DEST\" -name 'www-*.tar.gz' -mtime +30 -delete, avec un log. Relance et vérifie que tout fonctionne toujours.",
+      "hint": "Le contrôle d'entrées est la version Bash du réflexe -WhatIf : un script qui agit vérifie d'abord son terrain. La purge -mtime +30 évite que /backups ne sature le disque avec des mois d'archives — une sauvegarde qui remplit le disque finit par tout casser. Teste la logique de purge sans attendre 30 jours en créant un vieux fichier avec touch -d '40 days ago'."
+    },
+    {
+      "title": "Planifier avec cron",
+      "instructions": "Édite ta crontab : crontab -e (choisis nano si demandé). Ajoute la ligne : 0 2 * * * /opt/scripts/sauvegarde-www.sh >> /var/log/cron-sauvegarde.log 2>&1. Sauvegarde. Vérifie que la tâche est enregistrée : crontab -l. Pour tester sans attendre 2h du matin, change temporairement l'heure pour dans 2 minutes (ex. si il est 14h30, mets 32 14 * * *) et observe.",
+      "hint": "Même avec la redirection dans le script, on ajoute >> ...2>&1 sur la ligne cron pour capturer aussi les erreurs de cron lui-même (chemin introuvable, etc.). Chemins ABSOLUS obligatoires : cron ne connaît ni ton dossier courant ni tes alias. Une fois le test concluant, remets 0 2 pour la vraie planification nocturne."
+    },
+    {
+      "title": "Vérifier la restauration (l'étape que tout le monde saute)",
+      "instructions": "Une sauvegarde non testée n'existe pas. Liste le contenu d'une archive : tar -tzf /backups/www-*.tar.gz | head. Puis simule une restauration : crée un dossier de test (mkdir /tmp/restauration), extrais-y l'archive (tar -xzf /backups/www-<date>.tar.gz -C /tmp/restauration), et vérifie que ta page index.html est bien là et intacte (cat /tmp/restauration/var/www/html/index.html).",
+      "hint": "tar -tzf LISTE sans extraire (vérification rapide), tar -xzf ... -C <dossier> extrait dans un dossier précis. Retrouver ta page intacte prouve que la chaîne complète fonctionne : sauvegarde → archive → restauration. C'est cette vérification qui distingue une vraie protection d'un faux sentiment de sécurité."
+    },
+    {
+      "title": "Documenter",
+      "instructions": "Rédige un mini compte-rendu : le chemin du script, ce qu'il fait, l'emplacement des archives et des logs, la ligne cron utilisée, et la procédure de restauration testée. Prends un instantané (snapshot) de la VM dans l'état « sauvegarde automatique en place ».",
+      "hint": "Ce compte-rendu, c'est ta procédure de reprise : le jour d'un incident (souvent des mois plus tard, sous stress), tu ne veux pas réinventer la restauration — tu veux la lire. La documentation EST le livrable, comme dans tes modules Windows."
+    }
+  ],
+  "validation": [
+    { "id": "v1", "criterion": "Mon script a un shebang, set -euo pipefail, des variables de config en tête et une fonction log() horodatée." },
+    { "id": "v2", "criterion": "L'archive est datée ($(date)) — les sauvegardes ne s'écrasent pas — et créée avec tar -czf." },
+    { "id": "v3", "criterion": "Le script contrôle l'existence de la source et purge les archives de plus de 30 jours." },
+    { "id": "v4", "criterion": "La tâche cron est enregistrée (crontab -l), avec redirection vers un log et chemins absolus, et je l'ai vue s'exécuter." },
+    { "id": "v5", "criterion": "J'ai vérifié la restauration : listé (tar -tzf) et extrait (tar -xzf) une archive, page intacte." },
+    { "id": "v6", "criterion": "Mon journal /var/log/sauvegarde.log contient des lignes horodatées, et j'ai documenté la procédure." }
+  ],
+  "debrief": "Ton serveur se protège désormais tout seul, chaque nuit, et tu sais le prouver en restaurant une archive — la différence exacte entre un amateur et un professionnel. Regarde ce que ce lab a réuni : les fondations Bash (variables, guillemets, shebang), les structures de contrôle (if de vérification), la boîte à outils (substitution $(date), redirections >>, fonction log, tar), et cron pour l'exécution autonome — le tout sur une vraie machine Linux administrée à distance. Et le fil rouge de l'automatisation, commun à PowerShell et Bash : écrire une fois, exécuter sans fin, journaliser pour savoir, tester pour être sûr. Trois réflexes à graver : dater les archives (ne jamais écraser sa seule copie), rediriger tout cron vers un journal (un script muet qui tombe ressemble à un script qui marche), et TESTER la restauration (une sauvegarde jamais rouverte est un espoir, pas une protection). Tu maîtrises maintenant l'automatisation des deux mondes. La suite naturelle de ton parcours : la virtualisation et Docker (qui vivent sur Linux et prolongent tes VM et scripts), Ansible (l'automatisation multi-serveurs qui pousse la logique de ta boucle « tournée des serveurs » à l'échelle industrielle), ou les services réseau Linux (DNS, DHCP, pare-feu iptables). Garde ta VM et son snapshot : ton infrastructure Linux grandit à chaque module."
+}

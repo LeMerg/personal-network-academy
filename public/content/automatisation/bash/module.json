@@ -1,0 +1,7 @@
+{
+  "id": "auto.shell",
+  "title": "Bash : scripter Linux",
+  "description": "Le pendant Linux de ton PowerShell : variables, conditions, boucles, redirections — et cron pour que tes scripts tournent sans toi. Avec le lab où ton serveur web apprend à se sauvegarder tout seul chaque nuit.",
+  "order": 2,
+  "prerequisites": ["linux.fondations"]
+}

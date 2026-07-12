@@ -1,0 +1,115 @@
+{
+  "id": "auto.sh.bases.quiz",
+  "title": "Quiz — Premiers scripts Bash",
+  "xp": 40,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "shb-q1",
+      "prompt": "À quoi sert la ligne #!/bin/bash en tête d'un script ?",
+      "choices": [
+        { "id": "a", "text": "C'est un commentaire décoratif" },
+        { "id": "b", "text": "Elle indique au système quel interpréteur doit exécuter le fichier" },
+        { "id": "c", "text": "Elle rend le script exécutable" },
+        { "id": "d", "text": "Elle affiche le chemin de bash" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le shebang (#!) en première ligne désigne l'interpréteur : ici /bin/bash. Sans lui, le script peut être exécuté par un autre shell aux comportements différents. Il ne rend pas le fichier exécutable — ça, c'est chmod +x.",
+      "skillIds": ["auto.bash"]
+    },
+    {
+      "type": "mcq",
+      "id": "shb-q2",
+      "prompt": "Pourquoi « var = \"valeur\" » (avec espaces) échoue-t-il en Bash ?",
+      "choices": [
+        { "id": "a", "text": "Les guillemets sont interdits" },
+        { "id": "b", "text": "Bash interprète « var » comme une commande à exécuter : l'assignation doit s'écrire sans espaces (var=\"valeur\")" },
+        { "id": "c", "text": "Il faut utiliser le mot-clé set" },
+        { "id": "d", "text": "Ça fonctionne parfaitement" }
+      ],
+      "correct": ["b"],
+      "explanation": "Avec des espaces, Bash lit « lance la commande var avec les arguments = et valeur » → « commande introuvable ». L'assignation s'écrit collée : var=\"valeur\". C'est LE piège n°1 du débutant, à l'opposé de la tolérance de PowerShell — et son message d'erreur se reconnaît à vie.",
+      "skillIds": ["auto.bash"]
+    },
+    {
+      "type": "mcq",
+      "id": "shb-q3",
+      "prompt": "Que va afficher echo '$USER' (guillemets simples) pour l'utilisateur mergim ?",
+      "choices": [
+        { "id": "a", "text": "mergim" },
+        { "id": "b", "text": "$USER — les guillemets simples empêchent toute expansion" },
+        { "id": "c", "text": "Une erreur de syntaxe" },
+        { "id": "d", "text": "USER" }
+      ],
+      "correct": ["b"],
+      "explanation": "Guillemets simples = tout littéral : $USER reste $USER. Guillemets doubles = expansion : \"$USER\" affiche mergim. En cas de doute, doubles ; les simples servent quand le $ doit rester brut (motifs awk, regex).",
+      "skillIds": ["auto.bash"]
+    },
+    {
+      "type": "mcq",
+      "id": "shb-q4",
+      "prompt": "Dans un script appelé « ./deploy.sh web01 prod », que contiennent $1 et $# ?",
+      "choices": [
+        { "id": "a", "text": "$1 = deploy.sh et $# = 3" },
+        { "id": "b", "text": "$1 = web01 et $# = 2" },
+        { "id": "c", "text": "$1 = prod et $# = 1" },
+        { "id": "d", "text": "$1 = web01 et $# = web01 prod" }
+      ],
+      "correct": ["b"],
+      "explanation": "$1 est le premier argument (web01), $2 le deuxième (prod), $# le NOMBRE d'arguments (2). Le nom du script, lui, est dans $0, et $@ contient tous les arguments. Le contrôle de $# en début de script vérifie le bon usage.",
+      "skillIds": ["auto.bash"]
+    },
+    {
+      "type": "mcq",
+      "id": "shb-q5",
+      "prompt": "Que signifie un code de retour ($?) égal à 0 ?",
+      "choices": [
+        { "id": "a", "text": "La commande a échoué" },
+        { "id": "b", "text": "La commande a réussi" },
+        { "id": "c", "text": "La commande n'a rien affiché" },
+        { "id": "d", "text": "Le script est terminé" }
+      ],
+      "correct": ["b"],
+      "explanation": "Convention universelle Unix : 0 = succès, tout autre nombre = échec (le code précise souvent la cause). $? contient le code de la DERNIÈRE commande. C'est le langage sur lequel reposent if, &&, || et cron.",
+      "skillIds": ["auto.bash"]
+    },
+    {
+      "type": "mcq",
+      "id": "shb-q6",
+      "prompt": "Que fait « apt update && apt upgrade » ?",
+      "choices": [
+        { "id": "a", "text": "Les deux commandes s'exécutent toujours, en parallèle" },
+        { "id": "b", "text": "apt upgrade ne s'exécute QUE si apt update a réussi (code 0)" },
+        { "id": "c", "text": "apt upgrade s'exécute uniquement si apt update a échoué" },
+        { "id": "d", "text": "C'est une erreur de syntaxe" }
+      ],
+      "correct": ["b"],
+      "explanation": "&& = « et si ça marche » : la deuxième commande dépend du succès (code 0) de la première. || fait l'inverse (« ou sinon », en cas d'échec). Deux opérateurs qui mettent de la logique dans une seule ligne — et un usage direct des codes de retour.",
+      "skillIds": ["auto.bash"]
+    },
+    {
+      "type": "truefalse",
+      "id": "shb-q7",
+      "prompt": "Pour lancer un script du dossier courant, taper « script.sh » suffit.",
+      "answer": false,
+      "explanation": "Faux : Linux ne cherche les exécutables que dans le PATH, jamais dans le dossier courant (sécurité). Il faut ./script.sh (et le bit x posé par chmod +x). « Commande introuvable » sur ton propre script = ce piège.",
+      "skillIds": ["auto.bash", "linux.cli"]
+    },
+    {
+      "type": "truefalse",
+      "id": "shb-q8",
+      "prompt": "Il est recommandé de toujours écrire les variables entre guillemets doubles à l'usage, comme \"$dossier\".",
+      "answer": true,
+      "explanation": "Vrai : sans guillemets, une valeur contenant un espace explose en plusieurs mots (rm $dossier/old avec « mes documents » supprime « mes » puis « documents/old »...), et une valeur vide disparaît. \"$var\" est le réflexe de sécurité absolu des scripts Bash.",
+      "skillIds": ["auto.bash"]
+    },
+    {
+      "type": "open",
+      "id": "shb-q9",
+      "prompt": "Écris (de tête) un script « ping-test.sh » qui prend un nom de serveur en argument, le ping une fois, et affiche « OK » si le serveur répond ou « INJOIGNABLE » sinon — en utilisant uniquement les notions de cette leçon (&&, ||).",
+      "modelAnswer": "#!/bin/bash\n# ping-test.sh — usage : ./ping-test.sh srv-web01\nserveur=\"$1\"\nping -c 1 \"$serveur\" > /dev/null && echo \"OK : $serveur répond\" || echo \"INJOIGNABLE : $serveur\"\n\nExplications : le shebang en première ligne ; l'argument $1 stocké dans une variable utilisée entre guillemets doubles ; ping -c 1 envoie un seul ping et renvoie 0 si le serveur répond ; la sortie est envoyée vers /dev/null pour ne garder que notre message ; && affiche OK en cas de succès (code 0), || affiche INJOIGNABLE sinon. Ne pas oublier chmod +x ping-test.sh avant ./ping-test.sh srv-web01.",
+      "explanation": "Les attendus : shebang, récupération de $1 (idéalement dans une variable quotée), ping -c 1, et l'usage des codes de retour via && / ||. Bonus : la redirection > /dev/null et le rappel chmod +x. La structure if arriverait à la leçon suivante — ici && / || suffisent.",
+      "skillIds": ["auto.bash"]
+    }
+  ]
+}
