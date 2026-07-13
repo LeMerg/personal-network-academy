@@ -1,6 +1,6 @@
 {
   "id": "win.srv.ad.quiz",
-  "title": "Quiz — Active Directory",
+  "title": "Quiz, Active Directory",
   "xp": 50,
   "questions": [
     {
@@ -14,7 +14,7 @@
         { "id": "d", "text": "Le groupe de sécurité" }
       ],
       "correct": ["c"],
-      "explanation": "La forêt est la frontière de sécurité ; le domaine n'est qu'une frontière administrative. Un administrateur de domaine peut, par des chemins connus, s'élever au niveau de la forêt — c'est pourquoi isoler deux entités réellement distinctes demande deux forêts, pas deux domaines.",
+      "explanation": "La forêt est la frontière de sécurité ; le domaine n'est qu'une frontière administrative. Un administrateur de domaine peut, par des chemins connus, s'élever au niveau de la forêt, c'est pourquoi isoler deux entités réellement distinctes demande deux forêts, pas deux domaines.",
       "skillIds": ["win.ad"]
     },
     {
@@ -42,7 +42,7 @@
         { "id": "d", "text": "Via le serveur DHCP, qui lui transmet l'adresse du DC" }
       ],
       "correct": ["b"],
-      "explanation": "AD publie des enregistrements SRV (_ldap._tcp.dc._msdcs.domaine) dans sa zone DNS : le client les interroge pour localiser un DC. D'où la règle absolue : les membres du domaine pointent vers le DNS interne, jamais vers un DNS public — sinon aucune ouverture de session.",
+      "explanation": "AD publie des enregistrements SRV (_ldap._tcp.dc._msdcs.domaine) dans sa zone DNS : le client les interroge pour localiser un DC. D'où la règle absolue : les membres du domaine pointent vers le DNS interne, jamais vers un DNS public, sinon aucune ouverture de session.",
       "skillIds": ["win.ad", "net.dns"]
     },
     {
@@ -70,7 +70,7 @@
         { "id": "d", "text": "Le jeton d'accès local à la machine" }
       ],
       "correct": ["b"],
-      "explanation": "Le Ticket Granting Ticket est délivré par le KDC (hébergé sur le DC) à la connexion. Le client l'échange ensuite contre un ticket de service pour chaque ressource. Le mot de passe lui-même ne circule jamais sur le réseau — c'est tout l'intérêt, et c'est ce qui rend le SSO possible.",
+      "explanation": "Le Ticket Granting Ticket est délivré par le KDC (hébergé sur le DC) à la connexion. Le client l'échange ensuite contre un ticket de service pour chaque ressource. Le mot de passe lui-même ne circule jamais sur le réseau, c'est tout l'intérêt, et c'est ce qui rend le SSO possible.",
       "skillIds": ["win.ad"]
     },
     {
@@ -78,7 +78,7 @@
       "id": "ad-q6",
       "prompt": "Une machine dont l'horloge a plus de 5 minutes d'écart avec le contrôleur de domaine ne peut plus s'authentifier.",
       "answer": true,
-      "explanation": "Vrai : les tickets Kerberos sont horodatés et la tolérance par défaut est de 5 minutes. Une horloge dérivée provoque des échecs d'authentification déroutants — c'est exactement pourquoi « l'heure juste » figure parmi les trois prérequis d'un serveur d'infrastructure.",
+      "explanation": "Vrai : les tickets Kerberos sont horodatés et la tolérance par défaut est de 5 minutes. Une horloge dérivée provoque des échecs d'authentification déroutants, c'est exactement pourquoi « l'heure juste » figure parmi les trois prérequis d'un serveur d'infrastructure.",
       "skillIds": ["win.ad"]
     },
     {
@@ -86,7 +86,7 @@
       "id": "ad-q7",
       "prompt": "Un seul contrôleur de domaine suffit en production tant qu'il est sauvegardé.",
       "answer": false,
-      "explanation": "Faux : s'il tombe, plus personne ne se connecte nulle part — restaurer une sauvegarde prend des heures pendant lesquelles l'entreprise est à l'arrêt. La réplication multi-maîtres d'AD est faite pour ça : deux DC minimum, plus des sauvegardes testées.",
+      "explanation": "Faux : s'il tombe, plus personne ne se connecte nulle part, restaurer une sauvegarde prend des heures pendant lesquelles l'entreprise est à l'arrêt. La réplication multi-maîtres d'AD est faite pour ça : deux DC minimum, plus des sauvegardes testées.",
       "skillIds": ["win.ad"]
     },
     {
@@ -107,7 +107,7 @@
       "type": "open",
       "id": "ad-q9",
       "prompt": "Le service comptabilité a besoin d'un accès en modification au dossier partagé \\\\SRV-FIC\\Compta. Décris précisément la mise en œuvre selon AGDLP, puis explique ce qui se passe le jour où un nouveau comptable est embauché.",
-      "modelAnswer": "1) Je crée un groupe global de sécurité GG_Comptabilite et j'y place les comptes des comptables. 2) Je crée un groupe local de domaine DL_Partage_Compta_Modification, dédié à cette ressource et à ce niveau d'accès. 3) J'ajoute GG_Comptabilite comme membre de DL_Partage_Compta_Modification. 4) Sur le dossier Compta, j'attribue les permissions NTFS de modification au groupe DL_Partage_Compta_Modification — et à aucun utilisateur en direct. Le jour d'une embauche : je crée le compte et je l'ajoute à GG_Comptabilite, point final. Il hérite immédiatement de tous les accès du service, sur ce partage comme sur tous les autres liés à ce groupe global. Et si les droits du partage doivent changer, je modifie un seul groupe local, sans toucher aux comptes.",
+      "modelAnswer": "1) Je crée un groupe global de sécurité GG_Comptabilite et j'y place les comptes des comptables. 2) Je crée un groupe local de domaine DL_Partage_Compta_Modification, dédié à cette ressource et à ce niveau d'accès. 3) J'ajoute GG_Comptabilite comme membre de DL_Partage_Compta_Modification. 4) Sur le dossier Compta, j'attribue les permissions NTFS de modification au groupe DL_Partage_Compta_Modification, et à aucun utilisateur en direct. Le jour d'une embauche : je crée le compte et je l'ajoute à GG_Comptabilite, point final. Il hérite immédiatement de tous les accès du service, sur ce partage comme sur tous les autres liés à ce groupe global. Et si les droits du partage doivent changer, je modifie un seul groupe local, sans toucher aux comptes.",
       "explanation": "Les attendus : les quatre niveaux dans le bon ordre (comptes → groupe global métier → groupe local de domaine par ressource/niveau → permissions), l'interdiction des permissions en direct, et le bénéfice concret : une embauche = un ajout dans un seul groupe.",
       "skillIds": ["win.ad"]
     }

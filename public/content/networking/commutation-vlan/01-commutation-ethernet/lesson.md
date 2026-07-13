@@ -4,7 +4,7 @@ title: La commutation Ethernet
 order: 1
 xp: 60
 estimatedMinutes: 35
-summary: Comment un switch apprend, décide et transmet — table MAC, domaines de broadcast, et pourquoi Spanning Tree t'aurait sauvé au bâtiment 2.
+summary: Comment un switch apprend, décide et transmet, table MAC, domaines de broadcast, et pourquoi Spanning Tree t'aurait sauvé au bâtiment 2.
 skills:
   - id: net.ethernet
     weight: 1
@@ -13,7 +13,7 @@ prerequisites: [net.fond.osi]
 
 ## Introduction
 
-Dans ta mission « bâtiment 2 », un simple switch à 20 € a mis à genoux le réseau de 200 personnes. Pour comprendre *vraiment* pourquoi — et savoir concevoir des réseaux qui ne s'effondrent pas — il faut entrer dans la tête d'un switch : comment il apprend qui est où, comment il décide où envoyer chaque trame, et ce qui se passe quand on le piège avec une boucle.
+Dans ta mission « bâtiment 2 », un simple switch à 20 € a mis à genoux le réseau de 200 personnes. Pour comprendre *vraiment* pourquoi, et savoir concevoir des réseaux qui ne s'effondrent pas, il faut entrer dans la tête d'un switch : comment il apprend qui est où, comment il décide où envoyer chaque trame, et ce qui se passe quand on le piège avec une boucle.
 
 C'est la leçon la plus « mécanique » de ton parcours jusqu'ici, et l'une des plus rentables : la commutation est le socle des VLAN (leçons suivantes), et `show mac address-table` est l'une des commandes que tu taperas le plus souvent de ta carrière.
 
@@ -34,27 +34,27 @@ Tout ce qui circule sur un réseau local est emballé dans des trames. Les champ
 | Champ | Taille | Rôle |
 |---|---|---|
 | MAC destination | 6 octets | À qui la trame est destinée (ou FF:FF:FF:FF:FF:FF = broadcast) |
-| MAC source | 6 octets | Qui l'envoie — c'est **ce champ que le switch lit pour apprendre** |
+| MAC source | 6 octets | Qui l'envoie, c'est **ce champ que le switch lit pour apprendre** |
 | EtherType | 2 octets | Ce qu'il y a dedans (0x0800 = IPv4, 0x0806 = ARP, 0x8100 = VLAN…) |
 | Données | 46 à 1500 octets | Le paquet IP encapsulé |
-| FCS | 4 octets | Somme de contrôle — trame corrompue = trame jetée |
+| FCS | 4 octets | Somme de contrôle, trame corrompue = trame jetée |
 
 ### Le cerveau du switch : la table MAC
 
 Un switch tient à jour une **table d'adresses MAC** (table CAM) : « telle adresse MAC se trouve derrière tel port ». Son algorithme complet tient en trois règles :
 
-1. **Apprentissage** — à chaque trame reçue, le switch note la MAC *source* et le port d'arrivée dans sa table (avec une durée de vie, ~300 s).
-2. **Commutation** — si la MAC *destination* est dans la table, la trame ne sort que par le bon port.
-3. **Diffusion (flooding)** — si la destination est inconnue, ou si c'est un broadcast, la trame sort par **tous les ports** sauf celui d'origine.
+1. **Apprentissage**, à chaque trame reçue, le switch note la MAC *source* et le port d'arrivée dans sa table (avec une durée de vie, ~300 s).
+2. **Commutation**, si la MAC *destination* est dans la table, la trame ne sort que par le bon port.
+3. **Diffusion (flooding)**, si la destination est inconnue, ou si c'est un broadcast, la trame sort par **tous les ports** sauf celui d'origine.
 
-C'est tout. Ces trois règles expliquent 100 % du comportement d'un réseau commuté — y compris ses pannes.
+C'est tout. Ces trois règles expliquent 100 % du comportement d'un réseau commuté, y compris ses pannes.
 
 ### Domaines de collision et de broadcast
 
 Deux notions que les examens adorent et que le terrain exige :
 
 - **Domaine de collision** : la zone où deux émissions simultanées se percutent. Chaque port d'un switch est son propre domaine de collision, et en **full duplex** (la norme aujourd'hui) les collisions n'existent plus du tout.
-- **Domaine de broadcast** : la zone atteinte par une trame FF:FF:FF:FF:FF:FF. Un switch **ne bloque pas** les broadcasts : tout le switch (et tous les switches interconnectés) forment un seul domaine de broadcast. Seul un **routeur** — ou un VLAN, tu vas voir — le délimite.
+- **Domaine de broadcast** : la zone atteinte par une trame FF:FF:FF:FF:FF:FF. Un switch **ne bloque pas** les broadcasts : tout le switch (et tous les switches interconnectés) forment un seul domaine de broadcast. Seul un **routeur**, ou un VLAN, tu vas voir, le délimite.
 
 | Équipement | Domaines de collision | Domaines de broadcast |
 |---|---|---|
@@ -81,11 +81,11 @@ Relie deux ports d'un même réseau entre eux (ou deux switches par deux câbles
 
 ### Spanning Tree : l'assurance anti-boucle
 
-**STP** (802.1D, et sa version moderne **RSTP**, 802.1w) résout le problème élégamment : les switches s'échangent des messages (BPDU), élisent un **root bridge** (priorité la plus basse), calculent le plus court chemin vers lui, et **bloquent logiquement** les liens redondants. La boucle physique existe toujours — comme secours — mais aucune trame n'y circule. Si un lien actif tombe, un port bloqué se réactive en quelques secondes.
+**STP** (802.1D, et sa version moderne **RSTP**, 802.1w) résout le problème élégamment : les switches s'échangent des messages (BPDU), élisent un **root bridge** (priorité la plus basse), calculent le plus court chemin vers lui, et **bloquent logiquement** les liens redondants. La boucle physique existe toujours, comme secours, mais aucune trame n'y circule. Si un lien actif tombe, un port bloqué se réactive en quelques secondes.
 
 Sur les ports où l'on branche des machines (pas des switches), deux protections complètent STP :
 
-- **PortFast** : le port devient actif immédiatement (sans attendre le calcul STP) — pour les PC.
+- **PortFast** : le port devient actif immédiatement (sans attendre le calcul STP), pour les PC.
 - **BPDU Guard** : si un BPDU arrive sur un port PortFast (= quelqu'un a branché un switch !), le port est **coupé automatiquement**. C'est exactement la protection qui aurait neutralisé le petit switch du bâtiment 2 en une milliseconde.
 
 ## Schémas
@@ -106,12 +106,12 @@ flowchart TD
 
 ### Le duplex mismatch, la panne « lente »
 
-Un vieux serveur configuré en half duplex face à un switch en full : ça fonctionne… affreusement mal. Collisions tardives, retransmissions, débit divisé par dix, et des symptômes qui ressemblent à tout sauf à la vraie cause. `show interface` montre alors des compteurs `late collisions` qui grimpent — signature immédiate. Aujourd'hui l'auto-négociation évite ça, sauf quand quelqu'un a figé un côté à la main.
+Un vieux serveur configuré en half duplex face à un switch en full : ça fonctionne… affreusement mal. Collisions tardives, retransmissions, débit divisé par dix, et des symptômes qui ressemblent à tout sauf à la vraie cause. `show interface` montre alors des compteurs `late collisions` qui grimpent, signature immédiate. Aujourd'hui l'auto-négociation évite ça, sauf quand quelqu'un a figé un côté à la main.
 
 ## Erreurs fréquentes
 
 :::erreur
-**Confondre domaine de collision et domaine de broadcast.** Le switch isole les collisions (un domaine par port) mais laisse passer **tous les broadcasts**. « On a mis un switch, donc le réseau est segmenté » est faux au sens broadcast — c'est le rôle des VLAN et des routeurs.
+**Confondre domaine de collision et domaine de broadcast.** Le switch isole les collisions (un domaine par port) mais laisse passer **tous les broadcasts**. « On a mis un switch, donc le réseau est segmenté » est faux au sens broadcast, c'est le rôle des VLAN et des routeurs.
 :::
 
 :::erreur
@@ -126,7 +126,7 @@ Un vieux serveur configuré en half duplex face à un switch en full : ça fonct
 
 :::resume
 - Le switch applique trois règles : **apprendre** (MAC source → port), **commuter** (destination connue), **diffuser** (inconnue ou broadcast).
-- Full duplex = plus de collisions ; mais un switch = **un seul domaine de broadcast** — seuls routeurs et VLAN le découpent.
+- Full duplex = plus de collisions ; mais un switch = **un seul domaine de broadcast**, seuls routeurs et VLAN le découpent.
 - Une boucle L2 sans STP = **tempête de broadcast** : les trames n'ont pas de TTL.
 - **STP/RSTP** bloque les liens redondants ; **PortFast + BPDU Guard** protègent les ports d'accès contre les switches pirates.
 - `show mac address-table` : ta commande de localisation d'équipements au quotidien.

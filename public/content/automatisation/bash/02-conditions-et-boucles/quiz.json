@@ -1,6 +1,6 @@
 {
   "id": "auto.sh.controle.quiz",
-  "title": "Quiz — Conditions et boucles",
+  "title": "Quiz, Conditions et boucles",
   "xp": 50,
   "questions": [
     {
@@ -28,7 +28,7 @@
         { "id": "d", "text": "-like" }
       ],
       "correct": ["a"],
-      "explanation": "Nombres → -eq -ne -gt -lt -ge -le ; chaînes → = et !=. Clin d'œil piège pour toi : en PowerShell, -eq compare tout — en Bash, il est réservé aux nombres. Mélanger les familles donne des comparaisons fausses ou des plantages.",
+      "explanation": "Nombres → -eq -ne -gt -lt -ge -le ; chaînes → = et !=. Clin d'œil piège pour toi : en PowerShell, -eq compare tout, en Bash, il est réservé aux nombres. Mélanger les familles donne des comparaisons fausses ou des plantages.",
       "skillIds": ["auto.bash"]
     },
     {
@@ -56,7 +56,7 @@
         { "id": "d", "text": "Il demande une saisie interactive" }
       ],
       "correct": ["b"],
-      "explanation": "$# est le nombre d'arguments : s'il est inférieur à 1, le script affiche son mode d'emploi ($0 = son nom) et se termine par exit 1 (échec). C'est le contrôle d'entrées qui ouvre presque tous les scripts sérieux — surtout les destructeurs.",
+      "explanation": "$# est le nombre d'arguments : s'il est inférieur à 1, le script affiche son mode d'emploi ($0 = son nom) et se termine par exit 1 (échec). C'est le contrôle d'entrées qui ouvre presque tous les scripts sérieux, surtout les destructeurs.",
       "skillIds": ["auto.bash"]
     },
     {
@@ -70,7 +70,7 @@
         { "id": "d", "text": "case fichier.txt in" }
       ],
       "correct": ["b"],
-      "explanation": "while read -r ligne ... < fichier lit chaque ligne dans la variable — l'équivalent Bash du foreach sur Import-Csv. Le for de la réponse a) n'itérerait que sur le MOT « fichier.txt », pas sur son contenu. Ce motif + une liste de serveurs = une action sur tout un parc.",
+      "explanation": "while read -r ligne ... < fichier lit chaque ligne dans la variable, l'équivalent Bash du foreach sur Import-Csv. Le for de la réponse a) n'itérerait que sur le MOT « fichier.txt », pas sur son contenu. Ce motif + une liste de serveurs = une action sur tout un parc.",
       "skillIds": ["auto.bash"]
     },
     {
@@ -92,7 +92,7 @@
       "id": "shc-q7",
       "prompt": "Si $1 est vide, le test [ $1 = \"prod\" ] (sans guillemets) provoque une erreur de syntaxe.",
       "answer": true,
-      "explanation": "Vrai : la variable vide disparaît et le test devient [ = \"prod\" ] → « opérateur unaire attendu ». Avec guillemets, [ \"\" = \"prod\" ] reste un test valide (simplement faux). Toujours quoter les variables dans les tests — le réflexe qui rend les scripts robustes aux entrées vides.",
+      "explanation": "Vrai : la variable vide disparaît et le test devient [ = \"prod\" ] → « opérateur unaire attendu ». Avec guillemets, [ \"\" = \"prod\" ] reste un test valide (simplement faux). Toujours quoter les variables dans les tests, le réflexe qui rend les scripts robustes aux entrées vides.",
       "skillIds": ["auto.bash"]
     },
     {
@@ -100,14 +100,14 @@
       "id": "shc-q8",
       "prompt": "L'arithmétique en Bash s'écrit avec la syntaxe $((...)), par exemple compteur=$((compteur + 1)).",
       "answer": true,
-      "explanation": "Vrai : Bash ne calcule pas nativement dans les affectations — $(( )) est le contexte arithmétique. compteur=$((compteur + 1)) incrémente. En dehors de $(( )), « + » n'est qu'un caractère comme un autre.",
+      "explanation": "Vrai : Bash ne calcule pas nativement dans les affectations, $(( )) est le contexte arithmétique. compteur=$((compteur + 1)) incrémente. En dehors de $(( )), « + » n'est qu'un caractère comme un autre.",
       "skillIds": ["auto.bash"]
     },
     {
       "type": "open",
       "id": "shc-q9",
       "prompt": "Un script nettoie-archives.sh doit supprimer le contenu d'un dossier passé en argument (rm -rf \"$1\"/*). Explique pourquoi il est dangereux tel quel, et écris le contrôle d'entrées qui le rend sûr.",
-      "modelAnswer": "Danger : si le script est lancé sans argument, $1 est vide et la commande devient rm -rf /* — la destruction du système entier. Et si l'argument pointe vers un chemin inexistant ou une faute de frappe, on supprime au mauvais endroit. Contrôle d'entrées en tête de script :\n\nif [ -z \"$1\" ] || [ ! -d \"$1\" ]; then\n    echo \"Usage : $0 <dossier-existant>\"\n    exit 1\nfi\n\n-z \"$1\" refuse l'argument vide, ! -d \"$1\" refuse un chemin qui n'est pas un dossier existant, et exit 1 stoppe le script avec un code d'échec avant toute destruction. On peut ajouter une confirmation (read -p) ou restreindre le chemin autorisé (par exemple vérifier qu'il commence par /backups). Règle générale : tout script destructeur vérifie ses entrées avant d'agir — c'est l'esprit du -WhatIf appliqué à Bash.",
+      "modelAnswer": "Danger : si le script est lancé sans argument, $1 est vide et la commande devient rm -rf /*, la destruction du système entier. Et si l'argument pointe vers un chemin inexistant ou une faute de frappe, on supprime au mauvais endroit. Contrôle d'entrées en tête de script :\n\nif [ -z \"$1\" ] || [ ! -d \"$1\" ]; then\n    echo \"Usage : $0 <dossier-existant>\"\n    exit 1\nfi\n\n-z \"$1\" refuse l'argument vide, ! -d \"$1\" refuse un chemin qui n'est pas un dossier existant, et exit 1 stoppe le script avec un code d'échec avant toute destruction. On peut ajouter une confirmation (read -p) ou restreindre le chemin autorisé (par exemple vérifier qu'il commence par /backups). Règle générale : tout script destructeur vérifie ses entrées avant d'agir, c'est l'esprit du -WhatIf appliqué à Bash.",
       "explanation": "Les attendus : identifier le scénario $1 vide → rm -rf /*, puis le garde-fou combinant -z (vide) et ! -d (pas un dossier) avec exit 1. Bonus : confirmation interactive ou restriction du chemin, et le parallèle avec la philosophie -WhatIf.",
       "skillIds": ["auto.bash"]
     }

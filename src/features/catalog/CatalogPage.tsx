@@ -44,7 +44,7 @@ export function CatalogPage() {
 
               {modules.length === 0 ? (
                 <Card className="border-dashed p-4 text-sm text-zinc-600">
-                  Aucun module pour l'instant — bientôt dans ton parcours.
+                  Aucun module pour l'instant, bientôt dans ton parcours.
                 </Card>
               ) : (
                 <div className="grid gap-3 md:grid-cols-2">

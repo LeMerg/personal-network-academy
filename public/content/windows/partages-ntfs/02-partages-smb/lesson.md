@@ -4,7 +4,7 @@ title: Les partages SMB
 order: 2
 xp: 70
 estimatedMinutes: 35
-summary: Exposer un dossier sur le réseau — SMB, permissions de partage vs NTFS, la règle du plus restrictif, partages cachés et bonnes pratiques.
+summary: Exposer un dossier sur le réseau, SMB, permissions de partage vs NTFS, la règle du plus restrictif, partages cachés et bonnes pratiques.
 skills:
   - id: win.services
     weight: 1
@@ -15,7 +15,7 @@ prerequisites: [win.fs.ntfs]
 
 Un dossier bien protégé par NTFS ne sert à rien tant qu'il reste sur le disque du serveur, invisible du réseau. Pour que `a.martin` accède à ses fichiers depuis son poste, il faut **partager** le dossier : le publier via **SMB** (*Server Message Block*), le protocole de partage de fichiers de Windows.
 
-Et là surgit la confusion la plus tenace de l'administration Windows : il existe **deux jeux de permissions** qui se superposent — celles du **partage** et celles de **NTFS**. Les mélanger, c'est passer des heures à chercher pourquoi un utilisateur n'a pas les droits qu'on lui a « pourtant donnés ». Cette leçon dissipe la confusion une fois pour toutes, avec une règle simple que tu appliqueras partout.
+Et là surgit la confusion la plus tenace de l'administration Windows : il existe **deux jeux de permissions** qui se superposent, celles du **partage** et celles de **NTFS**. Les mélanger, c'est passer des heures à chercher pourquoi un utilisateur n'a pas les droits qu'on lui a « pourtant donnés ». Cette leçon dissipe la confusion une fois pour toutes, avec une règle simple que tu appliqueras partout.
 
 :::objectifs
 - Expliquer ce qu'est SMB et le rôle du chemin **UNC** (`\\serveur\partage`).
@@ -36,7 +36,7 @@ SMB est le protocole (couche application, souvent sur le port TCP 445) qui perme
   └ serveur ─┘ └ nom du partage
 ```
 
-Le nom du partage n'a **aucune obligation** de correspondre au nom du dossier sur le disque : `D:\Donnees\Comptabilite-2024` peut être partagé sous le nom `Compta`. Le client ne voit que le nom de partage, jamais le chemin réel — première brique de sécurité (on ne révèle pas l'arborescence du serveur).
+Le nom du partage n'a **aucune obligation** de correspondre au nom du dossier sur le disque : `D:\Donnees\Comptabilite-2024` peut être partagé sous le nom `Compta`. Le client ne voit que le nom de partage, jamais le chemin réel, première brique de sécurité (on ne révèle pas l'arborescence du serveur).
 
 ### Les deux jeux de permissions
 
@@ -44,18 +44,18 @@ C'est LE point de la leçon. Quand un utilisateur accède à `\\SRV-FIC\Compta`,
 
 ```mermaid
 flowchart LR
-    U["Utilisateur<br/>sur le réseau"] --> P1["Porte 1 — Permissions de PARTAGE<br/>(ne s'appliquent qu'en accès réseau)"]
-    P1 --> P2["Porte 2 — Permissions NTFS<br/>(s'appliquent réseau ET en local)"]
+    U["Utilisateur<br/>sur le réseau"] --> P1["Porte 1, Permissions de PARTAGE<br/>(ne s'appliquent qu'en accès réseau)"]
+    P1 --> P2["Porte 2, Permissions NTFS<br/>(s'appliquent réseau ET en local)"]
     P2 --> F["Accès au fichier"]
     P1 -.->|"la plus restrictive des deux gagne"| P2
 ```
 
-- **Permissions de partage** : définies sur le partage lui-même. Trois niveaux seulement (Lecture, Modification, Contrôle total). Elles ne s'appliquent **qu'aux accès réseau** — quelqu'un connecté localement au serveur les ignore totalement.
+- **Permissions de partage** : définies sur le partage lui-même. Trois niveaux seulement (Lecture, Modification, Contrôle total). Elles ne s'appliquent **qu'aux accès réseau**, quelqu'un connecté localement au serveur les ignore totalement.
 - **Permissions NTFS** : celles de la leçon précédente. Fines, elles s'appliquent **toujours** (réseau et local).
 
 ### La règle d'or : le plus restrictif gagne
 
-Le droit effectif sur le réseau est **l'intersection** des deux — le plus restrictif des deux niveaux :
+Le droit effectif sur le réseau est **l'intersection** des deux, le plus restrictif des deux niveaux :
 
 | Partage | NTFS | Résultat réseau |
 |---|---|---|
@@ -69,28 +69,28 @@ L'utilisateur qui a « Modification » côté partage mais « Lecture » côté 
 
 ### La stratégie professionnelle : partage large, NTFS fin
 
-Gérer deux jeux de permissions fins en parallèle est ingérable — on ne sait jamais lequel bloque. La pratique universelle simplifie radicalement :
+Gérer deux jeux de permissions fins en parallèle est ingérable, on ne sait jamais lequel bloque. La pratique universelle simplifie radicalement :
 
 > **Sur le partage : on ouvre large.** Groupe « Utilisateurs authentifiés » (ou le groupe concerné) en **Contrôle total** (ou Modification).
 > **Sur NTFS : on fait toute la finesse.** C'est là, et là seulement, qu'on définit qui lit, qui modifie, qui n'a rien.
 
-Résultat : le partage ne bloque jamais (il laisse passer), et NTFS — le seul jeu de permissions fin, hérité, et actif aussi en local — porte toute la sécurité. Un seul endroit à raisonner, un seul endroit à diagnostiquer. C'est la convention que tu appliqueras au lab.
+Résultat : le partage ne bloque jamais (il laisse passer), et NTFS, le seul jeu de permissions fin, hérité, et actif aussi en local, porte toute la sécurité. Un seul endroit à raisonner, un seul endroit à diagnostiquer. C'est la convention que tu appliqueras au lab.
 
 :::attention
-« Partage en Contrôle total » n'ouvre pas tout : NTFS reste la deuxième porte. Un utilisateur absent des groupes NTFS n'accède à rien, quel que soit le niveau de partage. Ouvrir le partage ne fait que « déléguer » toute la décision à NTFS — ce qui est exactement le but.
+« Partage en Contrôle total » n'ouvre pas tout : NTFS reste la deuxième porte. Un utilisateur absent des groupes NTFS n'accède à rien, quel que soit le niveau de partage. Ouvrir le partage ne fait que « déléguer » toute la décision à NTFS, ce qui est exactement le but.
 :::
 
 ### Les partages cachés
 
-Un partage dont le nom se termine par **`$`** est **caché** : il n'apparaît pas quand on parcourt le serveur (`\\SRV-FIC`), mais reste accessible si on tape son chemin exact (`\\SRV-FIC\Compta$`). Utile pour ne pas encombrer la liste ou décourager la curiosité — mais ce n'est **pas** une mesure de sécurité (le nom se devine ou se découvre). La sécurité, c'est toujours NTFS.
+Un partage dont le nom se termine par **`$`** est **caché** : il n'apparaît pas quand on parcourt le serveur (`\\SRV-FIC`), mais reste accessible si on tape son chemin exact (`\\SRV-FIC\Compta$`). Utile pour ne pas encombrer la liste ou décourager la curiosité, mais ce n'est **pas** une mesure de sécurité (le nom se devine ou se découvre). La sécurité, c'est toujours NTFS.
 
 Windows crée aussi des **partages administratifs** automatiques : `C$`, `D$` (chaque volume) et `ADMIN$`, accessibles aux seuls administrateurs, pour l'administration à distance. On ne les supprime pas.
 
 ### Se connecter et durcir
 
 - **Cartographier un lecteur réseau** : associer une lettre (P:) à un UNC, souvent déployé par GPO (« lecteur P: = \\SRV-FIC\Compta pour le groupe compta »). L'utilisateur voit un disque, pas un chemin.
-- **Énumération basée sur l'accès (ABE)** : à activer sur le serveur — l'utilisateur ne **voit** que les dossiers auxquels il a droit. Les autres deviennent invisibles au lieu d'afficher un « accès refusé » frustrant. Confort *et* discrétion.
-- **Chiffrement SMB** : SMB 3 chiffre le trafic à la volée — indispensable dès que des données sensibles transitent, et de rigueur face aux vieilles versions (SMB 1, à désactiver absolument : c'est le vecteur de WannaCry).
+- **Énumération basée sur l'accès (ABE)** : à activer sur le serveur, l'utilisateur ne **voit** que les dossiers auxquels il a droit. Les autres deviennent invisibles au lieu d'afficher un « accès refusé » frustrant. Confort *et* discrétion.
+- **Chiffrement SMB** : SMB 3 chiffre le trafic à la volée, indispensable dès que des données sensibles transitent, et de rigueur face aux vieilles versions (SMB 1, à désactiver absolument : c'est le vecteur de WannaCry).
 
 ## Exemples réels
 
@@ -105,7 +105,7 @@ Audit : un vieux serveur expose encore SMB 1 pour une imprimante réseau antique
 ## Erreurs fréquentes
 
 :::erreur
-**Chercher le blocage du mauvais côté.** « NTFS dit Modification, pourquoi ça bloque ? » — regarde le **partage**. Le droit réseau est l'intersection des deux ; le plus restrictif gagne. La stratégie « partage large, NTFS fin » supprime la question à la racine.
+**Chercher le blocage du mauvais côté.** « NTFS dit Modification, pourquoi ça bloque ? », regarde le **partage**. Le droit réseau est l'intersection des deux ; le plus restrictif gagne. La stratégie « partage large, NTFS fin » supprime la question à la racine.
 :::
 
 :::erreur
@@ -113,7 +113,7 @@ Audit : un vieux serveur expose encore SMB 1 pour une imprimante réseau antique
 :::
 
 :::erreur
-**Faire toute la finesse côté partage.** Les permissions de partage sont grossières (3 niveaux), sans héritage, et inactives en local. Toute la finesse va dans NTFS — le partage ne fait qu'autoriser le passage réseau.
+**Faire toute la finesse côté partage.** Les permissions de partage sont grossières (3 niveaux), sans héritage, et inactives en local. Toute la finesse va dans NTFS, le partage ne fait qu'autoriser le passage réseau.
 :::
 
 :::erreur
@@ -125,7 +125,7 @@ Audit : un vieux serveur expose encore SMB 1 pour une imprimante réseau antique
 :::resume
 - **SMB** publie un dossier sur le réseau, accessible par chemin **UNC** `\\serveur\partage` (le nom de partage ≠ chemin disque).
 - Deux jeux de permissions : **partage** (3 niveaux, réseau uniquement) et **NTFS** (fin, réseau + local). Le droit réseau = **le plus restrictif des deux**.
-- Stratégie pro : **partage large** (Contrôle total au groupe), **NTFS fin** (toute la sécurité) — un seul endroit à raisonner.
+- Stratégie pro : **partage large** (Contrôle total au groupe), **NTFS fin** (toute la sécurité), un seul endroit à raisonner.
 - Partages **cachés** (`$`) = discrétion, pas sécurité ; partages **administratifs** (C$, ADMIN$) réservés aux admins.
 - Durcir : **ABE** (ne voir que ses dossiers), **chiffrement SMB 3**, et **SMB 1 désactivé** (WannaCry).
 :::

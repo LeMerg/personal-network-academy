@@ -17,7 +17,7 @@ prerequisites: [net.adr.subnetting]
 
 Dans la leçon précédente, tu as découpé un réseau en sous-réseaux **tous identiques**. Problème : la vraie vie n'est pas identique. Une entreprise a besoin de 250 adresses pour la bureautique, 50 pour les serveurs, et 2 pour chaque liaison entre routeurs. Découper tout en /24 gaspillerait des centaines d'adresses ; tout en /30 serait impossible.
 
-La réponse s'appelle **VLSM** (*Variable Length Subnet Masking*) : des masques de longueurs différentes dans le même plan d'adressage, chaque sous-réseau taillé au plus près de son besoin. C'est comme ça que tous les réseaux modernes sont conçus — et c'est ce que tu vas faire, pour de vrai, dans le lab qui suit cette leçon.
+La réponse s'appelle **VLSM** (*Variable Length Subnet Masking*) : des masques de longueurs différentes dans le même plan d'adressage, chaque sous-réseau taillé au plus près de son besoin. C'est comme ça que tous les réseaux modernes sont conçus, et c'est ce que tu vas faire, pour de vrai, dans le lab qui suit cette leçon.
 
 :::objectifs
 - Expliquer ce qu'est le VLSM et le problème qu'il résout.
@@ -48,7 +48,7 @@ MAUVAIS    : /30 en premier → le /24 suivant devra sauter
 2. **Convertir en masques** : pour chaque besoin, le plus petit masque tel que 2ⁿ − 2 ≥ besoin.
 3. **Trier** par taille décroissante.
 4. **Allouer** séquentiellement depuis le début du bloc parent.
-5. **Documenter** : nom, réseau, plage, passerelle, usage — dans un tableau que tout collègue peut lire.
+5. **Documenter** : nom, réseau, plage, passerelle, usage, dans un tableau que tout collègue peut lire.
 
 ## Explication détaillée
 
@@ -85,16 +85,16 @@ Vérifie l'alignement : le /25 commence à 1.0 (multiple de 128 ✓), le /26 à 
 
 Un plan d'adressage n'est pas qu'un calcul, c'est un **langage** pour ton équipe future (y compris toi dans deux ans) :
 
-- **Passerelle = première adresse utilisable** (.1) — partout, sans exception.
+- **Passerelle = première adresse utilisable** (.1), partout, sans exception.
 - **Une logique lisible** : par exemple 3ᵉ octet = fonction (0 = utilisateurs, 1 = voix/invités, 2 = infra), ou 2ᵉ octet = site. Quelqu'un qui voit `172.16.2.x` doit deviner « infra » sans ouvrir la doc.
-- **Réserver des plages** dans chaque sous-réseau : .1–.10 équipements réseau, .11–.30 serveurs/imprimantes en statique, le reste en pool DHCP.
+- **Réserver des plages** dans chaque sous-réseau : .1 à .10 pour les équipements réseau, .11 à .30 pour les serveurs/imprimantes en statique, le reste en pool DHCP.
 - **Documenter dans un outil** (même un simple tableau au début, un IPAM ensuite) : réseau, VLAN associé, usage, passerelle, contact.
 
 ## Schémas
 
 ```mermaid
 flowchart TD
-    A["172.16.0.0/22 — 1024 adresses"] --> B["172.16.0.0/24<br/>Bureautique (254)"]
+    A["172.16.0.0/22, 1024 adresses"] --> B["172.16.0.0/24<br/>Bureautique (254)"]
     A --> C["172.16.1.0/25<br/>Téléphonie (126)"]
     A --> D["172.16.1.128/26<br/>Wi-Fi invités (62)"]
     A --> E["172.16.1.192/26<br/>Serveurs (62)"]
@@ -111,7 +111,7 @@ Deux administrateurs ajoutent chacun un sous-réseau sans consulter la doc (inex
 
 ### Pourquoi les liens routeurs sont en /30
 
-Entre deux routeurs, il n'y aura jamais que 2 équipements. Un /30 (2 adresses utilisables) est taillé exact. Utiliser un /24 par lien « pour faire simple » gaspille 252 adresses par lien — sur une infrastructure de 50 liens, c'est un /18 entier parti en fumée. La rigueur VLSM n'est pas de l'élégance gratuite : c'est de la capacité préservée.
+Entre deux routeurs, il n'y aura jamais que 2 équipements. Un /30 (2 adresses utilisables) est taillé exact. Utiliser un /24 par lien « pour faire simple » gaspille 252 adresses par lien, sur une infrastructure de 50 liens, c'est un /18 entier parti en fumée. La rigueur VLSM n'est pas de l'élégance gratuite : c'est de la capacité préservée.
 
 ## Erreurs fréquentes
 
@@ -120,7 +120,7 @@ Entre deux routeurs, il n'y aura jamais que 2 équipements. Un /30 (2 adresses u
 :::
 
 :::erreur
-**Commencer un sous-réseau sur une adresse non alignée.** Un /26 ne peut commencer que sur un multiple de 64 (.0, .64, .128, .192). « 172.16.1.100/26 » comme adresse de réseau n'existe pas — 100 n'est pas un multiple de 64.
+**Commencer un sous-réseau sur une adresse non alignée.** Un /26 ne peut commencer que sur un multiple de 64 (.0, .64, .128, .192). « 172.16.1.100/26 » comme adresse de réseau n'existe pas, 100 n'est pas un multiple de 64.
 :::
 
 :::erreur
@@ -134,7 +134,7 @@ Entre deux routeurs, il n'y aura jamais que 2 équipements. Un /30 (2 adresses u
 - Règle d'or : allouer **du plus grand au plus petit**, chaque bloc aligné sur un multiple de sa taille.
 - Méthode : besoins → masques (2ⁿ − 2 ≥ besoin) → tri décroissant → allocation séquentielle → **documentation**.
 - Conventions : passerelle en .1, logique d'octets lisible, plages réservées, réserve de croissance.
-- Liens point à point = **/30** (2 hôtes) — jamais plus.
+- Liens point à point = **/30** (2 hôtes), jamais plus.
 :::
 
 ## Validation

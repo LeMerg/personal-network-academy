@@ -3,7 +3,7 @@
   "kind": "lab",
   "title": "Construire le réseau VLAN du bâtiment 2 (Packet Tracer)",
   "context": "L'heure de la synthèse a sonné. Chez **Delacroix Assurances**, ton plan d'adressage du bâtiment 2 a été validé par la DSI. Tu vas maintenant le **construire pour de vrai** dans Cisco Packet Tracer : deux switches d'étage, un routeur, les VLAN du plan, les trunks, et le routage inter-VLAN.\n\nRappel du plan (ton lab précédent) :\n\n| VLAN | Nom | Sous-réseau | Passerelle |\n|---|---|---|---|\n| 20 | UTILISATEURS | 10.20.0.0/24 | 10.20.0.1 |\n| 22 | CAMERAS | 10.20.1.128/26 | 10.20.1.129 |\n| 23 | INVITES | 10.20.1.192/26 | 10.20.1.193 |\n| 99 | MANAGEMENT | 10.20.2.0/27 | 10.20.2.1 |\n\nC'est le lab le plus complet de ton parcours jusqu'ici : tout ce que tu as appris depuis le modèle OSI y passe.",
-  "objective": "Une maquette fonctionnelle où chaque VLAN est étanche en couche 2, où les trunks relient les étages, et où la communication inter-VLAN passe par le routeur — vérifiée par des tests ping documentés.",
+  "objective": "Une maquette fonctionnelle où chaque VLAN est étanche en couche 2, où les trunks relient les étages, et où la communication inter-VLAN passe par le routeur, vérifiée par des tests ping documentés.",
   "difficulty": 4,
   "skillIds": ["net.vlan", "net.ethernet", "net.subnetting"],
   "tools": ["Cisco Packet Tracer (gratuit via skillsforall.com / Netacad)"],
@@ -12,13 +12,13 @@
   "steps": [
     {
       "title": "Installer Packet Tracer et monter la topologie",
-      "instructions": "Installe Cisco Packet Tracer (compte gratuit sur skillsforall.com, puis téléchargement). Monte la topologie : 2 switches 2960 (SW-ETAGE1, SW-ETAGE2), 1 routeur 2911 (R-BAT2), et 5 postes : PC-A et PC-B (utilisateurs, un par étage), CAM-1 (caméra — prends un PC pour simuler), PC-INVITE, et PC-ADMIN. Câble : PC-A, CAM-1, PC-ADMIN sur SW-ETAGE1 ; PC-B et PC-INVITE sur SW-ETAGE2 ; un câble entre les deux switches (gi0/1 de chaque côté) ; un câble entre SW-ETAGE1 gi0/2 et le routeur gi0/0.",
-      "hint": "Dans Packet Tracer, utilise des câbles droits (copper straight-through) entre PC et switch et entre switch et routeur, et un câble croisé (crossover) entre les deux switches — même si les équipements modernes s'en accommodent, l'examen aime la rigueur."
+      "instructions": "Installe Cisco Packet Tracer (compte gratuit sur skillsforall.com, puis téléchargement). Monte la topologie : 2 switches 2960 (SW-ETAGE1, SW-ETAGE2), 1 routeur 2911 (R-BAT2), et 5 postes : PC-A et PC-B (utilisateurs, un par étage), CAM-1 (caméra, prends un PC pour simuler), PC-INVITE, et PC-ADMIN. Câble : PC-A, CAM-1, PC-ADMIN sur SW-ETAGE1 ; PC-B et PC-INVITE sur SW-ETAGE2 ; un câble entre les deux switches (gi0/1 de chaque côté) ; un câble entre SW-ETAGE1 gi0/2 et le routeur gi0/0.",
+      "hint": "Dans Packet Tracer, utilise des câbles droits (copper straight-through) entre PC et switch et entre switch et routeur, et un câble croisé (crossover) entre les deux switches, même si les équipements modernes s'en accommodent, l'examen aime la rigueur."
     },
     {
       "title": "Créer les VLAN sur les deux switches",
       "instructions": "Sur chaque switch (onglet CLI), crée les VLAN 20 (UTILISATEURS), 22 (CAMERAS), 23 (INVITES), 99 (MANAGEMENT) et 998 (NATIF) avec leurs noms. Vérifie avec `show vlan brief` que les cinq apparaissent sur chacun.",
-      "hint": "En mode configuration : `vlan 20` puis `name UTILISATEURS`, et ainsi de suite. Les VLAN doivent exister sur TOUS les switches qui les transportent — un VLAN créé sur un seul étage est une panne en préparation."
+      "hint": "En mode configuration : `vlan 20` puis `name UTILISATEURS`, et ainsi de suite. Les VLAN doivent exister sur TOUS les switches qui les transportent, un VLAN créé sur un seul étage est une panne en préparation."
     },
     {
       "title": "Affecter les ports d'accès",
@@ -28,22 +28,22 @@
     {
       "title": "Configurer les trunks",
       "instructions": "Configure le lien inter-switches (gi0/1 ↔ gi0/1) en trunk des deux côtés : mode trunk explicite, VLAN natif 998, VLAN autorisés 20,22,23,99. Fais de même sur SW-ETAGE1 gi0/2 (vers le routeur). Vérifie avec `show interfaces trunk` sur les deux switches.",
-      "hint": "Les commandes : `switchport mode trunk`, `switchport trunk native vlan 998`, `switchport trunk allowed vlan 20,22,23,99`. Si `show interfaces trunk` n'affiche rien, le port n'est pas monté en trunk — vérifie les deux extrémités. Sur les 2960, pas besoin de `switchport trunk encapsulation dot1q` (ils ne connaissent que 802.1Q)."
+      "hint": "Les commandes : `switchport mode trunk`, `switchport trunk native vlan 998`, `switchport trunk allowed vlan 20,22,23,99`. Si `show interfaces trunk` n'affiche rien, le port n'est pas monté en trunk, vérifie les deux extrémités. Sur les 2960, pas besoin de `switchport trunk encapsulation dot1q` (ils ne connaissent que 802.1Q)."
     },
     {
       "title": "Router-on-a-stick : les passerelles",
       "instructions": "Sur R-BAT2 : active gi0/0 (`no shutdown`), puis crée une sous-interface par VLAN avec `encapsulation dot1Q <id>` et l'adresse de passerelle du plan : gi0/0.20 → 10.20.0.1/24, gi0/0.22 → 10.20.1.129/26, gi0/0.23 → 10.20.1.193/26, gi0/0.99 → 10.20.2.1/27. Vérifie avec `show ip interface brief` que toutes les sous-interfaces sont up/up.",
-      "hint": "Attention aux masques : /24 = 255.255.255.0, /26 = 255.255.255.192, /27 = 255.255.255.224 — c'est ton propre plan VLSM, il n'y a pas un masque identique partout ! Si les sous-interfaces restent down, c'est presque toujours l'interface physique gi0/0 qui n'a pas reçu son `no shutdown`."
+      "hint": "Attention aux masques : /24 = 255.255.255.0, /26 = 255.255.255.192, /27 = 255.255.255.224, c'est ton propre plan VLSM, il n'y a pas un masque identique partout ! Si les sous-interfaces restent down, c'est presque toujours l'interface physique gi0/0 qui n'a pas reçu son `no shutdown`."
     },
     {
       "title": "Configurer les postes et dérouler les tests",
       "instructions": "Configure chaque poste en IP statique selon le plan (par exemple PC-A : 10.20.0.10/24, passerelle 10.20.0.1 ; PC-B : 10.20.0.11/24 ; CAM-1 : 10.20.1.140/26, passerelle 10.20.1.129 ; PC-INVITE : 10.20.1.200/26, passerelle 10.20.1.193 ; PC-ADMIN : 10.20.2.10/27, passerelle 10.20.2.1). Puis déroule et note ces tests : (1) PC-A → PC-B (même VLAN, à travers le trunk) ; (2) PC-A → sa passerelle ; (3) PC-A → CAM-1 (inter-VLAN via le routeur) ; (4) PC-INVITE → CAM-1 (doit fonctionner aussi… pour l'instant).",
-      "hint": "Tous les pings doivent réussir (le premier peut perdre un paquet, le temps de l'ARP — c'est normal et tu sais maintenant pourquoi). Le test 4 qui « marche » est volontaire : sans ACL, le routage inter-VLAN laisse tout passer. Le filtrage (invités → Internet uniquement) sera l'objet du module sécurité. En mode Simulation de Packet Tracer, observe l'étiquette 802.1Q apparaître sur le trunk et disparaître sur les ports access — la théorie sous tes yeux."
+      "hint": "Tous les pings doivent réussir (le premier peut perdre un paquet, le temps de l'ARP, c'est normal et tu sais maintenant pourquoi). Le test 4 qui « marche » est volontaire : sans ACL, le routage inter-VLAN laisse tout passer. Le filtrage (invités → Internet uniquement) sera l'objet du module sécurité. En mode Simulation de Packet Tracer, observe l'étiquette 802.1Q apparaître sur le trunk et disparaître sur les ports access, la théorie sous tes yeux."
     },
     {
       "title": "Durcissement final",
       "instructions": "Termine comme un pro : éteins les ports inutilisés des deux switches et parque-les dans un VLAN 999 (blackhole), active `spanning-tree portfast` et `spanning-tree bpduguard enable` sur les ports d'accès, et note dans tes notes de lab la configuration finale de chaque équipement (`show running-config`).",
-      "hint": "Pour tester BPDU Guard dans Packet Tracer : ajoute un petit switch, branche-le sur un port d'accès protégé… et regarde le port passer en err-disabled. Tu viens de rejouer l'incident du bâtiment 2 — sauf que cette fois, le réseau s'est défendu tout seul."
+      "hint": "Pour tester BPDU Guard dans Packet Tracer : ajoute un petit switch, branche-le sur un port d'accès protégé… et regarde le port passer en err-disabled. Tu viens de rejouer l'incident du bâtiment 2, sauf que cette fois, le réseau s'est défendu tout seul."
     }
   ],
   "validation": [
@@ -54,5 +54,5 @@
     { "id": "v5", "criterion": "Mes 4 tests ping sont documentés : intra-VLAN à travers le trunk, passerelle, et inter-VLAN via le routeur." },
     { "id": "v6", "criterion": "Ports inutilisés éteints en VLAN 999, PortFast + BPDU Guard actifs sur les ports d'accès." }
   ],
-  "debrief": "Prends une seconde pour mesurer le chemin : tu viens de concevoir un plan d'adressage VLSM, de le traduire en VLAN, de configurer des trunks 802.1Q durcis, un router-on-a-stick, et de vérifier le tout par des tests méthodiques — c'est, à l'échelle d'une maquette, exactement le travail d'un administrateur réseau qui livre un site. Deux enseignements à retenir. D'abord, la continuité : OSI t'a donné la grille de lecture, le subnetting les adresses, les VLAN la séparation, le trunk le transport, le routage la communication — aucune brique ne tient sans les autres. Ensuite, l'ouverture : ton test 4 (invité → caméra) fonctionne, et c'est un problème — la segmentation sans filtrage n'est qu'une étanchéité de papier. Les ACL et le pare-feu, prochaine grande étape de ton parcours, transformeront cette maquette en réseau réellement sécurisé. Sauvegarde ton fichier .pkt : tu le réutiliseras."
+  "debrief": "Prends une seconde pour mesurer le chemin : tu viens de concevoir un plan d'adressage VLSM, de le traduire en VLAN, de configurer des trunks 802.1Q durcis, un router-on-a-stick, et de vérifier le tout par des tests méthodiques, c'est, à l'échelle d'une maquette, exactement le travail d'un administrateur réseau qui livre un site. Deux enseignements à retenir. D'abord, la continuité : OSI t'a donné la grille de lecture, le subnetting les adresses, les VLAN la séparation, le trunk le transport, le routage la communication, aucune brique ne tient sans les autres. Ensuite, l'ouverture : ton test 4 (invité → caméra) fonctionne, et c'est un problème, la segmentation sans filtrage n'est qu'une étanchéité de papier. Les ACL et le pare-feu, prochaine grande étape de ton parcours, transformeront cette maquette en réseau réellement sécurisé. Sauvegarde ton fichier .pkt : tu le réutiliseras."
 }

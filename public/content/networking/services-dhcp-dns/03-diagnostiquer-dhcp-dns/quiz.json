@@ -1,6 +1,6 @@
 {
   "id": "net.srv.diagnostic.quiz",
-  "title": "Quiz — Diagnostiquer DHCP & DNS",
+  "title": "Quiz, Diagnostiquer DHCP & DNS",
   "xp": 40,
   "questions": [
     {
@@ -14,7 +14,7 @@
         { "id": "d", "text": "tracert" }
       ],
       "correct": ["b"],
-      "explanation": "ipconfig /all est le point de départ universel : adresse, masque, passerelle, DNS, serveur DHCP ayant répondu, dates du bail. ipconfig tout court ne montre pas les DNS ni le serveur DHCP — d'où le /all.",
+      "explanation": "ipconfig /all est le point de départ universel : adresse, masque, passerelle, DNS, serveur DHCP ayant répondu, dates du bail. ipconfig tout court ne montre pas les DNS ni le serveur DHCP, d'où le /all.",
       "skillIds": ["net.dhcp", "net.dns"]
     },
     {
@@ -70,7 +70,7 @@
         { "id": "d", "text": "nslookup /renew" }
       ],
       "correct": ["b"],
-      "explanation": "/release rend le bail, /renew en redemande un — un DORA complet. Si la machine récupère une bonne adresse, le DHCP fonctionne ; si elle retombe en 169.254, le problème est en amont. /flushdns, lui, ne touche qu'au cache DNS.",
+      "explanation": "/release rend le bail, /renew en redemande un, un DORA complet. Si la machine récupère une bonne adresse, le DHCP fonctionne ; si elle retombe en 169.254, le problème est en amont. /flushdns, lui, ne touche qu'au cache DNS.",
       "skillIds": ["net.dhcp"]
     },
     {
@@ -92,7 +92,7 @@
       "id": "diag-q7",
       "prompt": "Pour diagnostiquer une panne DNS, tester dans le navigateur est aussi fiable qu'utiliser nslookup.",
       "answer": false,
-      "explanation": "Faux : le navigateur a son propre cache et ajoute des couches (proxy, HSTS, service workers) qui brouillent le diagnostic. nslookup/dig interrogent directement le serveur DNS choisi, sans intermédiaire — c'est l'outil du diagnostic propre.",
+      "explanation": "Faux : le navigateur a son propre cache et ajoute des couches (proxy, HSTS, service workers) qui brouillent le diagnostic. nslookup/dig interrogent directement le serveur DNS choisi, sans intermédiaire, c'est l'outil du diagnostic propre.",
       "skillIds": ["net.dns"]
     },
     {

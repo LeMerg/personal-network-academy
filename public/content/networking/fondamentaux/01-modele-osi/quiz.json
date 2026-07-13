@@ -1,6 +1,6 @@
 {
   "id": "net.fond.osi.quiz",
-  "title": "Quiz — Le modèle OSI",
+  "title": "Quiz, Le modèle OSI",
   "xp": 40,
   "questions": [
     {
@@ -22,10 +22,10 @@
       "id": "osi-q2",
       "prompt": "Un switch classique opère principalement sur quelle couche ?",
       "choices": [
-        { "id": "a", "text": "Couche 1 — Physique" },
-        { "id": "b", "text": "Couche 2 — Liaison de données" },
-        { "id": "c", "text": "Couche 3 — Réseau" },
-        { "id": "d", "text": "Couche 4 — Transport" }
+        { "id": "a", "text": "Couche 1, Physique" },
+        { "id": "b", "text": "Couche 2, Liaison de données" },
+        { "id": "c", "text": "Couche 3, Réseau" },
+        { "id": "d", "text": "Couche 4, Transport" }
       ],
       "correct": ["b"],
       "explanation": "Le switch lit les adresses MAC des trames pour les commuter vers le bon port : c'est la couche 2. Le hub, lui, répète bêtement les signaux (couche 1), et le routeur route les paquets IP (couche 3).",
@@ -65,7 +65,7 @@
       "id": "osi-q5",
       "prompt": "L'adresse MAC d'une trame reste identique de la source jusqu'à la destination finale, même en traversant plusieurs routeurs.",
       "answer": false,
-      "explanation": "Faux — et c'est un point fondamental. Les adresses MAC sont réécrites à chaque saut : entre ta machine et la passerelle, la trame porte la MAC de la passerelle ; le routeur suivant met la MAC du prochain équipement, etc. Ce sont les adresses IP qui restent stables de bout en bout.",
+      "explanation": "Faux, et c'est un point fondamental. Les adresses MAC sont réécrites à chaque saut : entre ta machine et la passerelle, la trame porte la MAC de la passerelle ; le routeur suivant met la MAC du prochain équipement, etc. Ce sont les adresses IP qui restent stables de bout en bout.",
       "skillIds": ["net.osi", "net.ethernet"]
     },
     {
@@ -101,7 +101,7 @@
       "id": "osi-q8",
       "prompt": "Un câble Ethernet défectueux est un problème de couche 1.",
       "answer": true,
-      "explanation": "Vrai. Le support de transmission (câbles, fibre, ondes) appartient à la couche physique. C'est la première chose à vérifier en dépannage — et statistiquement l'une des causes les plus fréquentes de panne.",
+      "explanation": "Vrai. Le support de transmission (câbles, fibre, ondes) appartient à la couche physique. C'est la première chose à vérifier en dépannage, et statistiquement l'une des causes les plus fréquentes de panne.",
       "skillIds": ["net.osi"]
     },
     {

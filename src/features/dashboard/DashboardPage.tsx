@@ -70,7 +70,7 @@ export function DashboardPage() {
         <StatCard
           icon={<Zap size={20} />}
           label="Niveau"
-          value={`${levelInfo.current.level} — ${levelInfo.current.name}`}
+          value={`${levelInfo.current.level}, ${levelInfo.current.name}`}
           hint={levelInfo.next ? `${totalXp} XP · prochain à ${levelInfo.next.minXp}` : `${totalXp} XP · niveau max`}
         />
         <StatCard
@@ -161,7 +161,7 @@ export function DashboardPage() {
       <Card className="mt-4 p-5">
         <h2 className="mb-3 text-sm font-semibold tracking-wide text-zinc-400 uppercase">Activité récente</h2>
         {!recentEvents || recentEvents.length === 0 ? (
-          <p className="text-sm text-zinc-500">Aucune activité pour l'instant — ta première leçon t'attend.</p>
+          <p className="text-sm text-zinc-500">Aucune activité pour l'instant, ta première leçon t'attend.</p>
         ) : (
           <ul className="divide-y divide-zinc-800/70">
             {recentEvents.map((event) => (

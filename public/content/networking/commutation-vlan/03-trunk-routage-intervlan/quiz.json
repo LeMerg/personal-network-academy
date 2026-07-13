@@ -1,6 +1,6 @@
 {
   "id": "net.comm.trunk.quiz",
-  "title": "Quiz — Trunks et routage inter-VLAN",
+  "title": "Quiz, Trunks et routage inter-VLAN",
   "xp": 40,
   "questions": [
     {
@@ -14,7 +14,7 @@
         { "id": "d", "text": "À agréger plusieurs câbles en un seul lien logique" }
       ],
       "correct": ["b"],
-      "explanation": "Le trunk transporte les trames de plusieurs VLAN sur un seul câble, chacune marquée d'une étiquette 802.1Q indiquant son VLAN. L'agrégation de câbles, c'est EtherChannel/LACP — autre sujet, autre leçon.",
+      "explanation": "Le trunk transporte les trames de plusieurs VLAN sur un seul câble, chacune marquée d'une étiquette 802.1Q indiquant son VLAN. L'agrégation de câbles, c'est EtherChannel/LACP, autre sujet, autre leçon.",
       "skillIds": ["net.vlan"]
     },
     {
@@ -42,7 +42,7 @@
         { "id": "d", "text": "Le VLAN qui a la priorité QoS la plus haute" }
       ],
       "correct": ["a"],
-      "explanation": "Sur un trunk, un seul VLAN voyage non étiqueté : le natif (VLAN 1 par défaut). Bonne pratique : le remplacer par un VLAN dédié et inutilisé, identique aux deux extrémités — une discordance fait fuir du trafic d'un VLAN vers un autre.",
+      "explanation": "Sur un trunk, un seul VLAN voyage non étiqueté : le natif (VLAN 1 par défaut). Bonne pratique : le remplacer par un VLAN dédié et inutilisé, identique aux deux extrémités, une discordance fait fuir du trafic d'un VLAN vers un autre.",
       "skillIds": ["net.vlan"]
     },
     {
@@ -56,7 +56,7 @@
         { "id": "d", "text": "À limiter la sous-interface à 20 Mbit/s" }
       ],
       "correct": ["b"],
-      "explanation": "Elle indique au routeur que les trames arrivant avec l'étiquette 20 appartiennent à cette sous-interface — qui porte alors l'adresse de passerelle du sous-réseau du VLAN 20. Une sous-interface par VLAN, toutes sur le même lien physique en trunk.",
+      "explanation": "Elle indique au routeur que les trames arrivant avec l'étiquette 20 appartiennent à cette sous-interface, qui porte alors l'adresse de passerelle du sous-réseau du VLAN 20. Une sous-interface par VLAN, toutes sur le même lien physique en trunk.",
       "skillIds": ["net.vlan", "net.routing"]
     },
     {
@@ -70,7 +70,7 @@
         { "id": "d", "text": "Un serveur Linux avec deux cartes réseau" }
       ],
       "correct": ["c"],
-      "explanation": "Le switch L3 route entre ses VLAN via les SVI (interface vlan X) à la vitesse du matériel — c'est l'architecture cœur/accès classique. Le router-on-a-stick reste pertinent pour les petits sites et les labs, où son lien unique n'est pas un goulot.",
+      "explanation": "Le switch L3 route entre ses VLAN via les SVI (interface vlan X) à la vitesse du matériel, c'est l'architecture cœur/accès classique. Le router-on-a-stick reste pertinent pour les petits sites et les labs, où son lien unique n'est pas un goulot.",
       "skillIds": ["net.vlan", "net.routing"]
     },
     {
@@ -78,7 +78,7 @@
       "id": "trk-q6",
       "prompt": "Une discordance de VLAN natif entre les deux extrémités d'un trunk peut faire passer du trafic d'un VLAN à un autre.",
       "answer": true,
-      "explanation": "Vrai : les trames non étiquetées sortent du natif d'un côté et entrent dans le natif de l'autre — s'ils diffèrent, le trafic change de VLAN en traversant le lien. C'est aussi la base d'attaques de VLAN hopping. Le message CDP « NATIVE_VLAN_MISMATCH » signale ce problème.",
+      "explanation": "Vrai : les trames non étiquetées sortent du natif d'un côté et entrent dans le natif de l'autre, s'ils diffèrent, le trafic change de VLAN en traversant le lien. C'est aussi la base d'attaques de VLAN hopping. Le message CDP « NATIVE_VLAN_MISMATCH » signale ce problème.",
       "skillIds": ["net.vlan", "sec.hardening"]
     },
     {
@@ -86,7 +86,7 @@
       "id": "trk-q7",
       "prompt": "Sur un switch de niveau 3, créer les SVI suffit : le routage entre VLAN est actif par défaut.",
       "answer": false,
-      "explanation": "Faux : sans la commande « ip routing », le switch L3 se comporte en simple switch L2 et les SVI ne routent rien. Et chaque SVI ne monte que si son VLAN existe avec au moins un port actif. Deux oublis classiques — et deux questions d'entretien.",
+      "explanation": "Faux : sans la commande « ip routing », le switch L3 se comporte en simple switch L2 et les SVI ne routent rien. Et chaque SVI ne monte que si son VLAN existe avec au moins un port actif. Deux oublis classiques, et deux questions d'entretien.",
       "skillIds": ["net.vlan", "net.routing"]
     },
     {
@@ -100,7 +100,7 @@
         { "id": "d", "text": "Désactiver la négociation (switchport nonegotiate)" }
       ],
       "correct": ["a", "b", "d"],
-      "explanation": "Liste blanche des VLAN, natif dédié, mode trunk explicite avec négociation désactivée : les trois piliers du trunk propre. Laisser DTP décider est exactement l'inverse — un attaquant peut négocier un trunk depuis une prise utilisateur et accéder à tous les VLAN.",
+      "explanation": "Liste blanche des VLAN, natif dédié, mode trunk explicite avec négociation désactivée : les trois piliers du trunk propre. Laisser DTP décider est exactement l'inverse, un attaquant peut négocier un trunk depuis une prise utilisateur et accéder à tous les VLAN.",
       "skillIds": ["net.vlan", "sec.hardening"]
     },
     {

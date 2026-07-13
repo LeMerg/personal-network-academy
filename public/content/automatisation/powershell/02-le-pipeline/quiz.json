@@ -1,6 +1,6 @@
 {
   "id": "auto.ps.pipeline.quiz",
-  "title": "Quiz — Le pipeline",
+  "title": "Quiz, Le pipeline",
   "xp": 50,
   "questions": [
     {
@@ -28,7 +28,7 @@
         { "id": "d", "text": "Select-Object -First 5 | Get-Process" }
       ],
       "correct": ["b"],
-      "explanation": "L'ordre est la logique : on trie D'ABORD par mémoire décroissante, puis on prend les 5 premiers. La version a) prend 5 processus quelconques puis les trie entre eux — piège classique. Et un Format-Table au milieu détruirait les objets.",
+      "explanation": "L'ordre est la logique : on trie D'ABORD par mémoire décroissante, puis on prend les 5 premiers. La version a) prend 5 processus quelconques puis les trie entre eux, piège classique. Et un Format-Table au milieu détruirait les objets.",
       "skillIds": ["auto.powershell"]
     },
     {
@@ -42,7 +42,7 @@
         { "id": "d", "text": "C'est une convention esthétique sans conséquence" }
       ],
       "correct": ["b"],
-      "explanation": "Format-Table/Format-List transforment les objets en instructions d'affichage : après eux, plus de Service ni de Process — impossible de filtrer, trier ou exporter. Règle absolue : tout le travail se fait avant ; Format-* et Export-* terminent la chaîne.",
+      "explanation": "Format-Table/Format-List transforment les objets en instructions d'affichage : après eux, plus de Service ni de Process, impossible de filtrer, trier ou exporter. Règle absolue : tout le travail se fait avant ; Format-* et Export-* terminent la chaîne.",
       "skillIds": ["auto.powershell"]
     },
     {
@@ -56,7 +56,7 @@
         { "id": "d", "text": "-sum" }
       ],
       "correct": ["b"],
-      "explanation": "-like accepte les jokers * et ?. Pour les motifs complexes, -match utilise les expressions régulières. Les opérateurs C-style (==, >) ne fonctionnent pas — pire, > redirige la sortie vers un fichier. Les comparaisons sont insensibles à la casse par défaut.",
+      "explanation": "-like accepte les jokers * et ?. Pour les motifs complexes, -match utilise les expressions régulières. Les opérateurs C-style (==, >) ne fonctionnent pas, pire, > redirige la sortie vers un fichier. Les comparaisons sont insensibles à la casse par défaut.",
       "skillIds": ["auto.powershell"]
     },
     {
@@ -92,7 +92,7 @@
       "id": "psp-q7",
       "prompt": "Dans le pipeline PowerShell, chaque cmdlet reçoit le texte affiché par la précédente, comme sous Linux.",
       "answer": false,
-      "explanation": "Faux : ce sont les OBJETS complets qui circulent, avec toutes leurs propriétés — pas leur représentation affichée. C'est pourquoi on filtre sur $_.Status sans découper de colonnes, et pourquoi Format-Table (qui convertit en instructions d'affichage) casse la chaîne s'il n'est pas dernier.",
+      "explanation": "Faux : ce sont les OBJETS complets qui circulent, avec toutes leurs propriétés, pas leur représentation affichée. C'est pourquoi on filtre sur $_.Status sans découper de colonnes, et pourquoi Format-Table (qui convertit en instructions d'affichage) casse la chaîne s'il n'est pas dernier.",
       "skillIds": ["auto.powershell"]
     },
     {
@@ -100,14 +100,14 @@
       "id": "psp-q8",
       "prompt": "PowerShell comprend nativement les unités 100MB ou 2GB dans les comparaisons.",
       "answer": true,
-      "explanation": "Vrai : 100MB vaut 104 857 600 octets, 2GB se calcule tout seul. { $_.Length -gt 100MB } est lisible et juste — fini les multiplications d'octets à la main. Un petit confort qui rend les scripts autodocumentés.",
+      "explanation": "Vrai : 100MB vaut 104 857 600 octets, 2GB se calcule tout seul. { $_.Length -gt 100MB } est lisible et juste, fini les multiplications d'octets à la main. Un petit confort qui rend les scripts autodocumentés.",
       "skillIds": ["auto.powershell"]
     },
     {
       "type": "open",
       "id": "psp-q9",
       "prompt": "Ta responsable veut un CSV listant les services arrêtés dont le démarrage est automatique (nom, nom affiché), pour audit. Écris la chaîne complète et justifie l'ordre de chaque maillon.",
-      "modelAnswer": "Get-Service | Where-Object { $_.Status -eq 'Stopped' -and $_.StartType -eq 'Automatic' } | Select-Object Name, DisplayName | Export-Csv C:\\Rapports\\services-arretes.csv -NoTypeInformation -Encoding UTF8. Justification de l'ordre : Get-Service fournit la collection d'objets source ; Where-Object filtre au plus tôt (deux conditions combinées par -and) pour ne traiter que les objets pertinents ; Select-Object réduit ensuite aux deux propriétés demandées ; Export-Csv termine la chaîne — comme tout Export-* ou Format-*, il ne doit rien avoir après lui. Les options -NoTypeInformation et -Encoding UTF8 garantissent un fichier propre dans Excel (pas de ligne #TYPE, accents corrects).",
+      "modelAnswer": "Get-Service | Where-Object { $_.Status -eq 'Stopped' -and $_.StartType -eq 'Automatic' } | Select-Object Name, DisplayName | Export-Csv C:\\Rapports\\services-arretes.csv -NoTypeInformation -Encoding UTF8. Justification de l'ordre : Get-Service fournit la collection d'objets source ; Where-Object filtre au plus tôt (deux conditions combinées par -and) pour ne traiter que les objets pertinents ; Select-Object réduit ensuite aux deux propriétés demandées ; Export-Csv termine la chaîne, comme tout Export-* ou Format-*, il ne doit rien avoir après lui. Les options -NoTypeInformation et -Encoding UTF8 garantissent un fichier propre dans Excel (pas de ligne #TYPE, accents corrects).",
       "explanation": "Les attendus : les quatre maillons dans le bon ordre (source → filtre à deux conditions → sélection → export final), l'usage de -and, et les deux options d'Export-Csv avec leur raison. Bonus si l'ordre est justifié (filtrer tôt, exporter en dernier).",
       "skillIds": ["auto.powershell"]
     }

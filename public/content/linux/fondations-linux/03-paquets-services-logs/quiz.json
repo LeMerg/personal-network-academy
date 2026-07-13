@@ -1,6 +1,6 @@
 {
   "id": "linux.f.admin.quiz",
-  "title": "Quiz — Paquets, services et journaux",
+  "title": "Quiz, Paquets, services et journaux",
   "xp": 50,
   "questions": [
     {
@@ -28,7 +28,7 @@
         { "id": "d", "text": "ping nginx" }
       ],
       "correct": ["a"],
-      "explanation": "systemctl status <service> montre si le service est actif, depuis quand, et affiche ses dernières lignes de log — souvent la cause d'une panne y est directement lisible. systemctl est le services.msc de Linux, piloté par systemd.",
+      "explanation": "systemctl status <service> montre si le service est actif, depuis quand, et affiche ses dernières lignes de log, souvent la cause d'une panne y est directement lisible. systemctl est le services.msc de Linux, piloté par systemd.",
       "skillIds": ["linux.services"]
     },
     {
@@ -70,7 +70,7 @@
         { "id": "d", "text": "En branchant un câble console obligatoirement" }
       ],
       "correct": ["b"],
-      "explanation": "SSH (Secure Shell) est intégré à Windows moderne : ssh mergim@192.168.1.50 depuis PowerShell suffit, plus besoin de PuTTY. C'est la porte d'entrée de 99 % des serveurs Linux, souvent dépourvus d'écran — le pont direct entre tes deux mondes.",
+      "explanation": "SSH (Secure Shell) est intégré à Windows moderne : ssh mergim@192.168.1.50 depuis PowerShell suffit, plus besoin de PuTTY. C'est la porte d'entrée de 99 % des serveurs Linux, souvent dépourvus d'écran, le pont direct entre tes deux mondes.",
       "skillIds": ["linux.services"]
     },
     {
@@ -84,7 +84,7 @@
         { "id": "d", "text": "Elle stocke le mot de passe en clair sur le serveur" }
       ],
       "correct": ["b"],
-      "explanation": "La paire de clés (privée gardée sur ton poste, publique déposée sur le serveur) authentifie sans mot de passe : rien à taper, rien à deviner. En production, on désactive l'authentification par mot de passe, ce qui neutralise les milliers de tentatives de force brute quotidiennes — la sécurité rejoint la commodité.",
+      "explanation": "La paire de clés (privée gardée sur ton poste, publique déposée sur le serveur) authentifie sans mot de passe : rien à taper, rien à deviner. En production, on désactive l'authentification par mot de passe, ce qui neutralise les milliers de tentatives de force brute quotidiennes, la sécurité rejoint la commodité.",
       "skillIds": ["linux.services", "sec.hardening"]
     },
     {
@@ -113,7 +113,7 @@
       "type": "open",
       "id": "lxad-q9",
       "prompt": "Sur un Ubuntu neuf, décris les commandes pour installer le serveur web nginx, le rendre actif immédiatement ET au démarrage, puis vérifier qu'il tourne. Justifie chaque étape.",
-      "modelAnswer": "1) sudo apt update : rafraîchir la liste des paquets pour installer une version à jour depuis les dépôts. 2) sudo apt install nginx : installer nginx et toutes ses dépendances automatiquement. 3) sudo systemctl enable --now nginx : le --now démarre le service immédiatement, et enable le programme pour redémarrer automatiquement à chaque boot — un service de production a besoin des deux, sinon il disparaît au prochain redémarrage. 4) sudo systemctl status nginx : vérifier qu'il affiche « active (running) » ; en cas de problème, cette même commande (ou journalctl -u nginx) montrerait la cause. Optionnellement, un navigateur vers l'IP du serveur affiche la page par défaut de nginx pour confirmer de bout en bout. Quatre commandes, et un serveur web opérationnel et persistant.",
+      "modelAnswer": "1) sudo apt update : rafraîchir la liste des paquets pour installer une version à jour depuis les dépôts. 2) sudo apt install nginx : installer nginx et toutes ses dépendances automatiquement. 3) sudo systemctl enable --now nginx : le --now démarre le service immédiatement, et enable le programme pour redémarrer automatiquement à chaque boot, un service de production a besoin des deux, sinon il disparaît au prochain redémarrage. 4) sudo systemctl status nginx : vérifier qu'il affiche « active (running) » ; en cas de problème, cette même commande (ou journalctl -u nginx) montrerait la cause. Optionnellement, un navigateur vers l'IP du serveur affiche la page par défaut de nginx pour confirmer de bout en bout. Quatre commandes, et un serveur web opérationnel et persistant.",
       "explanation": "Les attendus : apt update avant install (dépôts à jour), install qui gère les dépendances, enable --now qui couvre « maintenant » ET « au boot » (avec la justification start vs enable), et la vérification par status (ou journalctl). Bonus : test navigateur.",
       "skillIds": ["linux.services"]
     }

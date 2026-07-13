@@ -1,6 +1,6 @@
 {
   "id": "linux.f.shell.quiz",
-  "title": "Quiz — Découvrir Linux et le shell",
+  "title": "Quiz, Découvrir Linux et le shell",
   "xp": 40,
   "questions": [
     {
@@ -28,7 +28,7 @@
         { "id": "d", "text": "Chaque utilisateur n'a droit qu'à un seul fichier" }
       ],
       "correct": ["b"],
-      "explanation": "Disques (/dev/sda), processus, cartes réseau, flux de données : tout s'expose comme un fichier. Conséquence puissante — les mêmes outils (lire, écrire, rediriger) fonctionnent sur l'ensemble du système. C'est le fil conducteur de la cohérence de Linux.",
+      "explanation": "Disques (/dev/sda), processus, cartes réseau, flux de données : tout s'expose comme un fichier. Conséquence puissante, les mêmes outils (lire, écrire, rediriger) fonctionnent sur l'ensemble du système. C'est le fil conducteur de la cohérence de Linux.",
       "skillIds": ["linux.cli"]
     },
     {
@@ -56,7 +56,7 @@
         { "id": "d", "text": "echo" }
       ],
       "correct": ["b"],
-      "explanation": "less affiche page par page (flèches pour naviguer, q pour quitter) — idéal pour les longs fichiers. cat déverse tout d'un coup et noie le terminal sur un gros fichier. Pour les extrémités : head (début) et tail (fin).",
+      "explanation": "less affiche page par page (flèches pour naviguer, q pour quitter), idéal pour les longs fichiers. cat déverse tout d'un coup et noie le terminal sur un gros fichier. Pour les extrémités : head (début) et tail (fin).",
       "skillIds": ["linux.cli"]
     },
     {
@@ -84,7 +84,7 @@
         { "id": "d", "text": "ls error | tail" }
       ],
       "correct": ["a"],
-      "explanation": "Le tube | envoie le texte d'une commande à la suivante : cat lit le fichier, grep filtre les lignes contenant « error », wc -l les compte. C'est la logique du pipeline — mais ici circulent des LIGNES DE TEXTE, pas des objets comme en PowerShell.",
+      "explanation": "Le tube | envoie le texte d'une commande à la suivante : cat lit le fichier, grep filtre les lignes contenant « error », wc -l les compte. C'est la logique du pipeline, mais ici circulent des LIGNES DE TEXTE, pas des objets comme en PowerShell.",
       "skillIds": ["linux.cli"]
     },
     {
@@ -92,7 +92,7 @@
       "id": "lxsh-q7",
       "prompt": "Sous Linux, « Rapport.txt » et « rapport.txt » désignent le même fichier.",
       "answer": false,
-      "explanation": "Faux : Linux est sensible à la casse — ce sont deux fichiers distincts. C'est le premier mur culturel d'un habitué de Windows (où la casse est ignorée). Le réflexe qui sauve : la touche Tab, qui complète avec la casse exacte.",
+      "explanation": "Faux : Linux est sensible à la casse, ce sont deux fichiers distincts. C'est le premier mur culturel d'un habitué de Windows (où la casse est ignorée). Le réflexe qui sauve : la touche Tab, qui complète avec la casse exacte.",
       "skillIds": ["linux.cli"]
     },
     {
@@ -107,7 +107,7 @@
       "type": "open",
       "id": "lxsh-q9",
       "prompt": "Tu obtiens l'accès SSH à un serveur Linux inconnu qui « rame », sans interface graphique. Décris tes trois ou quatre premières commandes et ce que tu cherches.",
-      "modelAnswer": "1) pwd et ls -la pour me repérer : où suis-je dans l'arborescence, qu'y a-t-il autour (fichiers, y compris cachés). 2) tail -f /var/log/syslog pour voir ce que le système raconte en temps réel pendant que le problème se produit — les messages défilent en direct. 3) grep -i \"error\" /var/log/syslog | tail -20 pour extraire les 20 dernières erreurs et repérer un motif récurrent. En complément, je me servirais de man ou --help si une commande m'est inconnue, et de la touche Tab pour naviguer vite et sans faute de casse. L'objectif de ces premières commandes n'est pas de résoudre, mais de me situer et d'obtenir un point de départ factuel — tout au clavier, sans interface.",
+      "modelAnswer": "1) pwd et ls -la pour me repérer : où suis-je dans l'arborescence, qu'y a-t-il autour (fichiers, y compris cachés). 2) tail -f /var/log/syslog pour voir ce que le système raconte en temps réel pendant que le problème se produit, les messages défilent en direct. 3) grep -i \"error\" /var/log/syslog | tail -20 pour extraire les 20 dernières erreurs et repérer un motif récurrent. En complément, je me servirais de man ou --help si une commande m'est inconnue, et de la touche Tab pour naviguer vite et sans faute de casse. L'objectif de ces premières commandes n'est pas de résoudre, mais de me situer et d'obtenir un point de départ factuel, tout au clavier, sans interface.",
       "explanation": "Les attendus : se repérer (pwd/ls), consulter les journaux en direct (tail -f), filtrer les erreurs (grep + tail), et la mention des outils d'autonomie (man/--help, Tab). L'esprit : diagnostiquer au clavier, en partant des faits.",
       "skillIds": ["linux.cli"]
     }

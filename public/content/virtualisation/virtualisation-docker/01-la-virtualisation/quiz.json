@@ -1,6 +1,6 @@
 {
   "id": "virt.f.hyperviseurs.quiz",
-  "title": "Quiz — Virtualisation et hyperviseurs",
+  "title": "Quiz, Virtualisation et hyperviseurs",
   "xp": 40,
   "questions": [
     {
@@ -28,7 +28,7 @@
         { "id": "d", "text": "Le type 2 est plus performant que le type 1" }
       ],
       "correct": ["a"],
-      "explanation": "Type 1 (bare-metal : ESXi, Hyper-V, Proxmox, KVM) s'installe directement sur le matériel — performances et stabilité maximales, c'est la production. Type 2 (hosted : VirtualBox, Workstation) est une appli sur ton Windows/macOS — idéal pour apprendre, avec la surcharge de l'OS hôte.",
+      "explanation": "Type 1 (bare-metal : ESXi, Hyper-V, Proxmox, KVM) s'installe directement sur le matériel, performances et stabilité maximales, c'est la production. Type 2 (hosted : VirtualBox, Workstation) est une appli sur ton Windows/macOS, idéal pour apprendre, avec la surcharge de l'OS hôte.",
       "skillIds": ["virt.hyperviseurs"]
     },
     {
@@ -78,7 +78,7 @@
       "id": "vih-q6",
       "prompt": "Un snapshot de VM constitue une sauvegarde fiable contre la perte de données.",
       "answer": false,
-      "explanation": "Faux : le snapshot vit sur le même disque physique que la VM. Si ce disque meurt, la VM et son snapshot disparaissent ensemble. C'est un « annuler » temporaire (retour arrière avant une mise à jour risquée), pas une protection — une vraie sauvegarde est ailleurs (autre disque, autre site).",
+      "explanation": "Faux : le snapshot vit sur le même disque physique que la VM. Si ce disque meurt, la VM et son snapshot disparaissent ensemble. C'est un « annuler » temporaire (retour arrière avant une mise à jour risquée), pas une protection, une vraie sauvegarde est ailleurs (autre disque, autre site).",
       "skillIds": ["virt.hyperviseurs"]
     },
     {
@@ -86,15 +86,15 @@
       "id": "vih-q7",
       "prompt": "La consolidation permet de faire tourner plusieurs serveurs virtuels sur une même machine physique, au lieu d'un serveur physique par fonction.",
       "answer": true,
-      "explanation": "Vrai : avant la virtualisation, chaque fonction (mail, web, fichiers) occupait un serveur physique utilisé à 10-15 %. La consolidation les regroupe en VM sur un hôte puissant — économie d'énergie et de matériel, déploiement instantané, résilience. C'est ce qui a déclenché la révolution des datacenters et du cloud.",
+      "explanation": "Vrai : avant la virtualisation, chaque fonction (mail, web, fichiers) occupait un serveur physique utilisé à 10-15 %. La consolidation les regroupe en VM sur un hôte puissant, économie d'énergie et de matériel, déploiement instantané, résilience. C'est ce qui a déclenché la révolution des datacenters et du cloud.",
       "skillIds": ["virt.hyperviseurs"]
     },
     {
       "type": "open",
       "id": "vih-q8",
       "prompt": "Un administrateur doit appliquer une mise à jour risquée sur un serveur virtualisé critique. Explique comment la virtualisation lui offre un filet de sécurité, et rappelle la limite de ce filet.",
-      "modelAnswer": "Avant la mise à jour, il prend un snapshot de la VM : un instantané complet de son état (disque, mémoire, config). Il applique ensuite la mise à jour ; si elle casse quelque chose — une dépendance, un service qui ne démarre plus — il restaure le snapshot en quelques minutes et la VM redevient exactement comme avant, sans nuit blanche de réparation. Il pourra investiguer tranquillement plus tard en environnement de test. La limite : le snapshot n'est PAS une sauvegarde. Il réside sur le même disque physique que la VM ; si ce disque tombe en panne, le snapshot disparaît avec la VM. Pour se protéger d'une vraie perte de données, il faut une sauvegarde stockée ailleurs (autre disque, autre site). Le snapshot protège des erreurs logicielles, pas des pannes matérielles.",
-      "explanation": "Les attendus : le snapshot avant l'opération risquée comme retour arrière rapide, le scénario restauration en cas d'échec, et surtout la limite — snapshot ≠ sauvegarde (même disque physique, vulnérable à une panne matérielle).",
+      "modelAnswer": "Avant la mise à jour, il prend un snapshot de la VM : un instantané complet de son état (disque, mémoire, config). Il applique ensuite la mise à jour ; si elle casse quelque chose, une dépendance, un service qui ne démarre plus, il restaure le snapshot en quelques minutes et la VM redevient exactement comme avant, sans nuit blanche de réparation. Il pourra investiguer tranquillement plus tard en environnement de test. La limite : le snapshot n'est PAS une sauvegarde. Il réside sur le même disque physique que la VM ; si ce disque tombe en panne, le snapshot disparaît avec la VM. Pour se protéger d'une vraie perte de données, il faut une sauvegarde stockée ailleurs (autre disque, autre site). Le snapshot protège des erreurs logicielles, pas des pannes matérielles.",
+      "explanation": "Les attendus : le snapshot avant l'opération risquée comme retour arrière rapide, le scénario restauration en cas d'échec, et surtout la limite, snapshot ≠ sauvegarde (même disque physique, vulnérable à une panne matérielle).",
       "skillIds": ["virt.hyperviseurs"]
     }
   ]

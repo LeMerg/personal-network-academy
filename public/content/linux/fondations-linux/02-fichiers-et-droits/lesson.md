@@ -15,7 +15,7 @@ prerequisites: [linux.f.shell]
 
 ## Introduction
 
-Sur Windows, tu avais des lecteurs (C:, D:) et le modèle de permissions NTFS — riche, mais complexe. Linux prend le parti inverse : **une seule arborescence** partant de la racine `/`, et un modèle de permissions d'une **simplicité géniale** qui tient en neuf caractères. Après la finesse (parfois labyrinthique) de NTFS, tu vas apprécier la clarté du modèle Unix.
+Sur Windows, tu avais des lecteurs (C:, D:) et le modèle de permissions NTFS, riche, mais complexe. Linux prend le parti inverse : **une seule arborescence** partant de la racine `/`, et un modèle de permissions d'une **simplicité géniale** qui tient en neuf caractères. Après la finesse (parfois labyrinthique) de NTFS, tu vas apprécier la clarté du modèle Unix.
 
 Ces permissions sont le cœur de la sécurité Linux, et le sujet qui tombe à tous les entretiens comme à tous les incidents (« permission denied » est le message que tu liras le plus souvent). Comprendre `rwx` et `chmod`, c'est comprendre pourquoi un script refuse de s'exécuter, pourquoi un serveur web ne peut pas lire ses fichiers, ou pourquoi un utilisateur ne peut pas écrire dans son dossier. Indispensable, et heureusement limpide une fois le déclic passé.
 
@@ -31,7 +31,7 @@ Ces permissions sont le cœur de la sécurité Linux, et le sujet qui tombe à t
 
 ### L'arborescence standard (FHS)
 
-Tout part de `/` (la racine). Les dossiers ont des rôles normalisés (*Filesystem Hierarchy Standard*) — les connaître te fait gagner un temps fou :
+Tout part de `/` (la racine). Les dossiers ont des rôles normalisés (*Filesystem Hierarchy Standard*), les connaître te fait gagner un temps fou :
 
 | Dossier | Contenu |
 |---|---|
@@ -68,7 +68,7 @@ Les neuf caractères après le type se lisent en **trois triplets** : ce que peu
 - **x** (execute) : exécuter le fichier / **entrer** dans le dossier
 
 :::attention
-Sur un **dossier**, `x` ne signifie pas « exécuter » mais **« traverser »** : sans `x` sur un dossier, tu ne peux pas y entrer (`cd`) ni accéder à ce qu'il contient, même avec `r`. C'est une subtilité qui déroute — et une cause fréquente de « permission denied » mystérieux.
+Sur un **dossier**, `x` ne signifie pas « exécuter » mais **« traverser »** : sans `x` sur un dossier, tu ne peux pas y entrer (`cd`) ni accéder à ce qu'il contient, même avec `r`. C'est une subtilité qui déroute, et une cause fréquente de « permission denied » mystérieux.
 :::
 
 ### La notation octale
@@ -85,9 +85,9 @@ Chaque permission a une valeur : **r=4, w=2, x=1**. On additionne par triplet, c
 
 Ainsi `-rwxr-xr--` = **754**. Trois combinaisons reviennent partout, à mémoriser :
 
-- **755** (`rwxr-xr-x`) : le propriétaire fait tout, les autres lisent/exécutent — **programmes, scripts, dossiers publics**.
-- **644** (`rw-r--r--`) : le propriétaire lit/écrit, les autres lisent — **fichiers de données classiques**.
-- **600** (`rw-------`) : le propriétaire seul, personne d'autre — **fichiers sensibles** (clés SSH, secrets).
+- **755** (`rwxr-xr-x`) : le propriétaire fait tout, les autres lisent/exécutent, **programmes, scripts, dossiers publics**.
+- **644** (`rw-r--r--`) : le propriétaire lit/écrit, les autres lisent, **fichiers de données classiques**.
+- **600** (`rw-------`) : le propriétaire seul, personne d'autre, **fichiers sensibles** (clés SSH, secrets).
 
 ## Explication détaillée
 
@@ -102,21 +102,21 @@ chmod o-r secret.txt             # retirer la lecture aux autres (o=others)
 chmod -R 755 /var/www            # -R = récursif, tout un dossier
 ```
 
-Les deux notations coexistent : l'**octale** (755) pose un état complet d'un coup — idéale et sans ambiguïté ; la **symbolique** (`+x`, `g-w`) ajuste une permission précise sans toucher au reste. Le cas ultra-classique : `chmod +x mon-script.sh` pour rendre un script exécutable (sinon « permission denied » au lancement).
+Les deux notations coexistent : l'**octale** (755) pose un état complet d'un coup, idéale et sans ambiguïté ; la **symbolique** (`+x`, `g-w`) ajuste une permission précise sans toucher au reste. Le cas ultra-classique : `chmod +x mon-script.sh` pour rendre un script exécutable (sinon « permission denied » au lancement).
 
 ### chown : changer le propriétaire
 
 ```bash
 chown mergim fichier             # nouveau propriétaire
 chown mergim:devs fichier        # propriétaire ET groupe
-chown -R www-data:www-data /var/www  # récursif — cas typique serveur web
+chown -R www-data:www-data /var/www  # récursif, cas typique serveur web
 ```
 
 Le dernier exemple est un incontournable : un serveur web tourne sous l'utilisateur `www-data`, qui doit **posséder** (ou pouvoir lire) les fichiers du site. Un `chown` oublié = le fameux « 403 Forbidden » que tu diagnostiqueras un jour.
 
 ### root, sudo, et la règle d'or
 
-**root** (UID 0) est le super-utilisateur : il ignore *toutes* les permissions, peut tout lire, tout modifier, tout détruire — y compris le système lui-même. D'où la règle absolue de Linux : **on ne travaille jamais en root au quotidien.**
+**root** (UID 0) est le super-utilisateur : il ignore *toutes* les permissions, peut tout lire, tout modifier, tout détruire, y compris le système lui-même. D'où la règle absolue de Linux : **on ne travaille jamais en root au quotidien.**
 
 À la place, on utilise **`sudo`** (*substitute user do*) : exécuter **une seule commande** avec les privilèges root, ponctuellement.
 
@@ -126,17 +126,17 @@ sudo apt update                  # avec sudo : autorisé (demande ton mot de pas
 sudo systemctl restart nginx     # redémarrer un service
 ```
 
-Pourquoi cette discipline ? Parce qu'une faute de frappe en root est irréversible (le tristement célèbre `rm -rf /` efface tout sans confirmation), parce qu'un logiciel malveillant lancé en root a tous les pouvoirs, et parce que `sudo` **journalise** chaque usage (traçabilité). `sudo` te fait *demander* le pouvoir pour une action précise, au lieu de le détenir en permanence — exactement l'esprit du moindre privilège vu en sécurité.
+Pourquoi cette discipline ? Parce qu'une faute de frappe en root est irréversible (le tristement célèbre `rm -rf /` efface tout sans confirmation), parce qu'un logiciel malveillant lancé en root a tous les pouvoirs, et parce que `sudo` **journalise** chaque usage (traçabilité). `sudo` te fait *demander* le pouvoir pour une action précise, au lieu de le détenir en permanence, exactement l'esprit du moindre privilège vu en sécurité.
 
 :::attention
-**`sudo rm -rf` est l'arme la plus dangereuse du système.** `rm` supprime sans corbeille ni confirmation ; `-rf` force et descend récursivement ; en root, rien ne t'arrête. Relis toujours deux fois une commande `rm` avant Entrée — surtout avec des chemins absolus ou des jokers `*`.
+**`sudo rm -rf` est l'arme la plus dangereuse du système.** `rm` supprime sans corbeille ni confirmation ; `-rf` force et descend récursivement ; en root, rien ne t'arrête. Relis toujours deux fois une commande `rm` avant Entrée, surtout avec des chemins absolus ou des jokers `*`.
 :::
 
 ## Exemples réels
 
 ### Le script qui refuse de démarrer
 
-Tu écris `deploiement.sh`, tu tapes `./deploiement.sh` → « permission denied ». Le fichier existe, ton code est bon — mais il n'a pas le bit `x`. `ls -l` le confirme : `-rw-r--r--`. Solution : `chmod +x deploiement.sh`, et il démarre. C'est LE premier « permission denied » de tout apprenti Linux, et sa résolution est un réflexe qui s'installe pour la vie.
+Tu écris `deploiement.sh`, tu tapes `./deploiement.sh` → « permission denied ». Le fichier existe, ton code est bon, mais il n'a pas le bit `x`. `ls -l` le confirme : `-rw-r--r--`. Solution : `chmod +x deploiement.sh`, et il démarre. C'est LE premier « permission denied » de tout apprenti Linux, et sa résolution est un réflexe qui s'installe pour la vie.
 
 ### Le 403 du serveur web
 
@@ -145,7 +145,7 @@ Un site nouvellement déployé renvoie « 403 Forbidden ». Les fichiers sont l�
 ## Erreurs fréquentes
 
 :::erreur
-**Oublier le bit `x` sur un script.** Un script sans permission d'exécution donne « permission denied » même s'il est parfait. `chmod +x script.sh` — le réflexe fondateur.
+**Oublier le bit `x` sur un script.** Un script sans permission d'exécution donne « permission denied » même s'il est parfait. `chmod +x script.sh`, le réflexe fondateur.
 :::
 
 :::erreur
@@ -163,7 +163,7 @@ Un site nouvellement déployé renvoie « 403 Forbidden ». Les fichiers sont l�
 ## Résumé
 
 :::resume
-- Arborescence **unique** depuis `/` (FHS) : **`/etc`** (config), **`/var/log`** (journaux), `/home`, `/tmp`, `/dev` — les deux premiers concentrent l'administration.
+- Arborescence **unique** depuis `/` (FHS) : **`/etc`** (config), **`/var/log`** (journaux), `/home`, `/tmp`, `/dev`, les deux premiers concentrent l'administration.
 - Permissions en 3 triplets **propriétaire / groupe / autres**, chacun avec **r(4) w(2) x(1)** ; sur un dossier, `x` = **traverser**.
 - Octal usuel : **755** (programmes/dossiers), **644** (données), **600** (fichiers sensibles).
 - **`chmod`** (octal absolu ou symbolique `+x`, `g-w`), **`chown user:groupe`** (`-R` pour récursif) ; `chown www-data` pour le web.
@@ -172,4 +172,4 @@ Un site nouvellement déployé renvoie « 403 Forbidden ». Les fichiers sont l�
 
 ## Validation
 
-Tu es prêt pour l'administration si tu peux : traduire `rwxr-xr--` en octal (754) et l'inverse, expliquer pourquoi un dossier sans `x` est inaccessible, et corriger un « permission denied » de script en une commande. La dernière leçon te donne les gestes du quotidien : installer des logiciels, gérer les services, lire les journaux — avant de monter ton propre serveur au lab.
+Tu es prêt pour l'administration si tu peux : traduire `rwxr-xr--` en octal (754) et l'inverse, expliquer pourquoi un dossier sans `x` est inaccessible, et corriger un « permission denied » de script en une commande. La dernière leçon te donne les gestes du quotidien : installer des logiciels, gérer les services, lire les journaux, avant de monter ton propre serveur au lab.

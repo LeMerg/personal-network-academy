@@ -69,10 +69,10 @@ export function ReviewPage() {
       <div className="fade-up">
         <PageHeader
           title="Révisions espacées"
-          subtitle="Les questions ratées en quiz reviennent ici à intervalles croissants — la méthode la plus efficace pour retenir sur le long terme."
+          subtitle="Les questions ratées en quiz reviennent ici à intervalles croissants, la méthode la plus efficace pour retenir sur le long terme."
         />
         <EmptyState
-          title={sessionDone > 0 ? `Session terminée — ${sessionDone} carte${sessionDone > 1 ? "s" : ""} révisée${sessionDone > 1 ? "s" : ""} !` : "Rien à réviser"}
+          title={sessionDone > 0 ? `Session terminée, ${sessionDone} carte${sessionDone > 1 ? "s" : ""} révisée${sessionDone > 1 ? "s" : ""} !` : "Rien à réviser"}
           message={
             sessionDone > 0
               ? "Reviens demain : les cartes reviendront au bon moment, juste avant que tu ne les oublies."

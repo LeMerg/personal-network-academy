@@ -1,6 +1,6 @@
 {
   "id": "auto.ps.scripts.quiz",
-  "title": "Quiz — Scripts et AD",
+  "title": "Quiz, Scripts et AD",
   "xp": 50,
   "questions": [
     {
@@ -42,7 +42,7 @@
         { "id": "d", "text": "À choisir le contrôleur de domaine" }
       ],
       "correct": ["b"],
-      "explanation": "-Path reçoit le distinguished name de l'OU cible (« OU=Utilisateurs,OU=Delacroix,DC=ad,DC=delacroix,DC=fr ») : le compte naît directement au bon endroit — donc sous les bonnes GPO et délégations. Sans lui, le compte atterrit dans le conteneur Users par défaut, hors de ta structure.",
+      "explanation": "-Path reçoit le distinguished name de l'OU cible (« OU=Utilisateurs,OU=Delacroix,DC=ad,DC=delacroix,DC=fr ») : le compte naît directement au bon endroit, donc sous les bonnes GPO et délégations. Sans lui, le compte atterrit dans le conteneur Users par défaut, hors de ta structure.",
       "skillIds": ["auto.powershell", "win.ad"]
     },
     {
@@ -56,7 +56,7 @@
         { "id": "d", "text": "Bypass, en permanence et pour tous les utilisateurs" }
       ],
       "correct": ["b"],
-      "explanation": "RemoteSigned est l'équilibre courant (Set-ExecutionPolicy RemoteSigned -Scope CurrentUser). Et le point conceptuel : ce n'est PAS une frontière de sécurité — elle protège des doubles-clics accidentels, pas d'un attaquant. La vraie sécurité, c'est de lire les scripts avant de les lancer.",
+      "explanation": "RemoteSigned est l'équilibre courant (Set-ExecutionPolicy RemoteSigned -Scope CurrentUser). Et le point conceptuel : ce n'est PAS une frontière de sécurité, elle protège des doubles-clics accidentels, pas d'un attaquant. La vraie sécurité, c'est de lire les scripts avant de les lancer.",
       "skillIds": ["auto.powershell"]
     },
     {
@@ -70,7 +70,7 @@
         { "id": "d", "text": "$p.Nom.ToUpper()" }
       ],
       "correct": ["a"],
-      "explanation": "Substring(0,1) prend la première lettre du prénom, on concatène avec un point et le nom, et ToLower() met le tout en minuscules : « j.perrin ». Les objets PowerShell exposent les méthodes .NET des chaînes — c'est ce qui rend les conventions de nommage scriptables.",
+      "explanation": "Substring(0,1) prend la première lettre du prénom, on concatène avec un point et le nom, et ToLower() met le tout en minuscules : « j.perrin ». Les objets PowerShell exposent les méthodes .NET des chaînes, c'est ce qui rend les conventions de nommage scriptables.",
       "skillIds": ["auto.powershell"]
     },
     {
@@ -84,7 +84,7 @@
         { "id": "d", "text": "Get-Command -Remote" }
       ],
       "correct": ["a"],
-      "explanation": "Invoke-Command (via WinRM) exécute ton scriptblock sur une ou plusieurs machines distantes — et -ComputerName accepte une liste : le même rapport sur 50 serveurs en une commande. C'est la cmdlet qui concrétise « gérer cinquante serveurs au prix d'un ».",
+      "explanation": "Invoke-Command (via WinRM) exécute ton scriptblock sur une ou plusieurs machines distantes, et -ComputerName accepte une liste : le même rapport sur 50 serveurs en une commande. C'est la cmdlet qui concrétise « gérer cinquante serveurs au prix d'un ».",
       "skillIds": ["auto.powershell"]
     },
     {
@@ -100,14 +100,14 @@
       "id": "pss-q8",
       "prompt": "Get-ADUser exige un filtre (ou une identité) : on ne peut pas l'appeler sans rien.",
       "answer": true,
-      "explanation": "Vrai : Get-ADUser demande -Filter (ex. -Filter * pour tout, ou \"Surname -eq 'Martin'\"), ou directement une identité (a.martin). C'est un garde-fou : interroger un annuaire de dizaines de milliers d'objets sans filtre serait coûteux — l'obligation te force à préciser ta question.",
+      "explanation": "Vrai : Get-ADUser demande -Filter (ex. -Filter * pour tout, ou \"Surname -eq 'Martin'\"), ou directement une identité (a.martin). C'est un garde-fou : interroger un annuaire de dizaines de milliers d'objets sans filtre serait coûteux, l'obligation te force à préciser ta question.",
       "skillIds": ["auto.powershell", "win.ad"]
     },
     {
       "type": "open",
       "id": "pss-q9",
       "prompt": "Les RH t'envoient embauches.csv (Prenom;Nom;Service). Décris la démarche complète de ton script de création de comptes, de l'import jusqu'aux tests, en citant les cmdlets et les précautions.",
-      "modelAnswer": "1) Import : $embauches = Import-Csv embauches.csv -Delimiter \";\" (point-virgule, fichier Excel français) — je vérifie la première ligne ($embauches[0]) pour valider les propriétés. 2) Boucle foreach ($p in $embauches) : je construis le SamAccountName selon la convention (($p.Prenom.Substring(0,1)+\".\"+$p.Nom).ToLower()), puis New-ADUser avec -GivenName, -Surname, -SamAccountName, -UserPrincipalName, -Path vers l'OU Utilisateurs, un mot de passe en SecureString (jamais en clair), -Enabled $true et -ChangePasswordAtLogon $true. 3) J'ajoute chaque compte à son groupe métier : Add-ADGroupMember -Identity \"GG_$($p.Service)\" -Members $sam — par AGDLP, droits et lecteurs réseau suivront automatiquement. 4) Test : première exécution complète avec -WhatIf sur les cmdlets de création, lecture de chaque ligne annoncée, puis exécution réelle. 5) Vérification : Get-ADUser sur un échantillon, et connexion de test d'un compte créé.",
+      "modelAnswer": "1) Import : $embauches = Import-Csv embauches.csv -Delimiter \";\" (point-virgule, fichier Excel français), je vérifie la première ligne ($embauches[0]) pour valider les propriétés. 2) Boucle foreach ($p in $embauches) : je construis le SamAccountName selon la convention (($p.Prenom.Substring(0,1)+\".\"+$p.Nom).ToLower()), puis New-ADUser avec -GivenName, -Surname, -SamAccountName, -UserPrincipalName, -Path vers l'OU Utilisateurs, un mot de passe en SecureString (jamais en clair), -Enabled $true et -ChangePasswordAtLogon $true. 3) J'ajoute chaque compte à son groupe métier : Add-ADGroupMember -Identity \"GG_$($p.Service)\" -Members $sam, par AGDLP, droits et lecteurs réseau suivront automatiquement. 4) Test : première exécution complète avec -WhatIf sur les cmdlets de création, lecture de chaque ligne annoncée, puis exécution réelle. 5) Vérification : Get-ADUser sur un échantillon, et connexion de test d'un compte créé.",
       "explanation": "Les attendus : Import-Csv avec le bon délimiteur et une vérification préalable, la boucle foreach avec convention de nommage, New-ADUser complet (Path, SecureString, ChangePasswordAtLogon), Add-ADGroupMember vers GG_ (le lien AGDLP), et surtout le passage -WhatIf avant l'exécution réelle plus une vérification finale.",
       "skillIds": ["auto.powershell", "win.ad"]
     }

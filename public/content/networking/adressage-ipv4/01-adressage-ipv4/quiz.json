@@ -1,6 +1,6 @@
 {
   "id": "net.adr.ipv4.quiz",
-  "title": "Quiz — L'adressage IPv4",
+  "title": "Quiz, L'adressage IPv4",
   "xp": 40,
   "questions": [
     {
@@ -28,7 +28,7 @@
         { "id": "d", "text": "224" }
       ],
       "correct": ["c"],
-      "explanation": "On additionne les poids des bits à 1 : 128 + 64 = 192. Les poids d'un octet sont 128, 64, 32, 16, 8, 4, 2, 1 — à connaître par cœur, tout le subnetting en dépend.",
+      "explanation": "On additionne les poids des bits à 1 : 128 + 64 = 192. Les poids d'un octet sont 128, 64, 32, 16, 8, 4, 2, 1, à connaître par cœur, tout le subnetting en dépend.",
       "skillIds": ["net.ipv4"]
     },
     {
@@ -108,7 +108,7 @@
       "type": "open",
       "id": "ipv4-q9",
       "prompt": "Un collègue debutant te demande : « pourquoi mon PC a une adresse en 192.168 alors que le site whatismyip.com m'affiche une adresse complètement différente ? » Explique-lui en quelques phrases.",
-      "modelAnswer": "Ton PC a une adresse privée (192.168.x.x, réservée aux réseaux locaux par la RFC 1918), qui n'est pas valable sur Internet. Quand tu navigues, ta box remplace cette adresse privée par son adresse publique — c'est le NAT — et redistribue les réponses aux bons appareils de la maison. Le site web ne voit donc que l'adresse publique de la box, partagée par tous les appareils du foyer. C'est ce qui permet à des milliards d'appareils de coexister avec seulement 4,3 milliards d'adresses IPv4.",
+      "modelAnswer": "Ton PC a une adresse privée (192.168.x.x, réservée aux réseaux locaux par la RFC 1918), qui n'est pas valable sur Internet. Quand tu navigues, ta box remplace cette adresse privée par son adresse publique, c'est le NAT, et redistribue les réponses aux bons appareils de la maison. Le site web ne voit donc que l'adresse publique de la box, partagée par tous les appareils du foyer. C'est ce qui permet à des milliards d'appareils de coexister avec seulement 4,3 milliards d'adresses IPv4.",
       "explanation": "Les points attendus : (1) 192.168 = plage privée non routée sur Internet, (2) le NAT traduit privé → public à la sortie, (3) l'adresse publique est celle de la box, partagée par tout le réseau local.",
       "skillIds": ["net.ipv4"]
     }

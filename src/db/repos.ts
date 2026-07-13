@@ -12,7 +12,7 @@ export async function awardXp(
 ): Promise<void> {
   if (amount <= 0) return;
   await db.xpEvents.add({ id: uid(), date: Date.now(), amount, source, refId, label });
-  toast(`+${amount} XP — ${label}`, "xp");
+  toast(`+${amount} XP, ${label}`, "xp");
 }
 
 export async function ensureLessonStarted(lessonId: string): Promise<void> {

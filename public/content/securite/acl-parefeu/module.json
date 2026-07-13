@@ -1,7 +1,7 @@
 {
   "id": "sec.filtrage",
   "title": "ACL & pare-feu",
-  "description": "Segmenter ne suffit pas : il faut filtrer. Les ACL Cisco, le pare-feu stateful et la méthode pour écrire une politique de filtrage digne de ce nom — puis verrouiller enfin le bâtiment 2.",
+  "description": "Segmenter ne suffit pas : il faut filtrer. Les ACL Cisco, le pare-feu stateful et la méthode pour écrire une politique de filtrage digne de ce nom, puis verrouiller enfin le bâtiment 2.",
   "order": 1,
   "prerequisites": ["net.commutation"]
 }

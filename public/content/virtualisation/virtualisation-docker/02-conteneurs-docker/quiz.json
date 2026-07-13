@@ -1,6 +1,6 @@
 {
   "id": "virt.f.docker.quiz",
-  "title": "Quiz — Les conteneurs et Docker",
+  "title": "Quiz, Les conteneurs et Docker",
   "xp": 50,
   "questions": [
     {
@@ -56,7 +56,7 @@
         { "id": "d", "text": "docker run" }
       ],
       "correct": ["a"],
-      "explanation": "docker logs <id> affiche ce que le conteneur écrit — c'est le journalctl des conteneurs, le premier réflexe de diagnostic (souvent la cause de l'échec y est écrite). docker exec -it <id> bash ouvre ensuite un shell DANS le conteneur pour explorer avec tes compétences Linux.",
+      "explanation": "docker logs <id> affiche ce que le conteneur écrit, c'est le journalctl des conteneurs, le premier réflexe de diagnostic (souvent la cause de l'échec y est écrite). docker exec -it <id> bash ouvre ensuite un shell DANS le conteneur pour explorer avec tes compétences Linux.",
       "skillIds": ["virt.docker"]
     },
     {
@@ -70,7 +70,7 @@
         { "id": "d", "text": "Le pare-feu intégré de Docker" }
       ],
       "correct": ["b"],
-      "explanation": "Le Docker Hub est le catalogue public d'images : des dizaines de milliers d'applications prêtes. docker run mysql télécharge et lance une base sans installation. Règle de sécurité : privilégier les images officielles ou vérifiées — une image inconnue peut cacher un malware.",
+      "explanation": "Le Docker Hub est le catalogue public d'images : des dizaines de milliers d'applications prêtes. docker run mysql télécharge et lance une base sans installation. Règle de sécurité : privilégier les images officielles ou vérifiées, une image inconnue peut cacher un malware.",
       "skillIds": ["virt.docker"]
     },
     {
@@ -100,15 +100,15 @@
       "id": "vdk-q8",
       "prompt": "Docker aide à résoudre le problème du « ça marche sur ma machine ».",
       "answer": true,
-      "explanation": "Vrai — c'est sa raison d'être n°1. Une image contient l'application ET tout son environnement figés ensemble : elle tourne à l'identique sur le portable du développeur, le serveur de test, la production et le cloud. On livre la machine avec l'appli, donc « ça marche sur ma machine » devient « ça marche, point ».",
+      "explanation": "Vrai, c'est sa raison d'être n°1. Une image contient l'application ET tout son environnement figés ensemble : elle tourne à l'identique sur le portable du développeur, le serveur de test, la production et le cloud. On livre la machine avec l'appli, donc « ça marche sur ma machine » devient « ça marche, point ».",
       "skillIds": ["virt.docker"]
     },
     {
       "type": "open",
       "id": "vdk-q9",
       "prompt": "Un développeur veut une base MySQL de test, l'utiliser une heure, puis n'en garder aucune trace sur son système. Explique pourquoi Docker est idéal ici, avec les commandes et le raisonnement sur les données.",
-      "modelAnswer": "Docker évite d'installer et de configurer MySQL sur le système (une heure de travail et un encombrement permanent). Il lance une base isolée en une commande : docker run -d -e MYSQL_ROOT_PASSWORD=test -p 3306:3306 mysql — l'image officielle est téléchargée du Docker Hub, le conteneur démarre en quelques secondes, le -p 3306:3306 le rend joignable. Point clé sur les données : comme c'est une base de TEST jetable, on ne monte volontairement PAS de volume — ainsi tout ce que contient la base est éphémère. À la fin, docker stop puis docker rm suppriment le conteneur, et il ne reste aucune trace sur le système (on peut même retirer l'image avec docker rmi mysql). Le raisonnement inverse s'appliquerait pour une base de PRODUCTION : là, il faudrait un volume (-v) pour que les données survivent à la suppression du conteneur. Ici, l'absence de volume est un choix : on veut justement que tout disparaisse.",
-      "explanation": "Les attendus : docker run avec l'image officielle et -p, le gain (pas d'installation ni de pollution système), et surtout le raisonnement sur les données — pas de volume car base jetable (le contraire d'une base de prod qui en exigerait un), puis docker rm pour ne rien laisser.",
+      "modelAnswer": "Docker évite d'installer et de configurer MySQL sur le système (une heure de travail et un encombrement permanent). Il lance une base isolée en une commande : docker run -d -e MYSQL_ROOT_PASSWORD=test -p 3306:3306 mysql, l'image officielle est téléchargée du Docker Hub, le conteneur démarre en quelques secondes, le -p 3306:3306 le rend joignable. Point clé sur les données : comme c'est une base de TEST jetable, on ne monte volontairement PAS de volume, ainsi tout ce que contient la base est éphémère. À la fin, docker stop puis docker rm suppriment le conteneur, et il ne reste aucune trace sur le système (on peut même retirer l'image avec docker rmi mysql). Le raisonnement inverse s'appliquerait pour une base de PRODUCTION : là, il faudrait un volume (-v) pour que les données survivent à la suppression du conteneur. Ici, l'absence de volume est un choix : on veut justement que tout disparaisse.",
+      "explanation": "Les attendus : docker run avec l'image officielle et -p, le gain (pas d'installation ni de pollution système), et surtout le raisonnement sur les données, pas de volume car base jetable (le contraire d'une base de prod qui en exigerait un), puis docker rm pour ne rien laisser.",
       "skillIds": ["virt.docker"]
     }
   ]

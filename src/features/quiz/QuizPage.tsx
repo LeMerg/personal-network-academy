@@ -158,13 +158,13 @@ export function QuizPage() {
               : scorePct >= 80
                 ? "Très solide."
                 : scorePct >= 50
-                  ? "Bonne base — revois les corrections ci-dessous."
+                  ? "Bonne base, revois les corrections ci-dessous."
                   : "C'est en forgeant… Relis la leçon et retente."}
           </h1>
           <p className="mt-1 text-sm text-zinc-400">
             {xpGained && xpGained > 0
               ? `+${xpGained} XP gagnés (amélioration de ton meilleur score).`
-              : "Pas de nouvel XP — améliore ton meilleur score pour en gagner."}
+              : "Pas de nouvel XP, améliore ton meilleur score pour en gagner."}
             {wrong.length > 0 && ` ${wrong.length} question${wrong.length > 1 ? "s" : ""} ajoutée${wrong.length > 1 ? "s" : ""} aux révisions.`}
           </p>
           <div className="mt-6 flex justify-center gap-3">
@@ -230,7 +230,7 @@ export function QuizPage() {
             : question.type === "truefalse"
               ? "Vrai ou faux"
               : isMulti
-                ? "Choix multiples — plusieurs réponses"
+                ? "Choix multiples, plusieurs réponses"
                 : "Choix unique"}
         </div>
         <h1 className="text-lg font-semibold text-zinc-100">{question.prompt}</h1>

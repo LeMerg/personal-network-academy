@@ -4,7 +4,7 @@ title: Diagnostiquer DHCP & DNS
 order: 3
 xp: 60
 estimatedMinutes: 30
-summary: Les commandes et la méthode pour isoler une panne d'adressage ou de résolution — ipconfig, nslookup, dig, et un arbre de décision.
+summary: Les commandes et la méthode pour isoler une panne d'adressage ou de résolution, ipconfig, nslookup, dig, et un arbre de décision.
 skills:
   - id: net.dhcp
     weight: 0.5
@@ -15,7 +15,7 @@ prerequisites: [net.srv.dns]
 
 ## Introduction
 
-« Ça marche pas. » Cette phrase, tu l'entendras des milliers de fois. Derrière elle se cache souvent DHCP (pas d'adresse) ou DNS (pas de résolution) — les deux services invisibles dont tout dépend. La différence entre un débutant et un pro, ce n'est pas de connaître ces services : c'est de savoir, en trois commandes, **où** exactement la chaîne se rompt.
+« Ça marche pas. » Cette phrase, tu l'entendras des milliers de fois. Derrière elle se cache souvent DHCP (pas d'adresse) ou DNS (pas de résolution), les deux services invisibles dont tout dépend. La différence entre un débutant et un pro, ce n'est pas de connaître ces services : c'est de savoir, en trois commandes, **où** exactement la chaîne se rompt.
 
 Cette leçon est ta boîte à outils de diagnostic. Pas de nouvelle théorie : de la méthode, les bonnes commandes, et un arbre de décision que tu appliqueras jusqu'à ce qu'il devienne un réflexe.
 
@@ -49,7 +49,7 @@ Ce que révèle `ipconfig /all`, et ce que ça signifie :
 | Symptôme observé | Interprétation immédiate |
 |---|---|
 | Adresse en `169.254.x.x` | APIPA → aucune réponse DHCP (relais ? serveur ? étendue pleine ?) |
-| Pas de passerelle par défaut | Restera confiné au réseau local — pas d'inter-VLAN, pas d'Internet |
+| Pas de passerelle par défaut | Restera confiné au réseau local, pas d'inter-VLAN, pas d'Internet |
 | DNS = une IP publique inattendue | Mauvais serveur distribué (rogue DHCP ?) → résolution interne cassée |
 | Adresse correcte mais dans le mauvais sous-réseau | Port dans le mauvais VLAN (le DHCP répond dans le VLAN du port) |
 | Bail obtenu il y a 3 s, serveur DHCP = IP inconnue | Serveur DHCP pirate |
@@ -66,9 +66,9 @@ Nom :    www.delacroix.fr
 Address: 203.0.113.10
 ```
 
-Deux blocs à distinguer absolument. Le **serveur** en haut, c'est **qui** tu interroges (le DNS que tu utilises) — s'il est faux, tout le reste est suspect. Le bloc du bas, c'est **la réponse**. « Ne faisant pas autorité » signifie simplement « ça vient du cache du résolveur », ce qui est normal. Une erreur `NXDOMAIN` = le nom n'existe pas ; un `timeout` = le serveur DNS lui-même est injoignable (deux causes très différentes).
+Deux blocs à distinguer absolument. Le **serveur** en haut, c'est **qui** tu interroges (le DNS que tu utilises), s'il est faux, tout le reste est suspect. Le bloc du bas, c'est **la réponse**. « Ne faisant pas autorité » signifie simplement « ça vient du cache du résolveur », ce qui est normal. Une erreur `NXDOMAIN` = le nom n'existe pas ; un `timeout` = le serveur DNS lui-même est injoignable (deux causes très différentes).
 
-Astuce puissante : `nslookup www.delacroix.fr 8.8.8.8` force la question vers un serveur précis. Si ça résout via 8.8.8.8 mais pas via ton DNS interne, tu viens d'incriminer ton DNS interne — pas le nom, pas Internet.
+Astuce puissante : `nslookup www.delacroix.fr 8.8.8.8` force la question vers un serveur précis. Si ça résout via 8.8.8.8 mais pas via ton DNS interne, tu viens d'incriminer ton DNS interne, pas le nom, pas Internet.
 
 ## Explication détaillée
 
@@ -93,10 +93,10 @@ Chaque embranchement est un test binaire qui **élimine** la moitié des causes.
 
 ### Les gestes qui réparent (ou confirment)
 
-- **`ipconfig /release` + `/renew`** : force un nouveau DORA. Si la machine récupère une bonne adresse, le DHCP fonctionne — le problème était transitoire ou côté client. Si elle retombe en 169.254, le problème est en amont (relais/serveur/étendue).
+- **`ipconfig /release` + `/renew`** : force un nouveau DORA. Si la machine récupère une bonne adresse, le DHCP fonctionne, le problème était transitoire ou côté client. Si elle retombe en 169.254, le problème est en amont (relais/serveur/étendue).
 - **`ipconfig /flushdns`** : vide le cache DNS local. Indispensable après un changement d'enregistrement, ou quand une machine « garde » une vieille IP alors que les autres ont la nouvelle.
 - **Changer de serveur DNS de test** (`nslookup nom 1.1.1.1`) : isole « mon DNS » de « le nom ».
-- **`tracert nom`** : montre où le chemin s'arrête — utile quand le ping échoue et qu'on ne sait pas à quel saut.
+- **`tracert nom`** : montre où le chemin s'arrête, utile quand le ping échoue et qu'on ne sait pas à quel saut.
 
 ### Le piège du cache à tous les étages
 
@@ -106,11 +106,11 @@ Une résolution peut être servie par : le cache du navigateur, le cache DNS du 
 
 ### Le split-brain du DNS
 
-« Le site marche depuis chez moi mais pas au bureau. » Test au bureau : `nslookup intranet.delacroix.fr` → répond une IP publique qui ne fonctionne pas ; `nslookup intranet.delacroix.fr 10.20.2.30` (le DNS interne) → répond l'IP privée correcte. Diagnostic : les postes reçoivent par DHCP un DNS **public** au lieu du DNS interne — split DNS cassé. Correction dans l'étendue DHCP (option 6, serveurs DNS), et tout rentre dans l'ordre. Sans la commande `nslookup <nom> <serveur>`, ce diagnostic est presque impossible.
+« Le site marche depuis chez moi mais pas au bureau. » Test au bureau : `nslookup intranet.delacroix.fr` → répond une IP publique qui ne fonctionne pas ; `nslookup intranet.delacroix.fr 10.20.2.30` (le DNS interne) → répond l'IP privée correcte. Diagnostic : les postes reçoivent par DHCP un DNS **public** au lieu du DNS interne, split DNS cassé. Correction dans l'étendue DHCP (option 6, serveurs DNS), et tout rentre dans l'ordre. Sans la commande `nslookup <nom> <serveur>`, ce diagnostic est presque impossible.
 
 ### Le poste qui garde l'ancienne adresse
 
-Après une migration, un seul poste continue de joindre l'ancien serveur. Les autres non. `ipconfig /displaydns` révèle une entrée en cache avec un long TTL restant. `ipconfig /flushdns`, et le poste se réaligne. Le DNS n'était pas en cause — le cache local, si. Savoir regarder *le bon étage* du cache, c'est gagner une heure.
+Après une migration, un seul poste continue de joindre l'ancien serveur. Les autres non. `ipconfig /displaydns` révèle une entrée en cache avec un long TTL restant. `ipconfig /flushdns`, et le poste se réaligne. Le DNS n'était pas en cause, le cache local, si. Savoir regarder *le bon étage* du cache, c'est gagner une heure.
 
 ## Erreurs fréquentes
 
@@ -129,11 +129,11 @@ Après une migration, un seul poste continue de joindre l'ancien serveur. Les au
 ## Résumé
 
 :::resume
-- `ipconfig /all` (ou `ip addr`) d'abord : adresse, masque, passerelle, **DNS**, serveur DHCP et bail — l'histoire en trois lignes.
+- `ipconfig /all` (ou `ip addr`) d'abord : adresse, masque, passerelle, **DNS**, serveur DHCP et bail, l'histoire en trois lignes.
 - **169.254** = pas de DHCP ; pas de passerelle = confiné en local ; mauvais DNS = résolution interne cassée.
 - `nslookup nom [serveur]` : distinguer **qui** répond (1ʳᵉ ligne) de **la réponse** ; forcer un serveur (`nom 8.8.8.8`) isole « mon DNS » de « le nom ».
 - Arbre de décision : adresse → passerelle → 8.8.8.8 → résolution d'un nom → application. Chaque test binaire élimine la moitié des causes.
-- Gestes : `/release`+`/renew` (DHCP), `/flushdns` (cache), changer de DNS de test, `tracert` — et méfiance des caches à tous les étages.
+- Gestes : `/release`+`/renew` (DHCP), `/flushdns` (cache), changer de DNS de test, `tracert`, et méfiance des caches à tous les étages.
 :::
 
 ## Validation

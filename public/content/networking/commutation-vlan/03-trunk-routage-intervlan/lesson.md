@@ -4,7 +4,7 @@ title: Trunks 802.1Q et routage inter-VLAN
 order: 3
 xp: 70
 estimatedMinutes: 40
-summary: Transporter plusieurs VLAN sur un seul câble avec 802.1Q, puis les faire communiquer — router-on-a-stick et SVI.
+summary: Transporter plusieurs VLAN sur un seul câble avec 802.1Q, puis les faire communiquer, router-on-a-stick et SVI.
 skills:
   - id: net.vlan
     weight: 0.75
@@ -45,7 +45,7 @@ Les 12 bits du VLAN ID expliquent la limite de 4094 VLAN. À l'arrivée, le swit
 
 Sur un trunk 802.1Q, **un** VLAN circule sans étiquette : le **VLAN natif** (VLAN 1 par défaut). Héritage historique, mais source de deux problèmes réels :
 
-- **Discordance** : si un côté du trunk déclare natif = 1 et l'autre natif = 99, les trames non étiquetées changent de VLAN en traversant le lien — fuite de trafic entre VLAN, pannes incompréhensibles.
+- **Discordance** : si un côté du trunk déclare natif = 1 et l'autre natif = 99, les trames non étiquetées changent de VLAN en traversant le lien, fuite de trafic entre VLAN, pannes incompréhensibles.
 - **Sécurité** : des attaques de *VLAN hopping* exploitent le natif pour injecter du trafic dans un autre VLAN.
 
 Bonne pratique professionnelle : un VLAN natif **dédié et inutilisé** (ex. 998), identique aux deux bouts, et aucune machine dedans.
@@ -76,11 +76,11 @@ Switch(config-if)# switchport nonegotiate
 
 Trois réflexes de pro dans ces cinq lignes :
 
-- `mode trunk` **explicite** + `nonegotiate` : on n'attend pas que DTP (le protocole de négociation automatique Cisco) devine — la négociation automatique est aussi un vecteur d'attaque.
+- `mode trunk` **explicite** + `nonegotiate` : on n'attend pas que DTP (le protocole de négociation automatique Cisco) devine, la négociation automatique est aussi un vecteur d'attaque.
 - `native vlan 998` : natif dédié, identique des deux côtés.
 - `allowed vlan` : **liste blanche**. Un trunk qui transporte « tout » par défaut trimballe aussi les VLAN qui n'ont rien à faire là.
 
-Vérification : `show interfaces trunk` — mode, natif, VLAN autorisés, tout y est.
+Vérification : `show interfaces trunk`, mode, natif, VLAN autorisés, tout y est.
 
 ### Router-on-a-stick : la passerelle en tranches
 
@@ -97,7 +97,7 @@ Router(config-subif)# encapsulation dot1Q 22
 Router(config-subif)# ip address 10.20.1.129 255.255.255.192
 ```
 
-`encapsulation dot1Q 20` signifie : « les trames étiquetées VLAN 20 appartiennent à cette sous-interface ». Le paquet du VLAN 20 vers le VLAN 22 monte au routeur par la branche .20, est routé, et redescend étiqueté 22 — sur le même câble physique.
+`encapsulation dot1Q 20` signifie : « les trames étiquetées VLAN 20 appartiennent à cette sous-interface ». Le paquet du VLAN 20 vers le VLAN 22 monte au routeur par la branche .20, est routé, et redescend étiqueté 22, sur le même câble physique.
 
 ### SVI : quand le switch devient routeur
 
@@ -113,17 +113,17 @@ Switch(config-if)# ip address 10.20.1.129 255.255.255.192
 Switch(config-if)# no shutdown
 ```
 
-Ces **SVI** (*Switched Virtual Interfaces*) routent à la vitesse du matériel — c'est l'architecture de la quasi-totalité des réseaux d'entreprise : SVI sur le switch cœur, trunks vers les switches d'accès.
+Ces **SVI** (*Switched Virtual Interfaces*) routent à la vitesse du matériel, c'est l'architecture de la quasi-totalité des réseaux d'entreprise : SVI sur le switch cœur, trunks vers les switches d'accès.
 
 :::attention
-Une SVI ne monte que si le VLAN existe et qu'au moins un port actif y appartient — et sans `ip routing`, le switch L3 ne route rien du tout. Ce sont les deux oublis classiques du débutant (et des questions d'entretien).
+Une SVI ne monte que si le VLAN existe et qu'au moins un port actif y appartient, et sans `ip routing`, le switch L3 ne route rien du tout. Ce sont les deux oublis classiques du débutant (et des questions d'entretien).
 :::
 
 ## Schémas
 
 ```mermaid
 flowchart TD
-    R["Routeur — gi0/0 (trunk)<br/>.20 → 10.20.0.1 | .22 → 10.20.1.129 | .23 → 10.20.1.193"]
+    R["Routeur, gi0/0 (trunk)<br/>.20 → 10.20.0.1 | .22 → 10.20.1.129 | .23 → 10.20.1.193"]
     S1["Switch étage 1"]
     S2["Switch étage 2"]
     R ---|"trunk 802.1Q"| S1
@@ -149,7 +149,7 @@ Après création du VLAN 25 sur les deux switches, les machines du 25 de l'étag
 ## Erreurs fréquentes
 
 :::erreur
-**Un VLAN natif différent aux deux bouts du trunk.** Les trames non étiquetées changent silencieusement de VLAN en traversant le lien. Symptômes erratiques, et message `%CDP-4-NATIVE_VLAN_MISMATCH` dans les logs — apprends à le reconnaître, il te fera gagner des heures.
+**Un VLAN natif différent aux deux bouts du trunk.** Les trames non étiquetées changent silencieusement de VLAN en traversant le lien. Symptômes erratiques, et message `%CDP-4-NATIVE_VLAN_MISMATCH` dans les logs, apprends à le reconnaître, il te fera gagner des heures.
 :::
 
 :::erreur
@@ -157,7 +157,7 @@ Après création du VLAN 25 sur les deux switches, les machines du 25 de l'étag
 :::
 
 :::erreur
-**Configurer la passerelle des machines sur une adresse qui n'existe nulle part.** La passerelle du VLAN 22 doit être l'adresse de la sous-interface (ou SVI) du VLAN 22 — pas celle d'un autre VLAN, pas une adresse « logique » choisie au hasard. Plan d'adressage, plan VLAN et configuration doivent raconter exactement la même histoire.
+**Configurer la passerelle des machines sur une adresse qui n'existe nulle part.** La passerelle du VLAN 22 doit être l'adresse de la sous-interface (ou SVI) du VLAN 22, pas celle d'un autre VLAN, pas une adresse « logique » choisie au hasard. Plan d'adressage, plan VLAN et configuration doivent raconter exactement la même histoire.
 :::
 
 ## Résumé
@@ -167,9 +167,9 @@ Après création du VLAN 25 sur les deux switches, les machines du 25 de l'étag
 - Le **VLAN natif** circule non étiqueté : natif dédié et identique aux deux bouts, sinon fuites et pannes erratiques.
 - Trunk propre = mode explicite + `nonegotiate` + liste blanche `allowed vlan` + natif dédié.
 - Routage inter-VLAN : **router-on-a-stick** (sous-interfaces `encapsulation dot1Q`) pour les petits sites, **SVI sur switch L3** (`ip routing` + `interface vlan X`) en entreprise.
-- Chaque VLAN a sa passerelle (le .1 de son sous-réseau) portée par l'équipement L3 — ton plan d'adressage devient enfin un réseau qui fonctionne.
+- Chaque VLAN a sa passerelle (le .1 de son sous-réseau) portée par l'équipement L3, ton plan d'adressage devient enfin un réseau qui fonctionne.
 :::
 
 ## Validation
 
-Dernier contrôle avant le lab : écris de tête la config d'un trunk propre entre deux switches, puis celle d'un router-on-a-stick pour les VLAN 20 et 22 du bâtiment 2. Si les adresses te viennent sans regarder le plan (10.20.0.1/24, 10.20.1.129/26), tu es prêt. Direction Packet Tracer — cette fois, tu construis tout.
+Dernier contrôle avant le lab : écris de tête la config d'un trunk propre entre deux switches, puis celle d'un router-on-a-stick pour les VLAN 20 et 22 du bâtiment 2. Si les adresses te viennent sans regarder le plan (10.20.0.1/24, 10.20.1.129/26), tu es prêt. Direction Packet Tracer, cette fois, tu construis tout.

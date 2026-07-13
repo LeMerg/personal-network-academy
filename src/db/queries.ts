@@ -33,7 +33,7 @@ export async function getProgressInputs(): Promise<ProgressInputs> {
 
 export { EMPTY_INPUTS };
 
-/** Jours (clés YYYY-MM-DD) ayant eu une activité — sessions d'étude ou gains d'XP. */
+/** Jours (clés YYYY-MM-DD) ayant eu une activité, sessions d'étude ou gains d'XP. */
 export async function getActivityDays(): Promise<Set<string>> {
   const [sessions, events] = await Promise.all([
     db.studySessions.toArray(),

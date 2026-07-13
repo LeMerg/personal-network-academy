@@ -27,7 +27,7 @@ export function SettingsPage() {
     toast(
       granted
         ? "Stockage persistant activé : le navigateur ne purgera pas tes données."
-        : "Le navigateur a refusé pour l'instant — réessaie après avoir utilisé l'app quelques jours.",
+        : "Le navigateur a refusé pour l'instant, réessaie après avoir utilisé l'app quelques jours.",
     );
   };
 
@@ -61,7 +61,7 @@ export function SettingsPage() {
       <Card className="p-5">
         <h2 className="font-semibold text-zinc-100">Objectif quotidien</h2>
         <p className="mt-1 text-sm text-zinc-500">
-          Le temps d'étude visé chaque jour — visible sur ton tableau de bord.
+          Le temps d'étude visé chaque jour, visible sur ton tableau de bord.
         </p>
         <div className="mt-3 flex items-center gap-3">
           <input
@@ -82,7 +82,7 @@ export function SettingsPage() {
           <Database size={16} className="text-indigo-400" /> Sauvegarde
         </h2>
         <p className="mt-1 text-sm text-zinc-500">
-          Ta progression vit dans le navigateur (IndexedDB). Exporte régulièrement une sauvegarde JSON —
+          Ta progression vit dans le navigateur (IndexedDB). Exporte régulièrement une sauvegarde JSON, 
           c'est ton assurance contre un nettoyage de navigateur ou un changement de machine.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
@@ -116,7 +116,7 @@ export function SettingsPage() {
         </p>
         <div className="mt-3">
           {persisted ? (
-            <span className="text-sm font-semibold text-emerald-400">Activé — tes données sont protégées.</span>
+            <span className="text-sm font-semibold text-emerald-400">Activé, tes données sont protégées.</span>
           ) : (
             <Button variant="ghost" onClick={() => void requestPersist()}>
               Activer la protection

@@ -1,6 +1,6 @@
 {
   "id": "sec.fw.parefeu.quiz",
-  "title": "Quiz — Le pare-feu",
+  "title": "Quiz, Le pare-feu",
   "xp": 40,
   "questions": [
     {
@@ -14,7 +14,7 @@
         { "id": "d", "text": "Le stateful ne fonctionne qu'avec TCP" }
       ],
       "correct": ["b"],
-      "explanation": "Le stateful se souvient : chaque connexion autorisée est enregistrée, et ses paquets de retour passent sans règle supplémentaire. Le stateless juge chaque paquet isolément — il faudrait ouvrir explicitement les flux retour, avec les failles que ça implique.",
+      "explanation": "Le stateful se souvient : chaque connexion autorisée est enregistrée, et ses paquets de retour passent sans règle supplémentaire. Le stateless juge chaque paquet isolément, il faudrait ouvrir explicitement les flux retour, avec les failles que ça implique.",
       "skillIds": ["sec.firewall"]
     },
     {
@@ -42,7 +42,7 @@
         { "id": "d", "text": "Laisser l'IA du pare-feu décider au cas par cas" }
       ],
       "correct": ["b"],
-      "explanation": "Deny all par défaut : on ne décrit que ce qu'on autorise, tout le reste est jeté et journalisé. La réponse c est un piège séduisant : le sortant aussi doit être filtré — c'est par là que les malwares communiquent et que les données s'exfiltrent.",
+      "explanation": "Deny all par défaut : on ne décrit que ce qu'on autorise, tout le reste est jeté et journalisé. La réponse c est un piège séduisant : le sortant aussi doit être filtré, c'est par là que les malwares communiquent et que les données s'exfiltrent.",
       "skillIds": ["sec.firewall"]
     },
     {
@@ -57,7 +57,7 @@
         { "id": "e", "text": "Adresse MAC du switch" }
       ],
       "correct": ["a", "b", "c", "d"],
-      "explanation": "Une règle répond toujours aux mêmes questions : qui (source), vers qui (destination), pour quoi faire (service), verdict (action) — plus la journalisation. L'adresse MAC du switch n'a rien à voir : le pare-feu travaille en couches 3-7.",
+      "explanation": "Une règle répond toujours aux mêmes questions : qui (source), vers qui (destination), pour quoi faire (service), verdict (action), plus la journalisation. L'adresse MAC du switch n'a rien à voir : le pare-feu travaille en couches 3-7.",
       "skillIds": ["sec.firewall"]
     },
     {
@@ -73,7 +73,7 @@
       "id": "fw-q6",
       "prompt": "Avec un filtrage stateless, autoriser les utilisateurs à naviguer en HTTPS implique d'écrire aussi une règle pour le trafic de retour.",
       "answer": true,
-      "explanation": "Vrai — et c'est exactement la faiblesse que le stateful corrige. En stateless, les réponses du serveur (port 443 vers un port aléatoire du client) doivent être explicitement autorisées, ce qui ouvre la porte à des paquets forgés « déguisés » en réponses. Le stateful, lui, ne laisse passer que les retours de connexions réellement établies.",
+      "explanation": "Vrai, et c'est exactement la faiblesse que le stateful corrige. En stateless, les réponses du serveur (port 443 vers un port aléatoire du client) doivent être explicitement autorisées, ce qui ouvre la porte à des paquets forgés « déguisés » en réponses. Le stateful, lui, ne laisse passer que les retours de connexions réellement établies.",
       "skillIds": ["sec.firewall"]
     },
     {
@@ -109,7 +109,7 @@
       "id": "fw-q9",
       "prompt": "Explique le fonctionnement d'un pare-feu stateful à un collègue débutant, avec une analogie de la vie courante.",
       "modelAnswer": "Imagine le videur d'un club privé avec une liste : quand quelqu'un de la maison sort chercher une pizza, le videur note « untel est sorti, il va revenir avec une livraison ». Quand le livreur se présente, le videur vérifie sa liste : la commande existe, il correspond → il entre. Un inconnu qui se présente en prétendant « livrer une pizza » sans commande enregistrée est refoulé. Le pare-feu stateful fait pareil : il note chaque connexion sortante autorisée dans sa table (adresses, ports, état), laisse revenir les réponses qui correspondent à une connexion réelle, et jette tout paquet « réponse » qui ne correspond à rien. On n'a donc jamais besoin d'ouvrir grand la porte aux retours : la table s'en charge, connexion par connexion.",
-      "explanation": "Les points attendus : la mémoire des connexions initiées (la « liste »), la vérification des retours contre cette mémoire, le rejet des paquets sans connexion associée, et la conséquence pratique — pas de règle retour à écrire.",
+      "explanation": "Les points attendus : la mémoire des connexions initiées (la « liste »), la vérification des retours contre cette mémoire, le rejet des paquets sans connexion associée, et la conséquence pratique, pas de règle retour à écrire.",
       "skillIds": ["sec.firewall"]
     }
   ]

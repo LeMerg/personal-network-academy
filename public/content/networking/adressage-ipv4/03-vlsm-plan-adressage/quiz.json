@@ -1,6 +1,6 @@
 {
   "id": "net.adr.vlsm.quiz",
-  "title": "Quiz — VLSM et plan d'adressage",
+  "title": "Quiz, VLSM et plan d'adressage",
   "xp": 40,
   "questions": [
     {
@@ -56,7 +56,7 @@
         { "id": "d", "text": "172.16.2.0/26" }
       ],
       "correct": ["b"],
-      "explanation": "Le /25 couvre 172.16.1.0 → 172.16.1.127. Le bloc suivant commence à 172.16.1.128 — qui est bien un multiple de 64, donc un début valide de /26. Chaque réseau démarre exactement après le broadcast du précédent.",
+      "explanation": "Le /25 couvre 172.16.1.0 → 172.16.1.127. Le bloc suivant commence à 172.16.1.128, qui est bien un multiple de 64, donc un début valide de /26. Chaque réseau démarre exactement après le broadcast du précédent.",
       "skillIds": ["net.subnetting"]
     },
     {
@@ -86,14 +86,14 @@
       "id": "vlsm-q7",
       "prompt": "172.16.1.100/26 est une adresse de réseau valide.",
       "answer": false,
-      "explanation": "Faux : un /26 ne peut commencer que sur un multiple de 64 (.0, .64, .128, .192). 100 n'en est pas un — 172.16.1.100 est une adresse d'hôte à l'intérieur du réseau 172.16.1.64/26.",
+      "explanation": "Faux : un /26 ne peut commencer que sur un multiple de 64 (.0, .64, .128, .192). 100 n'en est pas un, 172.16.1.100 est une adresse d'hôte à l'intérieur du réseau 172.16.1.64/26.",
       "skillIds": ["net.subnetting"]
     },
     {
       "type": "open",
       "id": "vlsm-q8",
       "prompt": "Ta responsable te demande pourquoi tu « perds du temps » à documenter le plan d'adressage et à laisser la moitié du bloc vide. Défends tes choix en quelques phrases.",
-      "modelAnswer": "La documentation évite les chevauchements : le prochain sous-réseau sera créé en connaissance de l'existant, pas à l'aveugle — un chevauchement provoque des pannes intermittentes qui coûtent des jours de diagnostic. La réserve de croissance évite de re-concevoir tout le plan à chaque évolution : ajouter un service demain prendra cinq minutes au lieu d'un chantier de renumérotation, qui immobiliserait des équipes entières. Ces deux « pertes de temps » sont l'assurance-vie du réseau : elles coûtent une heure aujourd'hui et économisent des semaines sur la durée de vie de l'infrastructure.",
+      "modelAnswer": "La documentation évite les chevauchements : le prochain sous-réseau sera créé en connaissance de l'existant, pas à l'aveugle, un chevauchement provoque des pannes intermittentes qui coûtent des jours de diagnostic. La réserve de croissance évite de re-concevoir tout le plan à chaque évolution : ajouter un service demain prendra cinq minutes au lieu d'un chantier de renumérotation, qui immobiliserait des équipes entières. Ces deux « pertes de temps » sont l'assurance-vie du réseau : elles coûtent une heure aujourd'hui et économisent des semaines sur la durée de vie de l'infrastructure.",
       "explanation": "Les arguments attendus : (1) la doc prévient les chevauchements et accélère tout diagnostic, (2) la réserve évite les renumérotations (opérations lourdes et risquées), (3) le rapport coût/bénéfice est massivement favorable.",
       "skillIds": ["net.subnetting"]
     }

@@ -68,7 +68,7 @@ export function SkillsPage() {
               {upcoming.length > 0 && (
                 <div className="mt-4 flex flex-wrap gap-1.5 border-t border-zinc-800/70 pt-4">
                   {upcoming.map((skill) => (
-                    <Chip key={skill.id}>{skill.name} — à venir</Chip>
+                    <Chip key={skill.id}>{skill.name}, à venir</Chip>
                   ))}
                 </div>
               )}

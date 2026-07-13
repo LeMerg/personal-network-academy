@@ -1,10 +1,10 @@
 ---
 id: auto.ps.bases
-title: PowerShell — objets et cmdlets
+title: PowerShell, objets et cmdlets
 order: 1
 xp: 70
 estimatedMinutes: 35
-summary: La révolution PowerShell — des objets au lieu du texte, des cmdlets Verbe-Nom, et les trois commandes qui permettent de tout découvrir seul.
+summary: La révolution PowerShell, des objets au lieu du texte, des cmdlets Verbe-Nom, et les trois commandes qui permettent de tout découvrir seul.
 skills:
   - id: auto.powershell
     weight: 1
@@ -13,9 +13,9 @@ prerequisites: [win.srv.fondations]
 
 ## Introduction
 
-Dans tes labs Windows, tu as créé des utilisateurs, des groupes, des partages — à la souris. Trois clics par-ci, cinq clics par-là. Maintenant imagine : 50 nouveaux embauchés lundi, ou 30 serveurs à configurer à l'identique. La souris ne passe pas à l'échelle. **PowerShell**, si.
+Dans tes labs Windows, tu as créé des utilisateurs, des groupes, des partages, à la souris. Trois clics par-ci, cinq clics par-là. Maintenant imagine : 50 nouveaux embauchés lundi, ou 30 serveurs à configurer à l'identique. La souris ne passe pas à l'échelle. **PowerShell**, si.
 
-PowerShell n'est pas « l'invite de commandes en bleu ». C'est un langage d'administration complet, bâti sur une idée révolutionnaire : les commandes n'échangent pas du **texte** (comme cmd ou le shell Linux), elles échangent des **objets** — des structures riches avec des propriétés et des méthodes. Cette idée change tout, et c'est elle qu'on installe dans ta tête aujourd'hui. Bonus considérable pour ta carrière : PowerShell est LA compétence qui distingue un technicien d'un administrateur moderne.
+PowerShell n'est pas « l'invite de commandes en bleu ». C'est un langage d'administration complet, bâti sur une idée révolutionnaire : les commandes n'échangent pas du **texte** (comme cmd ou le shell Linux), elles échangent des **objets**, des structures riches avec des propriétés et des méthodes. Cette idée change tout, et c'est elle qu'on installe dans ta tête aujourd'hui. Bonus considérable pour ta carrière : PowerShell est LA compétence qui distingue un technicien d'un administrateur moderne.
 
 :::objectifs
 - Comprendre la différence fondamentale : PowerShell manipule des **objets**, pas du texte.
@@ -29,7 +29,7 @@ PowerShell n'est pas « l'invite de commandes en bleu ». C'est un langage d'adm
 
 ### La grande idée : des objets, pas du texte
 
-Sur un shell classique (cmd, bash), une commande produit du **texte**. Pour en extraire une information, il faut découper des chaînes de caractères — fragile, dépendant de la langue et du format d'affichage.
+Sur un shell classique (cmd, bash), une commande produit du **texte**. Pour en extraire une information, il faut découper des chaînes de caractères, fragile, dépendant de la langue et du format d'affichage.
 
 En PowerShell, `Get-Service` ne renvoie pas des lignes de texte : il renvoie une collection d'**objets Service**, chacun portant des propriétés (`Name`, `Status`, `DisplayName`…) et des méthodes (`Start()`, `Stop()`). Ce que tu vois à l'écran n'est qu'une *représentation* ; l'objet complet circule derrière.
 
@@ -58,7 +58,7 @@ Les verbes sont **normalisés** (Get, Set, New, Remove, Start, Stop, Add, Test�
 
 ### Le trio de la découverte
 
-PowerShell contient des milliers de cmdlets — personne ne les mémorise. Les pros s'appuient sur trois commandes qui permettent de **tout retrouver seul** :
+PowerShell contient des milliers de cmdlets, personne ne les mémorise. Les pros s'appuient sur trois commandes qui permettent de **tout retrouver seul** :
 
 ```powershell
 Get-Command *service*        # 1. Quelles commandes parlent de services ?
@@ -68,7 +68,7 @@ Get-Service | Get-Member     # 3. Que contient l'objet renvoyé ? (propriétés,
 
 1. **`Get-Command`** cherche les cmdlets par mot-clé.
 2. **`Get-Help`** affiche la documentation ; avec `-Examples`, des cas d'usage prêts à adapter (lance une fois `Update-Help` pour télécharger l'aide complète).
-3. **`Get-Member`** — le plus important des trois — révèle le **type** de l'objet et toutes ses propriétés/méthodes, y compris celles que l'affichage par défaut cache.
+3. **`Get-Member`**, le plus important des trois, révèle le **type** de l'objet et toutes ses propriétés/méthodes, y compris celles que l'affichage par défaut cache.
 
 Retiens la philosophie : PowerShell ne s'apprend pas par cœur, il **s'explore**. Ces trois commandes sont ta boussole permanente.
 
@@ -84,14 +84,14 @@ Get-ChildItem -Path C:\Partages -Recurse
 Stop-Service -Name "Spooler" -Force
 ```
 
-La touche **Tab** complète tout : noms de cmdlets, de paramètres, de fichiers, et même les valeurs possibles. Prends le réflexe immédiatement — elle élimine les fautes de frappe et t'apprend les paramètres disponibles.
+La touche **Tab** complète tout : noms de cmdlets, de paramètres, de fichiers, et même les valeurs possibles. Prends le réflexe immédiatement, elle élimine les fautes de frappe et t'apprend les paramètres disponibles.
 
-PowerShell accepte aussi des **alias** hérités des autres mondes : `dir`, `ls`, `cd`, `cat` fonctionnent (ce sont des raccourcis vers `Get-ChildItem`, `Set-Location`, `Get-Content`). Pratiques en interactif, ils sont **proscrits dans les scripts** : un script se relit dans six mois, par toi ou un collègue — `Get-ChildItem` se comprend, `gci` se devine, `ls` trompe un habitué de Linux.
+PowerShell accepte aussi des **alias** hérités des autres mondes : `dir`, `ls`, `cd`, `cat` fonctionnent (ce sont des raccourcis vers `Get-ChildItem`, `Set-Location`, `Get-Content`). Pratiques en interactif, ils sont **proscrits dans les scripts** : un script se relit dans six mois, par toi ou un collègue, `Get-ChildItem` se comprend, `gci` se devine, `ls` trompe un habitué de Linux.
 
 ### 5.1 ou 7 ? Les deux PowerShell
 
-- **Windows PowerShell 5.1** : préinstallé sur tout Windows (la console bleue). C'est lui que tu utiliseras sur tes serveurs — tous les modules d'administration Windows (AD, DNS, DHCP…) y fonctionnent.
-- **PowerShell 7** (`pwsh`) : la version moderne, open source et **multiplateforme** (Windows, Linux, macOS), installée en parallèle. Plus rapide, plus riche, c'est l'avenir — et un pont vers le monde Linux de ton parcours.
+- **Windows PowerShell 5.1** : préinstallé sur tout Windows (la console bleue). C'est lui que tu utiliseras sur tes serveurs, tous les modules d'administration Windows (AD, DNS, DHCP…) y fonctionnent.
+- **PowerShell 7** (`pwsh`) : la version moderne, open source et **multiplateforme** (Windows, Linux, macOS), installée en parallèle. Plus rapide, plus riche, c'est l'avenir, et un pont vers le monde Linux de ton parcours.
 
 Les deux cohabitent sans conflit. Pour ce module, 5.1 suffit largement ; sache juste que `$PSVersionTable` te dit toujours où tu es.
 
@@ -103,17 +103,17 @@ Pour écrire des scripts, l'outil moderne est **Visual Studio Code + l'extension
 
 ### Le rapport impossible à la souris
 
-« Liste-moi tous les services arrêtés dont le démarrage est automatique » — le genre de demande d'audit classique. À la souris : ouvrir services.msc, trier, recopier à la main dans Excel, 30 minutes et des erreurs. En PowerShell :
+« Liste-moi tous les services arrêtés dont le démarrage est automatique », le genre de demande d'audit classique. À la souris : ouvrir services.msc, trier, recopier à la main dans Excel, 30 minutes et des erreurs. En PowerShell :
 
 ```powershell
 Get-Service | Where-Object { $_.Status -eq 'Stopped' -and $_.StartType -eq 'Automatic' }
 ```
 
-Une ligne, zéro erreur, reproductible demain et sur tous les serveurs. (Le `Where-Object` t'attend à la leçon suivante — mais tu vois déjà où tout cela mène.)
+Une ligne, zéro erreur, reproductible demain et sur tous les serveurs. (Le `Where-Object` t'attend à la leçon suivante, mais tu vois déjà où tout cela mène.)
 
 ### La commande devinée
 
-Un admin doit vérifier si le port 445 d'un serveur répond. Il n'a jamais appris la commande… mais il connaît la convention : tester → `Test-`, une connexion réseau → `Test-NetConnection`. Il vérifie : `Get-Help Test-NetConnection -Examples` — et y trouve exactement `Test-NetConnection SRV-FIC -Port 445`. Deux minutes, sans Google. C'est la convention Verbe-Nom + le trio de découverte en action : PowerShell récompense la logique, pas la mémoire.
+Un admin doit vérifier si le port 445 d'un serveur répond. Il n'a jamais appris la commande… mais il connaît la convention : tester → `Test-`, une connexion réseau → `Test-NetConnection`. Il vérifie : `Get-Help Test-NetConnection -Examples`, et y trouve exactement `Test-NetConnection SRV-FIC -Port 445`. Deux minutes, sans Google. C'est la convention Verbe-Nom + le trio de découverte en action : PowerShell récompense la logique, pas la mémoire.
 
 ## Erreurs fréquentes
 
@@ -122,7 +122,7 @@ Un admin doit vérifier si le port 445 d'un serveur répond. Il n'a jamais appri
 :::
 
 :::erreur
-**Croire que ce qui s'affiche est tout ce qui existe.** L'affichage par défaut ne montre que quelques propriétés choisies. L'objet en contient souvent des dizaines d'autres — `| Get-Member` les révèle toutes. Ne conclus jamais « cette info n'existe pas » sans l'avoir vérifié.
+**Croire que ce qui s'affiche est tout ce qui existe.** L'affichage par défaut ne montre que quelques propriétés choisies. L'objet en contient souvent des dizaines d'autres, `| Get-Member` les révèle toutes. Ne conclus jamais « cette info n'existe pas » sans l'avoir vérifié.
 :::
 
 :::erreur
@@ -141,4 +141,4 @@ Un admin doit vérifier si le port 445 d'un serveur répond. Il n'a jamais appri
 
 ## Validation
 
-Tu es prêt pour le pipeline si tu peux : expliquer à un habitué de Linux ce qui change avec les objets, deviner le nom probable de trois cmdlets que tu n'as jamais vues, et retrouver seul — avec le trio — comment lister les processus qui consomment le plus de mémoire. La leçon suivante assemble ces objets en chaînes de traitement : le pipeline, là où PowerShell devient magique.
+Tu es prêt pour le pipeline si tu peux : expliquer à un habitué de Linux ce qui change avec les objets, deviner le nom probable de trois cmdlets que tu n'as jamais vues, et retrouver seul, avec le trio, comment lister les processus qui consomment le plus de mémoire. La leçon suivante assemble ces objets en chaînes de traitement : le pipeline, là où PowerShell devient magique.

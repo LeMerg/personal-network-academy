@@ -1,6 +1,6 @@
 {
   "id": "sec.fw.acl.quiz",
-  "title": "Quiz — Les ACL",
+  "title": "Quiz, Les ACL",
   "xp": 50,
   "questions": [
     {
@@ -70,7 +70,7 @@
         { "id": "d", "text": "La standard est pour IPv4, l'étendue pour IPv6" }
       ],
       "correct": ["a"],
-      "explanation": "La standard (1-99) ne voit que l'adresse source — d'où son placement près de la destination pour limiter les dégâts collatéraux. L'étendue (100-199) filtre finement (source, destination, protocole, port) et se place près de la source. En pratique moderne : ACL étendue nommée presque partout.",
+      "explanation": "La standard (1-99) ne voit que l'adresse source, d'où son placement près de la destination pour limiter les dégâts collatéraux. L'étendue (100-199) filtre finement (source, destination, protocole, port) et se place près de la source. En pratique moderne : ACL étendue nommée presque partout.",
       "skillIds": ["sec.firewall"]
     },
     {
@@ -84,7 +84,7 @@
         { "id": "d", "text": "Seul le trafic ICMP du poste est bloqué" }
       ],
       "correct": ["b"],
-      "explanation": "Premier match gagnant : tout paquet du poste correspond d'abord au « permit ip any any » — le deny placé après n'est jamais évalué (ses compteurs resteront à 0 match, l'indice qui trahit ce genre d'erreur). Il faut insérer le deny AVANT le permit, avec un numéro de séquence inférieur.",
+      "explanation": "Premier match gagnant : tout paquet du poste correspond d'abord au « permit ip any any », le deny placé après n'est jamais évalué (ses compteurs resteront à 0 match, l'indice qui trahit ce genre d'erreur). Il faut insérer le deny AVANT le permit, avec un numéro de séquence inférieur.",
       "skillIds": ["sec.firewall"]
     },
     {
@@ -92,7 +92,7 @@
       "id": "acl-q7",
       "prompt": "Une ACL écrite en configuration filtre le trafic dès sa création, même sans être appliquée à une interface.",
       "answer": false,
-      "explanation": "Faux : une ACL n'agit qu'une fois attachée à une interface avec « ip access-group NOM in|out » (ou à une ligne VTY, etc.). Une ACL non appliquée est un texte inerte — vérifie toujours avec « show ip interface » qu'elle est bien en place, et dans le bon sens.",
+      "explanation": "Faux : une ACL n'agit qu'une fois attachée à une interface avec « ip access-group NOM in|out » (ou à une ligne VTY, etc.). Une ACL non appliquée est un texte inerte, vérifie toujours avec « show ip interface » qu'elle est bien en place, et dans le bon sens.",
       "skillIds": ["sec.firewall"]
     },
     {

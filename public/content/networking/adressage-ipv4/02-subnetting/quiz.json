@@ -1,6 +1,6 @@
 {
   "id": "net.adr.subnetting.quiz",
-  "title": "Quiz — Le subnetting",
+  "title": "Quiz, Le subnetting",
   "xp": 50,
   "questions": [
     {
@@ -42,7 +42,7 @@
         { "id": "d", "text": "192.168.1.128" }
       ],
       "correct": ["b"],
-      "explanation": "Incrément de /26 : 256 − 192 = 64 → sous-réseaux .0, .64, .128, .192. Le plus grand multiple de 64 inférieur ou égal à 100 est 64 → réseau 192.168.1.64 (broadcast .127, plage .65–.126).",
+      "explanation": "Incrément de /26 : 256 − 192 = 64 → sous-réseaux .0, .64, .128, .192. Le plus grand multiple de 64 inférieur ou égal à 100 est 64 → réseau 192.168.1.64 (broadcast .127, plage .65 à .126).",
       "skillIds": ["net.subnetting"]
     },
     {
@@ -70,7 +70,7 @@
         { "id": "d", "text": "/25" }
       ],
       "correct": ["b"],
-      "explanation": "/24 = 254 hôtes : insuffisant. /23 = 2⁹ − 2 = 510 hôtes : c'est le plus juste qui couvre 500. /22 (1022) fonctionnerait mais gaspille — sauf si tu veux de la marge de croissance, ce qui se défend en conception réelle.",
+      "explanation": "/24 = 254 hôtes : insuffisant. /23 = 2⁹ − 2 = 510 hôtes : c'est le plus juste qui couvre 500. /22 (1022) fonctionnerait mais gaspille, sauf si tu veux de la marge de croissance, ce qui se défend en conception réelle.",
       "skillIds": ["net.subnetting"]
     },
     {
@@ -106,7 +106,7 @@
       "id": "sub-q8",
       "prompt": "Dans un sous-réseau classique, la première adresse (tous bits d'hôte à 0) et la dernière (tous à 1) sont attribuables à des machines.",
       "answer": false,
-      "explanation": "Faux : la première est l'adresse de réseau, la dernière le broadcast — toutes deux réservées, d'où la formule 2ⁿ − 2. (Exception avancée : les liens point à point en /31, RFC 3021, où les 2 adresses sont utilisées — hors périmètre pour l'instant.)",
+      "explanation": "Faux : la première est l'adresse de réseau, la dernière le broadcast, toutes deux réservées, d'où la formule 2ⁿ − 2. (Exception avancée : les liens point à point en /31, RFC 3021, où les 2 adresses sont utilisées, hors périmètre pour l'instant.)",
       "skillIds": ["net.subnetting"]
     },
     {

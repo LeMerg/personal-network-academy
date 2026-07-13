@@ -1,6 +1,6 @@
 {
   "id": "win.fs.arborescence.quiz",
-  "title": "Quiz — Concevoir une arborescence",
+  "title": "Quiz, Concevoir une arborescence",
   "xp": 40,
   "questions": [
     {
@@ -28,7 +28,7 @@
         { "id": "d", "text": "Créer une OU Compta et lui donner les permissions" }
       ],
       "correct": ["b"],
-      "explanation": "Les comptes vont dans un groupe global métier GG_Comptabilite, membre du groupe local de domaine DL_Compta_M qui porte la permission Modification sur le dossier. Une OU ne reçoit jamais de permissions (c'est un groupe qui donne des droits) — piège classique.",
+      "explanation": "Les comptes vont dans un groupe global métier GG_Comptabilite, membre du groupe local de domaine DL_Compta_M qui porte la permission Modification sur le dossier. Une OU ne reçoit jamais de permissions (c'est un groupe qui donne des droits), piège classique.",
       "skillIds": ["win.services", "win.ad"]
     },
     {
@@ -42,7 +42,7 @@
         { "id": "d", "text": "Via le serveur DHCP" }
       ],
       "correct": ["b"],
-      "explanation": "Les Préférences de stratégie de groupe mappent les lecteurs avec un ciblage au niveau de l'élément sur le groupe (« S: vers \\\\SRV-FIC\\Compta si membre de GG_Comptabilite »). Chacun voit automatiquement les lecteurs de ses services — la convergence des modules GPO et partages.",
+      "explanation": "Les Préférences de stratégie de groupe mappent les lecteurs avec un ciblage au niveau de l'élément sur le groupe (« S: vers \\\\SRV-FIC\\Compta si membre de GG_Comptabilite »). Chacun voit automatiquement les lecteurs de ses services, la convergence des modules GPO et partages.",
       "skillIds": ["win.services", "win.gpo"]
     },
     {
@@ -64,7 +64,7 @@
       "id": "arb-q5",
       "prompt": "L'audit d'accès NTFS empêche la suppression des fichiers sensibles.",
       "answer": false,
-      "explanation": "Faux : l'audit ne protège pas, il TRACE. Il journalise qui a lu, modifié ou supprimé quoi — indispensable le jour où « un fichier de paie a disparu » pour répondre autrement que parole contre parole. La protection vient des permissions ; l'audit est leur complément sur les données sensibles.",
+      "explanation": "Faux : l'audit ne protège pas, il TRACE. Il journalise qui a lu, modifié ou supprimé quoi, indispensable le jour où « un fichier de paie a disparu » pour répondre autrement que parole contre parole. La protection vient des permissions ; l'audit est leur complément sur les données sensibles.",
       "skillIds": ["win.services"]
     },
     {

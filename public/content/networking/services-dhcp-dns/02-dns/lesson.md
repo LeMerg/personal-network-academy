@@ -1,10 +1,10 @@
 ---
 id: net.srv.dns
-title: DNS — résoudre les noms
+title: DNS, résoudre les noms
 order: 2
 xp: 70
 estimatedMinutes: 40
-summary: L'annuaire d'Internet — hiérarchie, résolution récursive, enregistrements (A, AAAA, CNAME, MX, PTR…), TTL et cache.
+summary: L'annuaire d'Internet, hiérarchie, résolution récursive, enregistrements (A, AAAA, CNAME, MX, PTR…), TTL et cache.
 skills:
   - id: net.dns
     weight: 1
@@ -31,7 +31,7 @@ Le DNS est invisible quand il marche, et catastrophique quand il tombe : « Inte
 
 Le DNS est un arbre, lu **de droite à gauche**. Prends `www.delacroix.fr.` :
 
-- Le `.` final (souvent tu) est la **racine** — 13 groupes de serveurs racine dans le monde.
+- Le `.` final (souvent tu) est la **racine**, 13 groupes de serveurs racine dans le monde.
 - `.fr` est le **TLD** (*Top-Level Domain*), géré par un registre (l'AFNIC pour le .fr).
 - `delacroix.fr` est le **domaine**, délégué à l'entreprise.
 - `www` est un **hôte** (ou sous-domaine) dans la zone delacroix.fr.
@@ -77,7 +77,7 @@ CNAME est un alias vers un **nom**, jamais vers une IP, et un CNAME ne peut pas 
 
 Interroger la racine à chaque clic serait intenable. Chaque enregistrement porte donc un **TTL** (*Time To Live*) : la durée pendant laquelle il peut être **mis en cache**. Résolveurs, systèmes d'exploitation et navigateurs gardent les réponses jusqu'à expiration du TTL.
 
-Conséquence pratique majeure : quand tu **changes** un enregistrement (migration de serveur, changement d'hébergeur), l'ancienne valeur survit dans les caches du monde entier jusqu'à la fin du TTL. La méthode de pro : **abaisser le TTL** (à 300 s par exemple) *quelques jours avant* la migration, faire le changement, vérifier, puis remonter le TTL. La propagation DNS n'est pas magique — c'est de l'expiration de cache.
+Conséquence pratique majeure : quand tu **changes** un enregistrement (migration de serveur, changement d'hébergeur), l'ancienne valeur survit dans les caches du monde entier jusqu'à la fin du TTL. La méthode de pro : **abaisser le TTL** (à 300 s par exemple) *quelques jours avant* la migration, faire le changement, vérifier, puis remonter le TTL. La propagation DNS n'est pas magique, c'est de l'expiration de cache.
 
 ### Résolution directe et inverse
 
@@ -88,7 +88,7 @@ Conséquence pratique majeure : quand tu **changes** un enregistrement (migratio
 
 - En entreprise, un **DNS interne** (souvent Windows Server, couplé à l'Active Directory) résout les noms des machines locales (`srv-fichiers.delacroix.local`) et **transfère** vers un DNS public les requêtes externes qu'il ne connaît pas (*forwarder*).
 - Le **DNS public** (celui de ton FAI, ou 1.1.1.1, 8.8.8.8, 9.9.9.9) résout les noms d'Internet.
-- Séparer les deux (*split DNS*) permet d'avoir des réponses différentes en interne et en externe pour un même nom — le `intranet.delacroix.fr` interne pointe vers l'IP privée, l'externe vers rien.
+- Séparer les deux (*split DNS*) permet d'avoir des réponses différentes en interne et en externe pour un même nom, le `intranet.delacroix.fr` interne pointe vers l'IP privée, l'externe vers rien.
 
 ### Un mot sur la sécurité
 
@@ -98,11 +98,11 @@ Le DNS a été conçu sans authentification : une réponse peut être **falsifi�
 
 ### « Le site est down ! » (il ne l'est pas)
 
-Un utilisateur ne joint plus l'intranet. Réflexe hérité de ta leçon OSI, version DNS : `ping 10.20.2.30` (l'IP du serveur) → répond. `ping intranet.delacroix.fr` → « hôte introuvable ». Le serveur va très bien : c'est la **résolution** qui échoue. `nslookup intranet.delacroix.fr` confirme, et pointe la cause — DNS interne injoignable, enregistrement supprimé, ou mauvais serveur DNS distribué par DHCP. Le service applicatif n'est jamais en cause ; on répare la traduction.
+Un utilisateur ne joint plus l'intranet. Réflexe hérité de ta leçon OSI, version DNS : `ping 10.20.2.30` (l'IP du serveur) → répond. `ping intranet.delacroix.fr` → « hôte introuvable ». Le serveur va très bien : c'est la **résolution** qui échoue. `nslookup intranet.delacroix.fr` confirme, et pointe la cause, DNS interne injoignable, enregistrement supprimé, ou mauvais serveur DNS distribué par DHCP. Le service applicatif n'est jamais en cause ; on répare la traduction.
 
 ### La migration qui « ne se propage pas »
 
-Changement d'hébergeur un vendredi : le nouvel enregistrement A est en place, mais la moitié des visiteurs voient encore l'ancien site pendant 24 h. Panique inutile : le TTL était à 86 400 s (24 h), les caches tiennent bon. Ce qu'il aurait fallu faire : abaisser le TTL à 300 s **la semaine précédente**. La leçon coûte une journée une fois — puis on n'oublie plus jamais d'anticiper le TTL.
+Changement d'hébergeur un vendredi : le nouvel enregistrement A est en place, mais la moitié des visiteurs voient encore l'ancien site pendant 24 h. Panique inutile : le TTL était à 86 400 s (24 h), les caches tiennent bon. Ce qu'il aurait fallu faire : abaisser le TTL à 300 s **la semaine précédente**. La leçon coûte une journée une fois, puis on n'oublie plus jamais d'anticiper le TTL.
 
 ## Erreurs fréquentes
 
@@ -115,7 +115,7 @@ Changement d'hébergeur un vendredi : le nouvel enregistrement A est en place, m
 :::
 
 :::erreur
-**Mettre un CNAME à l'apex du domaine.** `delacroix.fr` (sans www) ne peut pas être un CNAME — c'est interdit par la norme et casse les MX/NS. À la racine, on utilise A/AAAA (ou les enregistrements ALIAS propriétaires de certains hébergeurs).
+**Mettre un CNAME à l'apex du domaine.** `delacroix.fr` (sans www) ne peut pas être un CNAME, c'est interdit par la norme et casse les MX/NS. À la racine, on utilise A/AAAA (ou les enregistrements ALIAS propriétaires de certains hébergeurs).
 :::
 
 :::erreur
@@ -134,4 +134,4 @@ Changement d'hébergeur un vendredi : le nouvel enregistrement A est en place, m
 
 ## Validation
 
-Tu maîtrises le DNS si tu peux : dérouler la résolution de `www.exemple.fr` de la racine au serveur faisant autorité, associer chaque type d'enregistrement à son usage, et expliquer pourquoi une migration se prépare en abaissant le TTL. La leçon suivante réunit DHCP et DNS dans une méthode de diagnostic — puis tu automatises tout dans le lab.
+Tu maîtrises le DNS si tu peux : dérouler la résolution de `www.exemple.fr` de la racine au serveur faisant autorité, associer chaque type d'enregistrement à son usage, et expliquer pourquoi une migration se prépare en abaissant le TTL. La leçon suivante réunit DHCP et DNS dans une méthode de diagnostic, puis tu automatises tout dans le lab.

@@ -1,6 +1,6 @@
 {
   "id": "net.comm.switching.quiz",
-  "title": "Quiz — La commutation Ethernet",
+  "title": "Quiz, La commutation Ethernet",
   "xp": 40,
   "questions": [
     {
@@ -14,7 +14,7 @@
         { "id": "d", "text": "Le champ EtherType" }
       ],
       "correct": ["b"],
-      "explanation": "Le switch apprend en lisant la MAC **source** des trames entrantes : « cette machine parle depuis ce port, donc elle est derrière ». La MAC de destination sert ensuite à décider où commuter — mais l'apprentissage, c'est la source.",
+      "explanation": "Le switch apprend en lisant la MAC **source** des trames entrantes : « cette machine parle depuis ce port, donc elle est derrière ». La MAC de destination sert ensuite à décider où commuter, mais l'apprentissage, c'est la source.",
       "skillIds": ["net.ethernet"]
     },
     {
@@ -78,7 +78,7 @@
         { "id": "d", "text": "Parce que STP amplifie les broadcasts" }
       ],
       "correct": ["b"],
-      "explanation": "Contrairement au paquet IP (dont le TTL décrémente à chaque routeur), la trame Ethernet ne porte aucun compteur de vie. Dans une boucle, elle circule et se démultiplie indéfiniment — jusqu'à ce qu'on casse physiquement la boucle ou que STP/storm-control intervienne.",
+      "explanation": "Contrairement au paquet IP (dont le TTL décrémente à chaque routeur), la trame Ethernet ne porte aucun compteur de vie. Dans une boucle, elle circule et se démultiplie indéfiniment, jusqu'à ce qu'on casse physiquement la boucle ou que STP/storm-control intervienne.",
       "skillIds": ["net.ethernet", "net.osi"]
     },
     {
@@ -92,7 +92,7 @@
         { "id": "d", "text": "L'auto-négociation" }
       ],
       "correct": ["b"],
-      "explanation": "BPDU Guard surveille les ports d'accès : si un BPDU (message STP, donc émis par un switch) y arrive, le port passe en err-disabled immédiatement. PortFast, lui, accélère seulement l'activation du port — les deux se configurent ensemble sur les ports utilisateurs.",
+      "explanation": "BPDU Guard surveille les ports d'accès : si un BPDU (message STP, donc émis par un switch) y arrive, le port passe en err-disabled immédiatement. PortFast, lui, accélère seulement l'activation du port, les deux se configurent ensemble sur les ports utilisateurs.",
       "skillIds": ["net.ethernet"]
     },
     {
@@ -100,14 +100,14 @@
       "id": "sw-q8",
       "prompt": "Un switch de couche 2 choisit le port de sortie en fonction de l'adresse IP de destination.",
       "answer": false,
-      "explanation": "Faux : un switch L2 ne lit que les adresses MAC. Il ignore totalement le contenu IP de la trame — c'est le routeur (ou un switch L3) qui travaille avec les adresses IP.",
+      "explanation": "Faux : un switch L2 ne lit que les adresses MAC. Il ignore totalement le contenu IP de la trame, c'est le routeur (ou un switch L3) qui travaille avec les adresses IP.",
       "skillIds": ["net.ethernet", "net.osi"]
     },
     {
       "type": "open",
       "id": "sw-q9",
       "prompt": "Table MAC vide. PC-A (port 2) fait un ping vers PC-B (port 9), en commençant par une requête ARP. Décris ce que fait le switch pour chacune des deux premières trames (l'ARP de A, la réponse de B).",
-      "modelAnswer": "Trame 1 — la requête ARP de A est un broadcast : le switch apprend d'abord « MAC de A = port 2 » en lisant la source, puis, la destination étant FF:FF:FF:FF:FF:FF, il diffuse la trame sur tous les ports sauf le 2. Trame 2 — B répond en unicast vers la MAC de A : le switch apprend « MAC de B = port 9 », trouve la MAC de A dans sa table, et commute la réponse uniquement vers le port 2. À partir de là, les échanges A↔B sont commutés port à port sans déranger les autres machines.",
+      "modelAnswer": "Trame 1, la requête ARP de A est un broadcast : le switch apprend d'abord « MAC de A = port 2 » en lisant la source, puis, la destination étant FF:FF:FF:FF:FF:FF, il diffuse la trame sur tous les ports sauf le 2. Trame 2, B répond en unicast vers la MAC de A : le switch apprend « MAC de B = port 9 », trouve la MAC de A dans sa table, et commute la réponse uniquement vers le port 2. À partir de là, les échanges A↔B sont commutés port à port sans déranger les autres machines.",
       "explanation": "Les points clés : apprentissage systématique de la MAC source à chaque trame, flooding du broadcast ARP, puis commutation ciblée dès que la table connaît la destination.",
       "skillIds": ["net.ethernet"]
     }

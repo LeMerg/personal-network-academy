@@ -1,7 +1,7 @@
 {
   "id": "linux.fondations",
   "title": "Linux : les fondations",
-  "description": "L'autre moitié du monde sysadmin. Le shell et ses commandes, l'arborescence et les permissions, la gestion des paquets, des services et des journaux — et ton premier serveur Ubuntu piloté en SSH depuis Windows.",
+  "description": "L'autre moitié du monde sysadmin. Le shell et ses commandes, l'arborescence et les permissions, la gestion des paquets, des services et des journaux, et ton premier serveur Ubuntu piloté en SSH depuis Windows.",
   "order": 1,
   "prerequisites": []
 }

@@ -1,6 +1,6 @@
 {
   "id": "net.rt.statique.quiz",
-  "title": "Quiz — Le routage statique",
+  "title": "Quiz, Le routage statique",
   "xp": 40,
   "questions": [
     {
@@ -42,7 +42,7 @@
         { "id": "d", "text": "ip route any any 203.0.113.254" }
       ],
       "correct": ["a"],
-      "explanation": "0.0.0.0 0.0.0.0 = « n'importe quel réseau, n'importe quel masque » : la route /0, la moins précise possible. Elle n'attrape que ce qu'aucune route plus précise ne réclame — le filet de sécurité vers Internet.",
+      "explanation": "0.0.0.0 0.0.0.0 = « n'importe quel réseau, n'importe quel masque » : la route /0, la moins précise possible. Elle n'attrape que ce qu'aucune route plus précise ne réclame, le filet de sécurité vers Internet.",
       "skillIds": ["net.routing"]
     },
     {
@@ -78,7 +78,7 @@
       "id": "rts-q6",
       "prompt": "Une route statique cesse d'envoyer le trafic vers un prochain saut dont le lien est physiquement coupé, et bascule vers un autre chemin.",
       "answer": false,
-      "explanation": "Faux — c'est LA limite du statique : la route pointe vers son saut, qu'il réponde ou non (elle ne disparaît que si l'interface de sortie locale tombe). Résultat : trou noir silencieux jusqu'à intervention humaine. Le routage dynamique (OSPF) détecte la panne et recalcule seul.",
+      "explanation": "Faux, c'est LA limite du statique : la route pointe vers son saut, qu'il réponde ou non (elle ne disparaît que si l'interface de sortie locale tombe). Résultat : trou noir silencieux jusqu'à intervention humaine. Le routage dynamique (OSPF) détecte la panne et recalcule seul.",
       "skillIds": ["net.routing"]
     },
     {
@@ -92,7 +92,7 @@
         { "id": "d", "text": "Un cœur de réseau d'opérateur" }
       ],
       "correct": ["b"],
-      "explanation": "Le site « stub » n'a qu'un chemin possible : une route par défaut statique est simple, prévisible et sans surcharge. Dès qu'il y a redondance ou volume (maillages, cœurs de réseau), le statique devient ingérable — c'est le domaine du routage dynamique.",
+      "explanation": "Le site « stub » n'a qu'un chemin possible : une route par défaut statique est simple, prévisible et sans surcharge. Dès qu'il y a redondance ou volume (maillages, cœurs de réseau), le statique devient ingérable, c'est le domaine du routage dynamique.",
       "skillIds": ["net.routing"]
     },
     {
@@ -100,15 +100,15 @@
       "id": "rts-q8",
       "prompt": "Dans la commande « ip route », on utilise le wildcard mask, comme dans les ACL.",
       "answer": false,
-      "explanation": "Faux : ip route utilise le masque classique (255.255.255.0), pas le wildcard (0.0.0.255). Le wildcard, c'est pour les ACL et les network d'OSPF. Cette inversion est le piège classique quand on enchaîne les deux sujets — relis toujours tes commandes.",
+      "explanation": "Faux : ip route utilise le masque classique (255.255.255.0), pas le wildcard (0.0.0.255). Le wildcard, c'est pour les ACL et les network d'OSPF. Cette inversion est le piège classique quand on enchaîne les deux sujets, relis toujours tes commandes.",
       "skillIds": ["net.routing"]
     },
     {
       "type": "open",
       "id": "rts-q9",
       "prompt": "Depuis le bâtiment 1, le ping vers un serveur du bâtiment 2 échoue. Tu vérifies : R-BAT1 a bien une route vers le réseau du serveur. Quelle est ta prochaine vérification, et pourquoi ?",
-      "modelAnswer": "Je vérifie la route RETOUR : sur R-BAT2 (et sur le serveur), existe-t-il une route vers le réseau source du bâtiment 1 ? Un ping est un aller-retour : la requête peut très bien arriver au serveur, mais si R-BAT2 ne sait pas joindre 10.10.0.0/24, la réponse est jetée et le résultat est identique à un aller qui échoue. Le routage se pense toujours dans les deux sens — vérifier show ip route des DEUX côtés est le réflexe, avant de suspecter le lien ou le filtrage. (Ensuite seulement : traceroute pour voir où ça s'arrête, et les ACL sur le chemin.)",
-      "explanation": "Le point attendu : le réflexe de la route retour — l'asymétrie est la cause n°1 des « pings qui échouent alors que la route existe ». Bonus si la démarche mentionne show ip route des deux côtés puis traceroute/ACL.",
+      "modelAnswer": "Je vérifie la route RETOUR : sur R-BAT2 (et sur le serveur), existe-t-il une route vers le réseau source du bâtiment 1 ? Un ping est un aller-retour : la requête peut très bien arriver au serveur, mais si R-BAT2 ne sait pas joindre 10.10.0.0/24, la réponse est jetée et le résultat est identique à un aller qui échoue. Le routage se pense toujours dans les deux sens, vérifier show ip route des DEUX côtés est le réflexe, avant de suspecter le lien ou le filtrage. (Ensuite seulement : traceroute pour voir où ça s'arrête, et les ACL sur le chemin.)",
+      "explanation": "Le point attendu : le réflexe de la route retour, l'asymétrie est la cause n°1 des « pings qui échouent alors que la route existe ». Bonus si la démarche mentionne show ip route des deux côtés puis traceroute/ACL.",
       "skillIds": ["net.routing"]
     }
   ]

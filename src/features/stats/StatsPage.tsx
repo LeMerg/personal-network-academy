@@ -101,7 +101,7 @@ export function StatsPage() {
         <StatCard
           icon={<HelpCircle size={20} />}
           label="Score moyen (meilleurs)"
-          value={bestByQuiz.size > 0 ? `${avgBest} %` : "—"}
+          value={bestByQuiz.size > 0 ? `${avgBest} %` : "·"}
         />
       </div>
 

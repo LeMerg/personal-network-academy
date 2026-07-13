@@ -1,10 +1,10 @@
 ---
 id: sec.fw.parefeu
-title: Le pare-feu — du stateless au stateful
+title: Le pare-feu, du stateless au stateful
 order: 2
 xp: 70
 estimatedMinutes: 35
-summary: Pourquoi les ACL ne suffisent pas — suivi de connexions, zones, DMZ et pare-feu nouvelle génération.
+summary: Pourquoi les ACL ne suffisent pas, suivi de connexions, zones, DMZ et pare-feu nouvelle génération.
 skills:
   - id: sec.firewall
     weight: 1
@@ -15,7 +15,7 @@ prerequisites: [sec.fw.acl]
 
 Tu sais maintenant écrire des ACL. Pousse le raisonnement un cran plus loin : tu autorises les utilisateurs à sortir vers le web (`permit tcp … any eq 443`)… mais les **réponses** du serveur web, elles, arrivent en sens inverse, depuis le port 443 vers un port aléatoire de ton poste. Il faudrait donc aussi ouvrir le retour ? Et l'ouvrir pour tout le monde, tout le temps ?
 
-C'est la limite fondamentale du filtrage **sans état** (*stateless*) : chaque paquet est jugé seul, sans mémoire. Le **pare-feu à états** (*stateful*) résout ce problème avec une idée simple et puissante : se souvenir des connexions. Cette leçon t'emmène des ACL vers les vrais pare-feu — l'équipement central de toute architecture de sécurité.
+C'est la limite fondamentale du filtrage **sans état** (*stateless*) : chaque paquet est jugé seul, sans mémoire. Le **pare-feu à états** (*stateful*) résout ce problème avec une idée simple et puissante : se souvenir des connexions. Cette leçon t'emmène des ACL vers les vrais pare-feu, l'équipement central de toute architecture de sécurité.
 
 :::objectifs
 - Expliquer la différence stateless / stateful et pourquoi elle change tout.
@@ -31,11 +31,11 @@ C'est la limite fondamentale du filtrage **sans état** (*stateless*) : chaque p
 
 Un filtre **stateless** (nos ACL classiques) évalue chaque paquet isolément : il faut prévoir des règles pour l'aller **et** pour le retour, avec les incohérences que ça implique.
 
-Un pare-feu **stateful** maintient une **table de connexions** : quand un poste interne ouvre une session TCP vers un serveur web (SYN sorti, autorisé par la politique), le pare-feu **enregistre** la connexion (IP source/destination, ports, état TCP). Les paquets de retour qui correspondent à une connexion connue passent **automatiquement** — aucune règle « retour » à écrire. Un paquet qui prétend être une réponse sans connexion associée ? Jeté.
+Un pare-feu **stateful** maintient une **table de connexions** : quand un poste interne ouvre une session TCP vers un serveur web (SYN sorti, autorisé par la politique), le pare-feu **enregistre** la connexion (IP source/destination, ports, état TCP). Les paquets de retour qui correspondent à une connexion connue passent **automatiquement**, aucune règle « retour » à écrire. Un paquet qui prétend être une réponse sans connexion associée ? Jeté.
 
 | | Stateless (ACL) | Stateful (pare-feu) |
 |---|---|---|
-| Mémoire | Aucune — chaque paquet jugé seul | Table de connexions |
+| Mémoire | Aucune, chaque paquet jugé seul | Table de connexions |
 | Trafic retour | À autoriser explicitement | Automatique si la connexion existe |
 | Résistance au spoofing de réponses | Faible | Forte |
 | Usage type | Routeurs, filtrage d'appoint, cloud (NACL) | Frontière du réseau, cœur de la politique |
@@ -44,14 +44,14 @@ Un pare-feu **stateful** maintient une **table de connexions** : quand un poste 
 
 Un pare-feu ne raisonne pas interface par interface mais en **zones de confiance** :
 
-- **Inside** : ton réseau interne — confiance élevée.
-- **Outside** : Internet — confiance nulle.
+- **Inside** : ton réseau interne, confiance élevée.
+- **Outside** : Internet, confiance nulle.
 - **DMZ** (*zone démilitarisée*) : les serveurs que le monde extérieur doit joindre (site web, messagerie, VPN). Exposés, donc **sacrifiables** : s'ils tombent, l'interne reste protégé.
 
 ```mermaid
 flowchart LR
-    O["Outside — Internet<br/>confiance nulle"] -->|"443 uniquement"| D["DMZ<br/>serveur web, VPN"]
-    I["Inside — LAN<br/>utilisateurs, serveurs internes"] -->|"web, mail, DNS"| O
+    O["Outside, Internet<br/>confiance nulle"] -->|"443 uniquement"| D["DMZ<br/>serveur web, VPN"]
+    I["Inside, LAN<br/>utilisateurs, serveurs internes"] -->|"web, mail, DNS"| O
     I -->|"flux définis"| D
     D -.->|"rien, ou presque"| I
 ```
@@ -61,11 +61,11 @@ Les principes de circulation entre zones, à connaître par cœur :
 1. **Inside → Outside** : autorisé selon la politique (web, mail…), avec suivi d'état.
 2. **Outside → DMZ** : uniquement les services publiés, sur leurs ports exacts.
 3. **Outside → Inside** : **jamais** en direct. Rien. C'est le principe fondateur.
-4. **DMZ → Inside** : quasi rien — un serveur web compromis ne doit pas devenir une passerelle vers l'interne.
+4. **DMZ → Inside** : quasi rien, un serveur web compromis ne doit pas devenir une passerelle vers l'interne.
 
 ### La politique par défaut : tout est interdit
 
-Un pare-feu digne de ce nom applique le **deny all par défaut** : on n'écrit que ce qu'on **autorise**, tout le reste est jeté (et journalisé). C'est le deny implicite des ACL, érigé en philosophie. L'inverse — tout ouvrir puis bloquer au cas par cas — s'appelle une passoire administrée.
+Un pare-feu digne de ce nom applique le **deny all par défaut** : on n'écrit que ce qu'on **autorise**, tout le reste est jeté (et journalisé). C'est le deny implicite des ACL, érigé en philosophie. L'inverse, tout ouvrir puis bloquer au cas par cas, s'appelle une passoire administrée.
 
 ## Explication détaillée
 
@@ -81,7 +81,7 @@ Quel que soit le fabricant (Fortinet, Palo Alto, pfSense, Stormshield…), une r
 | Action | Allow / Deny | Verdict ? |
 | Log | Oui | Trace ? |
 
-Deux réflexes professionnels : nommer chaque règle avec sa **justification** (« Utilisateurs → intranet HTTPS — ticket #1234 »), et **journaliser les deny** — c'est dans ces logs qu'on voit les scans, les malwares qui tentent de sortir, et les erreurs de configuration.
+Deux réflexes professionnels : nommer chaque règle avec sa **justification** (« Utilisateurs → intranet HTTPS, ticket #1234 »), et **journaliser les deny**, c'est dans ces logs qu'on voit les scans, les malwares qui tentent de sortir, et les erreurs de configuration.
 
 ### Le pare-feu nouvelle génération (NGFW)
 
@@ -93,7 +93,7 @@ Le stateful classique raisonne en adresses et en ports. Problème moderne : *tou
 - **Inspection TLS** : déchiffrer (avec les précautions légales qui s'imposent) pour inspecter le contenu.
 - **Identité** : des règles par utilisateur/groupe (« le groupe RH peut… »), plus seulement par adresse IP.
 
-Tu retrouveras ces briques au module IDS/IPS — retiens pour l'instant l'idée : **le port ne dit plus ce que fait le trafic ; le NGFW va vérifier.**
+Tu retrouveras ces briques au module IDS/IPS, retiens pour l'instant l'idée : **le port ne dit plus ce que fait le trafic ; le NGFW va vérifier.**
 
 ### Le NAT et le mythe de la sécurité
 
@@ -103,20 +103,20 @@ Le NAT (vu au module IPv4) empêche *accidentellement* les connexions entrantes 
 
 ### Publier un site web sans s'exposer
 
-La direction veut un site vitrine hébergé en interne. L'architecture correcte : le serveur en **DMZ**, une règle Outside → DMZ limitée à TCP/443 vers cette seule machine, aucun flux DMZ → Inside (sauf, par exemple, la sauvegarde initiée *depuis* l'interne). Si le site se fait compromettre — ça arrive —, l'attaquant est enfermé dans la DMZ : il ne voit ni l'AD, ni les partages, ni les postes. Comparaison avec l'architecture naïve (serveur dans le LAN + redirection de port) : la même compromission donnerait un pied *à l'intérieur*.
+La direction veut un site vitrine hébergé en interne. L'architecture correcte : le serveur en **DMZ**, une règle Outside → DMZ limitée à TCP/443 vers cette seule machine, aucun flux DMZ → Inside (sauf, par exemple, la sauvegarde initiée *depuis* l'interne). Si le site se fait compromettre, ça arrive, l'attaquant est enfermé dans la DMZ : il ne voit ni l'AD, ni les partages, ni les postes. Comparaison avec l'architecture naïve (serveur dans le LAN + redirection de port) : la même compromission donnerait un pied *à l'intérieur*.
 
 ### Le malware trahi par les logs de deny
 
-Un lundi matin, les logs du pare-feu montrent un poste qui tente 4 000 connexions sortantes vers le port 445 d'adresses Internet aléatoires — toutes bloquées par la politique (SMB sortant : deny). Le poste était infecté par un ver qui cherchait à se propager. Sans **journalisation des deny**, personne n'aurait rien vu : c'est la règle qui bloque *et* qui prévient. Le filtrage sortant n'est pas une paranoïa, c'est un système d'alarme.
+Un lundi matin, les logs du pare-feu montrent un poste qui tente 4 000 connexions sortantes vers le port 445 d'adresses Internet aléatoires, toutes bloquées par la politique (SMB sortant : deny). Le poste était infecté par un ver qui cherchait à se propager. Sans **journalisation des deny**, personne n'aurait rien vu : c'est la règle qui bloque *et* qui prévient. Le filtrage sortant n'est pas une paranoïa, c'est un système d'alarme.
 
 ## Erreurs fréquentes
 
 :::erreur
-**Croire que le NAT protège.** Le NAT traduit, il ne filtre pas. Il n'arrête aucune connexion sortante (celles des malwares), n'inspecte rien et ne journalise rien. La protection vient de la politique de filtrage stateful — qui tourne, elle, sur le pare-feu.
+**Croire que le NAT protège.** Le NAT traduit, il ne filtre pas. Il n'arrête aucune connexion sortante (celles des malwares), n'inspecte rien et ne journalise rien. La protection vient de la politique de filtrage stateful, qui tourne, elle, sur le pare-feu.
 :::
 
 :::erreur
-**Ne filtrer que le trafic entrant.** Le trafic **sortant** est celui des malwares qui téléphonent maison, des données qui s'exfiltrent, des utilisateurs qui contournent. Une politique sérieuse définit aussi ce qui a le droit de sortir — et journalise le reste.
+**Ne filtrer que le trafic entrant.** Le trafic **sortant** est celui des malwares qui téléphonent maison, des données qui s'exfiltrent, des utilisateurs qui contournent. Une politique sérieuse définit aussi ce qui a le droit de sortir, et journalise le reste.
 :::
 
 :::erreur
@@ -130,11 +130,11 @@ Un lundi matin, les logs du pare-feu montrent un poste qui tente 4 000 connexion
 ## Résumé
 
 :::resume
-- **Stateful** = table de connexions : le retour d'une connexion autorisée passe automatiquement, le reste est jeté — la grande limite du stateless est levée.
+- **Stateful** = table de connexions : le retour d'une connexion autorisée passe automatiquement, le reste est jeté, la grande limite du stateless est levée.
 - Architecture en **zones** : inside (confiance), outside (zéro confiance), **DMZ** pour les services exposés ; Outside → Inside en direct : jamais.
 - **Deny all par défaut** : on n'écrit que ce qu'on autorise ; on **journalise les deny**.
-- Une règle = source, destination, service, action, log — nommée et justifiée.
-- **NGFW** : applicatif, URL, IPS, identité — parce que le port 443 ne dit plus rien. Et le **NAT n'est pas une mesure de sécurité**.
+- Une règle = source, destination, service, action, log, nommée et justifiée.
+- **NGFW** : applicatif, URL, IPS, identité, parce que le port 443 ne dit plus rien. Et le **NAT n'est pas une mesure de sécurité**.
 :::
 
 ## Validation

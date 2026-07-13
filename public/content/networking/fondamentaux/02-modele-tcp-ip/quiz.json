@@ -1,6 +1,6 @@
 {
   "id": "net.fond.tcpip.quiz",
-  "title": "Quiz — Le modèle TCP/IP",
+  "title": "Quiz, Le modèle TCP/IP",
   "xp": 40,
   "questions": [
     {
@@ -22,10 +22,10 @@
       "id": "tcpip-q2",
       "prompt": "La couche « Internet » du modèle TCP/IP correspond à quelle couche OSI ?",
       "choices": [
-        { "id": "a", "text": "Couche 2 — Liaison" },
-        { "id": "b", "text": "Couche 3 — Réseau" },
-        { "id": "c", "text": "Couche 4 — Transport" },
-        { "id": "d", "text": "Couche 7 — Application" }
+        { "id": "a", "text": "Couche 2, Liaison" },
+        { "id": "b", "text": "Couche 3, Réseau" },
+        { "id": "c", "text": "Couche 4, Transport" },
+        { "id": "d", "text": "Couche 7, Application" }
       ],
       "correct": ["b"],
       "explanation": "La couche Internet héberge IP et le routage : c'est l'équivalent exact de la couche 3 OSI (Réseau). C'est là que travaillent les routeurs.",
@@ -63,7 +63,7 @@
     {
       "type": "mcq",
       "id": "tcpip-q5",
-      "prompt": "Associe le bon port : SSH, HTTPS, DNS — dans cet ordre.",
+      "prompt": "Associe le bon port : SSH, HTTPS, DNS, dans cet ordre.",
       "choices": [
         { "id": "a", "text": "22, 443, 53" },
         { "id": "b", "text": "23, 80, 67" },
@@ -94,7 +94,7 @@
       "type": "open",
       "id": "tcpip-q8",
       "prompt": "Un collègue te demande pourquoi la visioconférence de l'entreprise utilise UDP alors que « TCP est plus fiable ». Rédige ta réponse en 3-4 phrases.",
-      "modelAnswer": "TCP garantit la livraison en retransmettant les données perdues, mais cette retransmission prend du temps. En visioconférence, une image qui arrive avec deux secondes de retard est inutile : mieux vaut l'ignorer et afficher la suivante. UDP envoie les données sans attendre d'accusé de réception, ce qui minimise la latence — exactement ce dont le temps réel a besoin. La « fiabilité » de TCP serait ici un défaut : elle transformerait chaque perte de paquet en gel d'image, alors qu'avec UDP on a juste une micro-saccade.",
+      "modelAnswer": "TCP garantit la livraison en retransmettant les données perdues, mais cette retransmission prend du temps. En visioconférence, une image qui arrive avec deux secondes de retard est inutile : mieux vaut l'ignorer et afficher la suivante. UDP envoie les données sans attendre d'accusé de réception, ce qui minimise la latence, exactement ce dont le temps réel a besoin. La « fiabilité » de TCP serait ici un défaut : elle transformerait chaque perte de paquet en gel d'image, alors qu'avec UDP on a juste une micro-saccade.",
       "explanation": "Les points clés : (1) la retransmission TCP introduit de la latence, (2) en temps réel une donnée en retard est sans valeur, (3) UDP privilégie la latence minimale et laisse l'application tolérer les pertes.",
       "skillIds": ["net.tcpip"]
     }

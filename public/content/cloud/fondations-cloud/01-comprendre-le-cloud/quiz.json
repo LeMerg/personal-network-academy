@@ -1,6 +1,6 @@
 {
   "id": "cloud.f.concepts.quiz",
-  "title": "Quiz — Comprendre le cloud",
+  "title": "Quiz, Comprendre le cloud",
   "xp": 40,
   "questions": [
     {
@@ -14,7 +14,7 @@
         { "id": "d", "text": "Un organisme de certification" }
       ],
       "correct": ["b"],
-      "explanation": "En IaaS, on te loue l'infrastructure (VM, disque, réseau) mais TU gères l'OS, les applications et leurs correctifs — comme tes VM VirtualBox, mais chez Amazon ou Microsoft. Le fournisseur ne gère que le matériel et l'hyperviseur. C'est le modèle le plus proche de ton travail actuel.",
+      "explanation": "En IaaS, on te loue l'infrastructure (VM, disque, réseau) mais TU gères l'OS, les applications et leurs correctifs, comme tes VM VirtualBox, mais chez Amazon ou Microsoft. Le fournisseur ne gère que le matériel et l'hyperviseur. C'est le modèle le plus proche de ton travail actuel.",
       "skillIds": ["cloud.azure", "cloud.aws"]
     },
     {
@@ -28,7 +28,7 @@
         { "id": "d", "text": "Cloud privé" }
       ],
       "correct": ["c"],
-      "explanation": "SaaS (Software as a Service) : une application complète, prête à l'emploi, que tu utilises sans rien gérer — ni serveur, ni OS, ni mises à jour. Le fournisseur gère tout. IaaS te loue des VM, PaaS une plateforme pour ton code.",
+      "explanation": "SaaS (Software as a Service) : une application complète, prête à l'emploi, que tu utilises sans rien gérer, ni serveur, ni OS, ni mises à jour. Le fournisseur gère tout. IaaS te loue des VM, PaaS une plateforme pour ton code.",
       "skillIds": ["cloud.azure", "cloud.aws"]
     },
     {
@@ -42,7 +42,7 @@
         { "id": "d", "text": "On achète les serveurs à crédit" }
       ],
       "correct": ["a"],
-      "explanation": "CapEx (dépense d'investissement) = acheter des serveurs qui se déprécient ; OpEx (dépense de fonctionnement) = louer et payer à l'usage. Plus de gros achat initial ni de salle serveurs, mais une facture mensuelle à surveiller de près — une ressource oubliée facture 24h/24.",
+      "explanation": "CapEx (dépense d'investissement) = acheter des serveurs qui se déprécient ; OpEx (dépense de fonctionnement) = louer et payer à l'usage. Plus de gros achat initial ni de salle serveurs, mais une facture mensuelle à surveiller de près, une ressource oubliée facture 24h/24.",
       "skillIds": ["cloud.azure", "cloud.aws"]
     },
     {
@@ -84,7 +84,7 @@
         { "id": "d", "text": "Un fournisseur qui n'existe que sur Linux" }
       ],
       "correct": ["a"],
-      "explanation": "Azure (Microsoft) est le roi de l'entreprise et s'intègre naturellement à Windows et AD : Entra ID prolonge ton annuaire. AWS reste le leader du marché. Mais les concepts sont identiques partout — une VM reste une VM : apprends-les une fois, transpose partout.",
+      "explanation": "Azure (Microsoft) est le roi de l'entreprise et s'intègre naturellement à Windows et AD : Entra ID prolonge ton annuaire. AWS reste le leader du marché. Mais les concepts sont identiques partout, une VM reste une VM : apprends-les une fois, transpose partout.",
       "skillIds": ["cloud.azure"]
     },
     {
@@ -92,7 +92,7 @@
       "id": "clc-q7",
       "prompt": "Migrer vers le cloud garantit toujours de payer moins cher que d'acheter ses propres serveurs.",
       "answer": false,
-      "explanation": "Faux : le pay-as-you-go est avantageux pour un usage variable ou débutant, mais une charge lourde et constante 24h/24 peut coûter plus qu'un serveur acheté. Le cloud vend surtout de la souplesse, de la rapidité et l'absence d'investissement initial — pas systématiquement le prix le plus bas.",
+      "explanation": "Faux : le pay-as-you-go est avantageux pour un usage variable ou débutant, mais une charge lourde et constante 24h/24 peut coûter plus qu'un serveur acheté. Le cloud vend surtout de la souplesse, de la rapidité et l'absence d'investissement initial, pas systématiquement le prix le plus bas.",
       "skillIds": ["cloud.azure", "cloud.aws"]
     },
     {
@@ -100,14 +100,14 @@
       "id": "clc-q8",
       "prompt": "La plupart des grandes fuites de données « cloud » sont dues à des piratages de l'infrastructure du fournisseur.",
       "answer": false,
-      "explanation": "Faux : la quasi-totalité sont des erreurs de configuration du CLIENT — un stockage laissé public, un accès trop permissif, une VM non patchée. Le fournisseur avait sécurisé son infrastructure ; le client avait négligé sa part. C'est le modèle de responsabilité partagée qui se rappelle au mauvais souvenir.",
+      "explanation": "Faux : la quasi-totalité sont des erreurs de configuration du CLIENT, un stockage laissé public, un accès trop permissif, une VM non patchée. Le fournisseur avait sécurisé son infrastructure ; le client avait négligé sa part. C'est le modèle de responsabilité partagée qui se rappelle au mauvais souvenir.",
       "skillIds": ["cloud.azure", "cloud.aws"]
     },
     {
       "type": "open",
       "id": "clc-q9",
       "prompt": "Un dirigeant te dit : « on passe tout dans le cloud, comme ça la sécurité n'est plus notre problème, c'est celui du fournisseur ». Corrige cette idée en expliquant le modèle de responsabilité partagée.",
-      "modelAnswer": "C'est une idée dangereuse : dans le cloud, la sécurité est PARTAGÉE, jamais entièrement déléguée. Le fournisseur est responsable de la sécurité DU cloud — les datacenters physiques, le matériel, le réseau de base, l'hyperviseur. Mais nous restons responsables de la sécurité DANS le cloud : nos données, la gestion de nos accès (qui peut faire quoi), la configuration de nos ressources, et en IaaS le système d'exploitation et ses mises à jour. Concrètement, si on laisse un stockage en accès public ou une VM non patchée, la fuite qui en résulte est de NOTRE responsabilité, pas de celle du fournisseur — et c'est précisément l'origine de la grande majorité des fuites de données cloud médiatisées. La formule à retenir : le fournisseur sécurise le cloud, le client sécurise ce qu'il met dedans. Migrer vers le cloud déplace la frontière de nos responsabilités, il ne les supprime pas.",
+      "modelAnswer": "C'est une idée dangereuse : dans le cloud, la sécurité est PARTAGÉE, jamais entièrement déléguée. Le fournisseur est responsable de la sécurité DU cloud, les datacenters physiques, le matériel, le réseau de base, l'hyperviseur. Mais nous restons responsables de la sécurité DANS le cloud : nos données, la gestion de nos accès (qui peut faire quoi), la configuration de nos ressources, et en IaaS le système d'exploitation et ses mises à jour. Concrètement, si on laisse un stockage en accès public ou une VM non patchée, la fuite qui en résulte est de NOTRE responsabilité, pas de celle du fournisseur, et c'est précisément l'origine de la grande majorité des fuites de données cloud médiatisées. La formule à retenir : le fournisseur sécurise le cloud, le client sécurise ce qu'il met dedans. Migrer vers le cloud déplace la frontière de nos responsabilités, il ne les supprime pas.",
       "explanation": "Les attendus : réfuter l'idée de délégation totale, distinguer sécurité DU cloud (fournisseur : physique, matériel, hyperviseur) et sécurité DANS le cloud (client : données, accès, config, OS en IaaS), et illustrer par le fait que les fuites viennent surtout d'erreurs client.",
       "skillIds": ["cloud.azure", "cloud.aws"]
     }

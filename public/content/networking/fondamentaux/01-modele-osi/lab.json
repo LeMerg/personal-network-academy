@@ -17,7 +17,7 @@
     },
     {
       "title": "Capturer du trafic HTTP non chiffré",
-      "instructions": "Double-clique sur ton interface active pour démarrer la capture. Dans ton navigateur, visite http://neverssl.com (un site volontairement en HTTP, sans chiffrement — parfait pour l'analyse). Reviens dans Wireshark et arrête la capture (bouton carré rouge).",
+      "instructions": "Double-clique sur ton interface active pour démarrer la capture. Dans ton navigateur, visite http://neverssl.com (un site volontairement en HTTP, sans chiffrement, parfait pour l'analyse). Reviens dans Wireshark et arrête la capture (bouton carré rouge).",
       "hint": "Si tu visites un site en HTTPS, la couche 7 sera chiffrée par TLS et illisible. C'est justement pour ça qu'on utilise neverssl.com pour cet exercice."
     },
     {
@@ -27,7 +27,7 @@
     },
     {
       "title": "Disséquer les 4 niveaux d'encapsulation",
-      "instructions": "Dans le panneau du milieu, déplie une par une les sections : « Ethernet II » (couche 2 — note les adresses MAC source et destination), « Internet Protocol » (couche 3 — note les adresses IP), « Transmission Control Protocol » (couche 4 — note les ports source et destination), « Hypertext Transfer Protocol » (couche 7 — la requête elle-même). Note ces valeurs dans tes notes de lab.",
+      "instructions": "Dans le panneau du milieu, déplie une par une les sections : « Ethernet II » (couche 2, note les adresses MAC source et destination), « Internet Protocol » (couche 3, note les adresses IP), « Transmission Control Protocol » (couche 4, note les ports source et destination), « Hypertext Transfer Protocol » (couche 7, la requête elle-même). Note ces valeurs dans tes notes de lab.",
       "hint": "Clique sur chaque section : Wireshark surligne en bas les octets bruts correspondants dans la trame. Tu vois littéralement les en-têtes emboîtés les uns dans les autres."
     },
     {
@@ -42,5 +42,5 @@
     { "id": "v3", "criterion": "J'ai noté les adresses MAC, IP et les ports de la requête dans mes notes." },
     { "id": "v4", "criterion": "J'ai vérifié que la MAC de destination est celle de ma passerelle et je sais expliquer pourquoi." }
   ],
-  "debrief": "Ce que tu viens de voir est la matérialisation exacte de la leçon : la trame Ethernet (couche 2) contient le paquet IP (couche 3), qui contient le segment TCP (couche 4), qui contient la requête HTTP (couche 7). Wireshark présente les couches dans l'ordre où elles apparaissent sur le fil — c'est-à-dire dans l'ordre de désencapsulation. Tu as aussi vérifié un point qui piège beaucoup de débutants : la MAC de destination d'une trame sortante est celle de la passerelle, pas du serveur final. Garde ce réflexe Wireshark : c'est l'outil n°1 pour transformer une intuition réseau en preuve concrète."
+  "debrief": "Ce que tu viens de voir est la matérialisation exacte de la leçon : la trame Ethernet (couche 2) contient le paquet IP (couche 3), qui contient le segment TCP (couche 4), qui contient la requête HTTP (couche 7). Wireshark présente les couches dans l'ordre où elles apparaissent sur le fil, c'est-à-dire dans l'ordre de désencapsulation. Tu as aussi vérifié un point qui piège beaucoup de débutants : la MAC de destination d'une trame sortante est celle de la passerelle, pas du serveur final. Garde ce réflexe Wireshark : c'est l'outil n°1 pour transformer une intuition réseau en preuve concrète."
 }

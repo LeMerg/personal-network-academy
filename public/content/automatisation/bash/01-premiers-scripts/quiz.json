@@ -1,6 +1,6 @@
 {
   "id": "auto.sh.bases.quiz",
-  "title": "Quiz — Premiers scripts Bash",
+  "title": "Quiz, Premiers scripts Bash",
   "xp": 40,
   "questions": [
     {
@@ -14,7 +14,7 @@
         { "id": "d", "text": "Elle affiche le chemin de bash" }
       ],
       "correct": ["b"],
-      "explanation": "Le shebang (#!) en première ligne désigne l'interpréteur : ici /bin/bash. Sans lui, le script peut être exécuté par un autre shell aux comportements différents. Il ne rend pas le fichier exécutable — ça, c'est chmod +x.",
+      "explanation": "Le shebang (#!) en première ligne désigne l'interpréteur : ici /bin/bash. Sans lui, le script peut être exécuté par un autre shell aux comportements différents. Il ne rend pas le fichier exécutable, ça, c'est chmod +x.",
       "skillIds": ["auto.bash"]
     },
     {
@@ -28,7 +28,7 @@
         { "id": "d", "text": "Ça fonctionne parfaitement" }
       ],
       "correct": ["b"],
-      "explanation": "Avec des espaces, Bash lit « lance la commande var avec les arguments = et valeur » → « commande introuvable ». L'assignation s'écrit collée : var=\"valeur\". C'est LE piège n°1 du débutant, à l'opposé de la tolérance de PowerShell — et son message d'erreur se reconnaît à vie.",
+      "explanation": "Avec des espaces, Bash lit « lance la commande var avec les arguments = et valeur » → « commande introuvable ». L'assignation s'écrit collée : var=\"valeur\". C'est LE piège n°1 du débutant, à l'opposé de la tolérance de PowerShell, et son message d'erreur se reconnaît à vie.",
       "skillIds": ["auto.bash"]
     },
     {
@@ -37,7 +37,7 @@
       "prompt": "Que va afficher echo '$USER' (guillemets simples) pour l'utilisateur mergim ?",
       "choices": [
         { "id": "a", "text": "mergim" },
-        { "id": "b", "text": "$USER — les guillemets simples empêchent toute expansion" },
+        { "id": "b", "text": "$USER, les guillemets simples empêchent toute expansion" },
         { "id": "c", "text": "Une erreur de syntaxe" },
         { "id": "d", "text": "USER" }
       ],
@@ -84,7 +84,7 @@
         { "id": "d", "text": "C'est une erreur de syntaxe" }
       ],
       "correct": ["b"],
-      "explanation": "&& = « et si ça marche » : la deuxième commande dépend du succès (code 0) de la première. || fait l'inverse (« ou sinon », en cas d'échec). Deux opérateurs qui mettent de la logique dans une seule ligne — et un usage direct des codes de retour.",
+      "explanation": "&& = « et si ça marche » : la deuxième commande dépend du succès (code 0) de la première. || fait l'inverse (« ou sinon », en cas d'échec). Deux opérateurs qui mettent de la logique dans une seule ligne, et un usage direct des codes de retour.",
       "skillIds": ["auto.bash"]
     },
     {
@@ -106,9 +106,9 @@
     {
       "type": "open",
       "id": "shb-q9",
-      "prompt": "Écris (de tête) un script « ping-test.sh » qui prend un nom de serveur en argument, le ping une fois, et affiche « OK » si le serveur répond ou « INJOIGNABLE » sinon — en utilisant uniquement les notions de cette leçon (&&, ||).",
-      "modelAnswer": "#!/bin/bash\n# ping-test.sh — usage : ./ping-test.sh srv-web01\nserveur=\"$1\"\nping -c 1 \"$serveur\" > /dev/null && echo \"OK : $serveur répond\" || echo \"INJOIGNABLE : $serveur\"\n\nExplications : le shebang en première ligne ; l'argument $1 stocké dans une variable utilisée entre guillemets doubles ; ping -c 1 envoie un seul ping et renvoie 0 si le serveur répond ; la sortie est envoyée vers /dev/null pour ne garder que notre message ; && affiche OK en cas de succès (code 0), || affiche INJOIGNABLE sinon. Ne pas oublier chmod +x ping-test.sh avant ./ping-test.sh srv-web01.",
-      "explanation": "Les attendus : shebang, récupération de $1 (idéalement dans une variable quotée), ping -c 1, et l'usage des codes de retour via && / ||. Bonus : la redirection > /dev/null et le rappel chmod +x. La structure if arriverait à la leçon suivante — ici && / || suffisent.",
+      "prompt": "Écris (de tête) un script « ping-test.sh » qui prend un nom de serveur en argument, le ping une fois, et affiche « OK » si le serveur répond ou « INJOIGNABLE » sinon, en utilisant uniquement les notions de cette leçon (&&, ||).",
+      "modelAnswer": "#!/bin/bash\n# ping-test.sh, usage : ./ping-test.sh srv-web01\nserveur=\"$1\"\nping -c 1 \"$serveur\" > /dev/null && echo \"OK : $serveur répond\" || echo \"INJOIGNABLE : $serveur\"\n\nExplications : le shebang en première ligne ; l'argument $1 stocké dans une variable utilisée entre guillemets doubles ; ping -c 1 envoie un seul ping et renvoie 0 si le serveur répond ; la sortie est envoyée vers /dev/null pour ne garder que notre message ; && affiche OK en cas de succès (code 0), || affiche INJOIGNABLE sinon. Ne pas oublier chmod +x ping-test.sh avant ./ping-test.sh srv-web01.",
+      "explanation": "Les attendus : shebang, récupération de $1 (idéalement dans une variable quotée), ping -c 1, et l'usage des codes de retour via && / ||. Bonus : la redirection > /dev/null et le rappel chmod +x. La structure if arriverait à la leçon suivante, ici && / || suffisent.",
       "skillIds": ["auto.bash"]
     }
   ]

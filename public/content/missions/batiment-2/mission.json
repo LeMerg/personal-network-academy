@@ -22,8 +22,8 @@
     },
     {
       "title": "Formuler des hypothèses par couche",
-      "instructions": "Pour chaque couche 1 à 3, écris au moins une hypothèse plausible avec ce qui la confirmerait ou l'infirmerait. Exemples de format : « L1 — fibre inter-bâtiments dégradée : mais alors le trafic local du bât. 2 serait sain, or il ne l'est pas ». Classe tes hypothèses de la plus probable à la moins probable.",
-      "hint": "Candidats classiques : L1 — câble/SFP défectueux, interférences ; L2 — boucle de commutation (tempête de broadcast), switch saturé ou défaillant, négociation duplex ratée ; L3 — passerelle surchargée, conflit d'IP sur la passerelle. L'intermittence par vagues + tout le trafic touché + un seul bâtiment ressemble fort à un phénomène de couche 2 qui sature les équipements."
+      "instructions": "Pour chaque couche 1 à 3, écris au moins une hypothèse plausible avec ce qui la confirmerait ou l'infirmerait. Exemples de format : « L1, fibre inter-bâtiments dégradée : mais alors le trafic local du bât. 2 serait sain, or il ne l'est pas ». Classe tes hypothèses de la plus probable à la moins probable.",
+      "hint": "Candidats classiques : L1, câble/SFP défectueux, interférences ; L2, boucle de commutation (tempête de broadcast), switch saturé ou défaillant, négociation duplex ratée ; L3, passerelle surchargée, conflit d'IP sur la passerelle. L'intermittence par vagues + tout le trafic touché + un seul bâtiment ressemble fort à un phénomène de couche 2 qui sature les équipements."
     },
     {
       "title": "Construire le plan de tests",
@@ -33,7 +33,7 @@
     {
       "title": "Conclure : la cause",
       "instructions": "Scénario (à lire seulement après avoir écrit tes hypothèses) : sur place, les LED de tous les ports du switch de l'étage 2 clignotent frénétiquement et en cadence, le CPU du switch est à 98 %, et Wireshark montre 40 000 trames de broadcast par seconde. En interrogeant les équipes, tu apprends qu'un service a réaménagé son open space la semaine dernière. Sous un bureau, tu trouves un petit switch non administré à 20 € dont **deux ports sont reliés à deux prises murales différentes**. Rédige dans tes notes l'explication complète du phénomène : pourquoi ce branchement met-il à genoux tout le bâtiment ?",
-      "hint": "Deux prises murales reliées au même réseau via ce petit switch = une **boucle de couche 2**. Sans Spanning Tree pour la bloquer, chaque trame de broadcast tourne indéfiniment dans la boucle en se multipliant : c'est la tempête de broadcast. Les switches saturent, le trafic légitime ne passe plus — par vagues, selon l'activité broadcast du réseau."
+      "hint": "Deux prises murales reliées au même réseau via ce petit switch = une **boucle de couche 2**. Sans Spanning Tree pour la bloquer, chaque trame de broadcast tourne indéfiniment dans la boucle en se multipliant : c'est la tempête de broadcast. Les switches saturent, le trafic légitime ne passe plus, par vagues, selon l'activité broadcast du réseau."
     },
     {
       "title": "Remédier et prévenir",
@@ -48,5 +48,5 @@
     { "id": "v4", "criterion": "Je sais expliquer le mécanisme complet de la tempête de broadcast causée par la boucle." },
     { "id": "v5", "criterion": "J'ai proposé une remédiation immédiate et au moins 3 mesures préventives." }
   ],
-  "debrief": "Cette panne est un grand classique — presque un rite de passage. Ce qu'il faut en retenir dépasse la boucle L2 : c'est la **méthode** qui t'a mené à la cause. (1) Qualifier les faits avant de toucher quoi que ce soit. (2) Délimiter le périmètre : « seul le bâtiment 2, y compris en local » éliminait d'emblée Internet et le pare-feu. (3) Raisonner par couches, de bas en haut. (4) Confirmer par la mesure (compteurs, CPU, capture) plutôt que par l'intuition. Et côté ingénierie : un réseau d'entreprise sans Spanning Tree, BPDU Guard ni storm control n'est pas un réseau durci — n'importe quel switch à 20 € peut le mettre à terre. Tu recroiseras cette philosophie dans le module Switching avancé."
+  "debrief": "Cette panne est un grand classique, presque un rite de passage. Ce qu'il faut en retenir dépasse la boucle L2 : c'est la **méthode** qui t'a mené à la cause. (1) Qualifier les faits avant de toucher quoi que ce soit. (2) Délimiter le périmètre : « seul le bâtiment 2, y compris en local » éliminait d'emblée Internet et le pare-feu. (3) Raisonner par couches, de bas en haut. (4) Confirmer par la mesure (compteurs, CPU, capture) plutôt que par l'intuition. Et côté ingénierie : un réseau d'entreprise sans Spanning Tree, BPDU Guard ni storm control n'est pas un réseau durci, n'importe quel switch à 20 € peut le mettre à terre. Tu recroiseras cette philosophie dans le module Switching avancé."
 }

@@ -50,7 +50,7 @@ export function PracticePage() {
     <div className="fade-up">
       <PageHeader
         title="Labs & missions"
-        subtitle="La pratique se fait sur ton vrai matériel (Wireshark, VMs, Packet Tracer…) — ici tu as le scénario, les étapes, les indices et la validation."
+        subtitle="La pratique se fait sur ton vrai matériel (Wireshark, VMs, Packet Tracer…), ici tu as le scénario, les étapes, les indices et la validation."
       />
 
       <h2 className="mb-3 flex items-center gap-2 text-lg font-bold text-zinc-100">
@@ -63,7 +63,7 @@ export function PracticePage() {
       )}
 
       <h2 className="mt-8 mb-3 flex items-center gap-2 text-lg font-bold text-zinc-100">
-        <Compass size={18} className="text-amber-400" /> Missions — scénarios réels
+        <Compass size={18} className="text-amber-400" /> Missions, scénarios réels
       </h2>
       {missions.length === 0 ? (
         <EmptyState title="Aucune mission" message="Ajoute un dossier dans public/content/missions/." />

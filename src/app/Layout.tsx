@@ -130,7 +130,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="border-t border-zinc-800/80 p-4">
           <div className="mb-1.5 flex items-baseline justify-between">
             <span className="text-xs font-semibold text-indigo-300">
-              Niv. {levelInfo.current.level} — {levelInfo.current.name}
+              Niv. {levelInfo.current.level} · {levelInfo.current.name}
             </span>
             <span className="text-[11px] text-zinc-500">{totalXp} XP</span>
           </div>
@@ -148,7 +148,7 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
       </aside>
 
-      <div className="ml-60 flex-1">
+      <div className="ml-60 flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-14 items-center justify-end gap-4 border-b border-zinc-800/60 bg-zinc-950/80 px-6 backdrop-blur">
           <div className="flex items-center gap-1.5 text-sm text-zinc-400" title="Temps étudié aujourd'hui">
             <Clock size={15} className="text-cyan-400" />
@@ -162,7 +162,7 @@ export function Layout({ children }: { children: ReactNode }) {
             {streak} j
           </div>
         </header>
-        <main className="mx-auto max-w-5xl px-6 py-8">{children}</main>
+        <main className="mx-auto w-full max-w-5xl min-w-0 px-6 py-8">{children}</main>
       </div>
 
       <Toasts />

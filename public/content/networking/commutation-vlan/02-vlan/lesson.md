@@ -4,7 +4,7 @@ title: Les VLAN
 order: 2
 xp: 70
 estimatedMinutes: 35
-summary: Découper un switch en réseaux logiques étanches — le mécanisme qui donne vie à ton plan d'adressage.
+summary: Découper un switch en réseaux logiques étanches, le mécanisme qui donne vie à ton plan d'adressage.
 skills:
   - id: net.vlan
     weight: 1
@@ -31,20 +31,20 @@ Il manque le chaînon : comment faire respecter cette séparation **physiquement
 
 ### Le principe
 
-Un VLAN est un **domaine de broadcast logique**, identifié par un numéro (**VLAN ID**, de 1 à 4094). Chaque port d'accès du switch est affecté à un VLAN, et le switch applique alors une règle stricte : **une trame ne sort jamais de son VLAN**. Broadcasts, flooding, communications directes — tout reste confiné.
+Un VLAN est un **domaine de broadcast logique**, identifié par un numéro (**VLAN ID**, de 1 à 4094). Chaque port d'accès du switch est affecté à un VLAN, et le switch applique alors une règle stricte : **une trame ne sort jamais de son VLAN**. Broadcasts, flooding, communications directes, tout reste confiné.
 
 Résultat : un seul switch physique se comporte comme plusieurs switches indépendants. Le port 5 (VLAN 20, utilisateurs) et le port 6 (VLAN 23, invités) sont aussi étanches que s'ils étaient branchés sur deux équipements différents.
 
 ```mermaid
 flowchart TD
     subgraph S["Un seul switch physique"]
-        subgraph V20["VLAN 20 — Utilisateurs"]
+        subgraph V20["VLAN 20, Utilisateurs"]
             A["PC compta"] --- B["PC RH"]
         end
-        subgraph V22["VLAN 22 — Caméras"]
+        subgraph V22["VLAN 22, Caméras"]
             C["Caméra hall"] --- D["Badgeuse"]
         end
-        subgraph V23["VLAN 23 — Invités"]
+        subgraph V23["VLAN 23, Invités"]
             E["Portable visiteur"]
         end
     end
@@ -52,7 +52,7 @@ flowchart TD
 
 ### La règle d'or : 1 VLAN = 1 sous-réseau
 
-Le VLAN sépare au niveau 2, le sous-réseau sépare au niveau 3 — et les deux doivent **coïncider**. Chaque VLAN reçoit exactement un sous-réseau de ton plan d'adressage :
+Le VLAN sépare au niveau 2, le sous-réseau sépare au niveau 3, et les deux doivent **coïncider**. Chaque VLAN reçoit exactement un sous-réseau de ton plan d'adressage :
 
 | VLAN | Nom | Sous-réseau (plan du bâtiment 2) | Passerelle |
 |---|---|---|---|
@@ -67,7 +67,7 @@ Ton plan VLSM du lab précédent vient de trouver sa réalité physique. C'est e
 ### Les VLAN types d'une entreprise
 
 - **Data** : les postes utilisateurs, souvent un VLAN par service ou par étage.
-- **Voix** : les téléphones IP — trafic prioritaire (QoS), isolé des PC.
+- **Voix** : les téléphones IP, trafic prioritaire (QoS), isolé des PC.
 - **Management** : les interfaces d'administration des équipements (switches, bornes, ILO). Jamais accessible aux utilisateurs.
 - **Invités** : Internet et rien d'autre.
 - Et un **VLAN « poubelle »** (blackhole) : un VLAN inutilisé où l'on parque les ports non brassés.
@@ -76,7 +76,7 @@ Ton plan VLSM du lab précédent vient de trouver sa réalité physique. C'est e
 
 ### Configurer des VLAN (Cisco IOS)
 
-La syntaxe que tu utiliseras dans Packet Tracer — et sur du vrai matériel, c'est la même :
+La syntaxe que tu utiliseras dans Packet Tracer, et sur du vrai matériel, c'est la même :
 
 ```
 Switch> enable
@@ -96,7 +96,7 @@ Switch(config-if-range)# switchport mode access
 Switch(config-if-range)# switchport access vlan 20
 ```
 
-Et on vérifie — la commande que tu taperas mille fois :
+Et on vérifie, la commande que tu taperas mille fois :
 
 ```
 Switch# show vlan brief
@@ -108,7 +108,7 @@ VLAN Name          Status    Ports
 22   CAMERAS       active    Fa0/13 - Fa0/18
 ```
 
-`switchport mode access` fige le port en mode accès (une machine, un VLAN) — on verra le mode trunk dans la prochaine leçon.
+`switchport mode access` fige le port en mode accès (une machine, un VLAN), on verra le mode trunk dans la prochaine leçon.
 
 ### Pourquoi fuir le VLAN 1
 
@@ -129,13 +129,13 @@ Ports inutilisés : **éteints** et parqués dans un VLAN mort. On les réactive
 
 ### Ce que les VLAN ne font pas
 
-Deux machines de VLAN différents ne peuvent pas se parler — même en connaissant leurs IP, même sur le même switch. Pour communiquer, il faut **remonter en couche 3** : un routeur ou un switch L3. C'est l'objet de la prochaine leçon (routage inter-VLAN). Un VLAN n'est donc pas un pare-feu : il isole, mais dès que le routage inter-VLAN existe, ce sont les **ACL / règles de pare-feu** qui décident qui parle à qui.
+Deux machines de VLAN différents ne peuvent pas se parler, même en connaissant leurs IP, même sur le même switch. Pour communiquer, il faut **remonter en couche 3** : un routeur ou un switch L3. C'est l'objet de la prochaine leçon (routage inter-VLAN). Un VLAN n'est donc pas un pare-feu : il isole, mais dès que le routage inter-VLAN existe, ce sont les **ACL / règles de pare-feu** qui décident qui parle à qui.
 
 ## Exemples réels
 
 ### Le Wi-Fi invités réellement isolé
 
-Sans VLAN : la borne Wi-Fi invités branchée sur le switch met les visiteurs **dans le même domaine de broadcast** que les serveurs — un scan réseau depuis un téléphone visiteur voit tout. Avec VLAN 23 + sous-réseau dédié + règle de pare-feu « invités → Internet uniquement », le visiteur ne voit rien d'autre que sa passerelle. C'est la différence entre un réseau d'amateur et un réseau d'entreprise.
+Sans VLAN : la borne Wi-Fi invités branchée sur le switch met les visiteurs **dans le même domaine de broadcast** que les serveurs, un scan réseau depuis un téléphone visiteur voit tout. Avec VLAN 23 + sous-réseau dédié + règle de pare-feu « invités → Internet uniquement », le visiteur ne voit rien d'autre que sa passerelle. C'est la différence entre un réseau d'amateur et un réseau d'entreprise.
 
 ### La prise « morte » qui n'en est pas une
 
@@ -152,14 +152,14 @@ Ticket : « la prise 2.17 ne marche pas ». Sur le switch : `show interface fa0/
 :::
 
 :::erreur
-**Vendre le VLAN comme une mesure de sécurité suffisante.** L'isolation L2 est réelle, mais dès qu'un routeur relie les VLAN, tout circule — sauf si des ACL le filtrent. La segmentation est le squelette de la sécurité ; le filtrage en est le muscle.
+**Vendre le VLAN comme une mesure de sécurité suffisante.** L'isolation L2 est réelle, mais dès qu'un routeur relie les VLAN, tout circule, sauf si des ACL le filtrent. La segmentation est le squelette de la sécurité ; le filtrage en est le muscle.
 :::
 
 ## Résumé
 
 :::resume
 - Un VLAN = un **domaine de broadcast logique** (ID 1-4094) : les trames ne sortent jamais de leur VLAN.
-- **1 VLAN = 1 sous-réseau IP** — ton plan d'adressage et ton plan VLAN sont les deux faces du même document.
+- **1 VLAN = 1 sous-réseau IP**, ton plan d'adressage et ton plan VLAN sont les deux faces du même document.
 - Config Cisco : `vlan 20` + `name`, puis `switchport mode access` + `switchport access vlan 20` ; vérification : `show vlan brief`.
 - Hygiène : VLAN 1 banni, management dédié, ports inutilisés en shutdown dans un VLAN blackhole.
 - Les VLAN isolent mais **ne routent pas et ne filtrent pas** : inter-VLAN = couche 3 (leçon suivante) + ACL.

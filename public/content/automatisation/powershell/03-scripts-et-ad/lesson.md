@@ -4,7 +4,7 @@ title: Scripts et administration AD
 order: 3
 xp: 80
 estimatedMinutes: 45
-summary: Du one-liner au script — variables, boucles, -WhatIf, et les cmdlets Active Directory qui créent 50 comptes pendant ta pause café.
+summary: Du one-liner au script, variables, boucles, -WhatIf, et les cmdlets Active Directory qui créent 50 comptes pendant ta pause café.
 skills:
   - id: auto.powershell
     weight: 0.75
@@ -15,13 +15,13 @@ prerequisites: [auto.ps.pipeline]
 
 ## Introduction
 
-Tes one-liners répondent à des questions. Les **scripts** exécutent des chantiers : créer les 20 comptes de la nouvelle agence, désactiver les comptes dormants chaque mois, produire le rapport d'audit chaque lundi. Un script, c'est un one-liner qui a grandi : des variables, des boucles, des décisions — et surtout, la **reproductibilité**. Écrit une fois, testé une fois, il s'exécute cent fois sans erreur de fatigue.
+Tes one-liners répondent à des questions. Les **scripts** exécutent des chantiers : créer les 20 comptes de la nouvelle agence, désactiver les comptes dormants chaque mois, produire le rapport d'audit chaque lundi. Un script, c'est un one-liner qui a grandi : des variables, des boucles, des décisions, et surtout, la **reproductibilité**. Écrit une fois, testé une fois, il s'exécute cent fois sans erreur de fatigue.
 
-Cette leçon t'apporte les briques minimales du script (pas un cours de programmation — juste ce qu'un administrateur utilise vraiment), puis les branche sur le module **Active Directory** : les cmdlets qui pilotent ton annuaire. À la fin, le lab te fera vivre le moment fondateur de tout administrateur : regarder son script créer des comptes plus vite qu'on ne peut cliquer.
+Cette leçon t'apporte les briques minimales du script (pas un cours de programmation, juste ce qu'un administrateur utilise vraiment), puis les branche sur le module **Active Directory** : les cmdlets qui pilotent ton annuaire. À la fin, le lab te fera vivre le moment fondateur de tout administrateur : regarder son script créer des comptes plus vite qu'on ne peut cliquer.
 
 :::objectifs
 - Utiliser variables, conditions (`if`) et boucles (`foreach`) dans un fichier `.ps1`.
-- Comprendre la **politique d'exécution** — et pourquoi ce n'est pas une mesure de sécurité.
+- Comprendre la **politique d'exécution**, et pourquoi ce n'est pas une mesure de sécurité.
 - Tester sans risque avec **`-WhatIf`** avant toute action de masse.
 - Piloter l'annuaire : `Get-ADUser`, `New-ADUser`, `Add-ADGroupMember`.
 - Industrialiser avec **`Import-Csv`** : un fichier RH en entrée, des comptes en sortie.
@@ -51,7 +51,7 @@ foreach ($utilisateur in $listeUtilisateurs) {
 }
 ```
 
-Note la syntaxe `$($utilisateur.Nom)` dans une chaîne : les **sous-expressions** permettent d'insérer une propriété dans du texte. Et le `#` ouvre un commentaire — un script sans commentaires est un script qu'on réécrira dans un an faute de le comprendre.
+Note la syntaxe `$($utilisateur.Nom)` dans une chaîne : les **sous-expressions** permettent d'insérer une propriété dans du texte. Et le `#` ouvre un commentaire, un script sans commentaires est un script qu'on réécrira dans un an faute de le comprendre.
 
 ### La politique d'exécution
 
@@ -62,11 +62,11 @@ Get-ExecutionPolicy                        # Restricted par défaut sur un poste
 Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
 
-`RemoteSigned` est le réglage courant : tes scripts locaux s'exécutent, ceux téléchargés d'Internet doivent être signés. Point important, souvent mal compris : **ce n'est pas une frontière de sécurité** (elle se contourne trivialement) — c'est une protection contre les *accidents*, pas contre les attaquants. La vraie sécurité des scripts, c'est de savoir ce qu'ils font avant de les lancer.
+`RemoteSigned` est le réglage courant : tes scripts locaux s'exécutent, ceux téléchargés d'Internet doivent être signés. Point important, souvent mal compris : **ce n'est pas une frontière de sécurité** (elle se contourne trivialement), c'est une protection contre les *accidents*, pas contre les attaquants. La vraie sécurité des scripts, c'est de savoir ce qu'ils font avant de les lancer.
 
 ### -WhatIf : le filet de sécurité
 
-La cmdlet la plus précieuse de cette leçon n'en est pas une — c'est un **paramètre**. Presque toutes les cmdlets qui modifient quelque chose acceptent `-WhatIf` : elles *décrivent* ce qu'elles feraient, **sans le faire**.
+La cmdlet la plus précieuse de cette leçon n'en est pas une, c'est un **paramètre**. Presque toutes les cmdlets qui modifient quelque chose acceptent `-WhatIf` : elles *décrivent* ce qu'elles feraient, **sans le faire**.
 
 ```powershell
 Remove-ADUser a.martin -WhatIf
@@ -114,7 +114,7 @@ Julie;Perrin;Comptabilite
 Karim;Benali;Direction
 ```
 
-`Import-Csv` le transforme en **objets** — une ligne = un objet, une colonne = une propriété :
+`Import-Csv` le transforme en **objets**, une ligne = un objet, une colonne = une propriété :
 
 ```powershell
 $embauches = Import-Csv C:\RH\embauches.csv -Delimiter ";"
@@ -129,24 +129,24 @@ foreach ($p in $embauches) {
 }
 ```
 
-Douze lignes : les comptes se créent, nommés selon la convention (`j.perrin`), rangés dans la bonne OU, ajoutés au bon groupe métier — donc, par AGDLP, avec leurs droits et leurs lecteurs réseau dès la première connexion. Vingt embauches ou deux cents : le même script, la même durée de rédaction. **C'est ça, l'automatisation.**
+Douze lignes : les comptes se créent, nommés selon la convention (`j.perrin`), rangés dans la bonne OU, ajoutés au bon groupe métier, donc, par AGDLP, avec leurs droits et leurs lecteurs réseau dès la première connexion. Vingt embauches ou deux cents : le même script, la même durée de rédaction. **C'est ça, l'automatisation.**
 
 :::attention
-`-Delimiter ";"` : Excel en français exporte les CSV avec des points-virgules, pas des virgules. L'oublier donne un seul champ difforme par ligne — le premier bug de tout débutant francophone.
+`-Delimiter ";"` : Excel en français exporte les CSV avec des points-virgules, pas des virgules. L'oublier donne un seul champ difforme par ligne, le premier bug de tout débutant francophone.
 :::
 
 ### Aller plus loin : à distance et planifié
 
 Deux portes que tu ouvriras plus tard, à connaître de nom :
 
-- **`Invoke-Command -ComputerName SRV-FIC01 -ScriptBlock { ... }`** : exécuter du PowerShell **sur une autre machine** (via WinRM). C'est ainsi qu'on administre 50 serveurs depuis sa console — la promesse « gérer cinquante au prix d'un » tient dans cette cmdlet.
+- **`Invoke-Command -ComputerName SRV-FIC01 -ScriptBlock { ... }`** : exécuter du PowerShell **sur une autre machine** (via WinRM). C'est ainsi qu'on administre 50 serveurs depuis sa console, la promesse « gérer cinquante au prix d'un » tient dans cette cmdlet.
 - **Le Planificateur de tâches** : un script + un déclencheur = un rapport qui arrive tout seul chaque lundi matin. L'automatisation complète, c'est un script que plus personne ne lance.
 
 ## Exemples réels
 
 ### La rentrée de septembre
 
-Une collectivité accueille 120 saisonniers chaque été. Avant : trois jours de clics pour les créer, des fautes de frappe dans les noms, des comptes oubliés dans la mauvaise OU. Depuis le script CSV : les RH remplissent le fichier, l'admin lance le script avec `-WhatIf`, relit les 120 lignes annoncées, retire le `-WhatIf` — **huit minutes**, zéro erreur, et la sortie du script sert de compte-rendu. Le script a été écrit une fois, il y a trois ans.
+Une collectivité accueille 120 saisonniers chaque été. Avant : trois jours de clics pour les créer, des fautes de frappe dans les noms, des comptes oubliés dans la mauvaise OU. Depuis le script CSV : les RH remplissent le fichier, l'admin lance le script avec `-WhatIf`, relit les 120 lignes annoncées, retire le `-WhatIf`, **huit minutes**, zéro erreur, et la sortie du script sert de compte-rendu. Le script a été écrit une fois, il y a trois ans.
 
 ### Le -WhatIf qui a sauvé la nuit
 
@@ -155,7 +155,7 @@ Un script de nettoyage devait désactiver les comptes inactifs depuis 90 jours. 
 ## Erreurs fréquentes
 
 :::erreur
-**Lancer une action de masse sans `-WhatIf`.** Un script qui modifie ou supprime s'exécute toujours d'abord à blanc, et on lit *chaque* ligne annoncée. L'automatisation amplifie tout — les réussites comme les catastrophes.
+**Lancer une action de masse sans `-WhatIf`.** Un script qui modifie ou supprime s'exécute toujours d'abord à blanc, et on lit *chaque* ligne annoncée. L'automatisation amplifie tout, les réussites comme les catastrophes.
 :::
 
 :::erreur
@@ -174,7 +174,7 @@ Un script de nettoyage devait désactiver les comptes inactifs depuis 90 jours. 
 
 :::resume
 - Un script = variables, `if`, `foreach` dans un `.ps1` commenté ; `$($objet.Propriete)` insère une propriété dans une chaîne.
-- Politique d'exécution : `RemoteSigned` en usage courant — un garde-fou anti-accident, **pas** une frontière de sécurité.
+- Politique d'exécution : `RemoteSigned` en usage courant, un garde-fou anti-accident, **pas** une frontière de sécurité.
 - **`-WhatIf` avant toute action de masse** : la cmdlet décrit sans agir ; on lit, puis on retire le paramètre. `-Confirm` pour valider objet par objet.
 - Module AD : `Get-ADUser -Filter`, `New-ADUser` (avec `-Path` vers l'OU, SecureString, `-ChangePasswordAtLogon`), `Add-ADGroupMember`.
 - **`Import-Csv -Delimiter ";"`** transforme un fichier RH en objets → une boucle `foreach` crée les comptes, convention de nommage et groupes AGDLP compris.

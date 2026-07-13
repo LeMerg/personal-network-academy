@@ -116,6 +116,11 @@ export function Markdown({ children }: { children: string }) {
             }
             return <pre>{props.children}</pre>;
           },
+          table: (props: ComponentProps<"table">) => (
+            <div className="my-4 overflow-x-auto">
+              <table {...props} />
+            </div>
+          ),
         }}
       >
         {children}

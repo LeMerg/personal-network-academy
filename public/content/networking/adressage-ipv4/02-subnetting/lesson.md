@@ -4,7 +4,7 @@ title: Le subnetting pas à pas
 order: 2
 xp: 80
 estimatedMinutes: 45
-summary: Découper un réseau en sous-réseaux, calculer réseau/broadcast/plage de n'importe quelle adresse — la méthode de l'incrément, sans calculatrice.
+summary: Découper un réseau en sous-réseaux, calculer réseau/broadcast/plage de n'importe quelle adresse, la méthode de l'incrément, sans calculatrice.
 skills:
   - id: net.subnetting
     weight: 1
@@ -15,7 +15,7 @@ prerequisites: [net.adr.ipv4]
 
 ## Introduction
 
-Le subnetting — découper un grand réseau en plusieurs petits — est la compétence signature de l'administrateur réseau. C'est elle qu'on teste en entretien, elle qu'exigent le CCNA et tous les examens sérieux, elle dont tu te sers pour concevoir le moindre réseau d'entreprise.
+Le subnetting, découper un grand réseau en plusieurs petits, est la compétence signature de l'administrateur réseau. C'est elle qu'on teste en entretien, elle qu'exigent le CCNA et tous les examens sérieux, elle dont tu te sers pour concevoir le moindre réseau d'entreprise.
 
 Bonne nouvelle : malgré sa réputation, le subnetting se réduit à **une seule méthode mécanique** qu'on va répéter jusqu'à l'automatisme. Pas de par cœur au-delà des puissances de 2, pas de calculatrice. À la fin de cette leçon, tu répondras en moins de 30 secondes à « quel est le réseau de 10.130.50.60/20 ? ».
 
@@ -81,7 +81,7 @@ Pour toute question du type « donne le réseau, le broadcast et la plage de `A.
 3. **Trouve le sous-réseau** : le plus grand multiple de l'incrément ≤ à la valeur de l'adresse dans cet octet.
 4. **Déduis le broadcast** : début du sous-réseau suivant − 1. La plage utilisable est tout ce qu'il y a entre les deux.
 
-### Exemple guidé 1 — dans le 4ᵉ octet
+### Exemple guidé 1, dans le 4ᵉ octet
 
 **Question : réseau et broadcast de `192.168.1.100/26` ?**
 
@@ -90,7 +90,7 @@ Pour toute question du type « donne le réseau, le broadcast et la plage de `A.
 3. 100 est entre 64 et 128 → réseau = **192.168.1.64**.
 4. Broadcast = 128 − 1 → **192.168.1.127**. Plage utilisable : **.65 à .126** (62 hôtes).
 
-### Exemple guidé 2 — dans le 3ᵉ octet (le cas qui piège)
+### Exemple guidé 2, dans le 3ᵉ octet (le cas qui piège)
 
 **Question : réseau et broadcast de `10.130.50.60/20` ?**
 
@@ -99,7 +99,7 @@ Pour toute question du type « donne le réseau, le broadcast et la plage de `A.
 3. Le 3ᵉ octet de l'adresse vaut 50, entre 48 et 64 → réseau = **10.130.48.0**.
 4. Sous-réseau suivant : 10.130.64.0 → broadcast = **10.130.63.255**. Plage : 10.130.48.1 à 10.130.63.254 (2¹² − 2 = 4094 hôtes).
 
-Quand l'octet intéressant n'est pas le dernier, tout ce qui est à sa droite va de 0 (réseau) à 255 (broadcast). C'est le point où 90 % des débutants se trompent — refais ce calcul jusqu'à ce qu'il soit évident.
+Quand l'octet intéressant n'est pas le dernier, tout ce qui est à sa droite va de 0 (réseau) à 255 (broadcast). C'est le point où 90 % des débutants se trompent, refais ce calcul jusqu'à ce qu'il soit évident.
 
 ### Choisir un masque pour un besoin
 
@@ -122,7 +122,7 @@ Question inverse, tout aussi fréquente : « il me faut N hôtes, quel masque ? 
 
 ```mermaid
 flowchart TD
-    A["192.168.1.0/24 — 254 hôtes"] --> B["192.168.1.0/26<br/>.0 → .63"]
+    A["192.168.1.0/24, 254 hôtes"] --> B["192.168.1.0/26<br/>.0 → .63"]
     A --> C["192.168.1.64/26<br/>.64 → .127"]
     A --> D["192.168.1.128/26<br/>.128 → .191"]
     A --> E["192.168.1.192/26<br/>.192 → .255"]
@@ -138,7 +138,7 @@ Un /24 découpé en 4 sous-réseaux /26 : chaque bloc contient 64 adresses dont 
 
 ### Le pare-feu qui « bloque au hasard »
 
-Une règle de pare-feu autorise `192.168.20.0/22` mais l'administrateur croyait autoriser seulement `192.168.20.0/24`. Résultat : /22 couvre 192.168.**20.0 → 23.255**, donc les réseaux 21, 22 et 23 passent aussi — dont le Wi-Fi invités. Une erreur d'un chiffre dans un masque = un trou de sécurité silencieux. Savoir lire un CIDR, c'est aussi de la sécurité.
+Une règle de pare-feu autorise `192.168.20.0/22` mais l'administrateur croyait autoriser seulement `192.168.20.0/24`. Résultat : /22 couvre 192.168.**20.0 → 23.255**, donc les réseaux 21, 22 et 23 passent aussi, dont le Wi-Fi invités. Une erreur d'un chiffre dans un masque = un trou de sécurité silencieux. Savoir lire un CIDR, c'est aussi de la sécurité.
 
 ## Erreurs fréquentes
 
@@ -147,7 +147,7 @@ Une règle de pare-feu autorise `192.168.20.0/22` mais l'administrateur croyait 
 :::
 
 :::erreur
-**Calculer l'incrément dans le mauvais octet.** L'incrément s'applique dans l'octet où le masque n'est ni 255 ni 0. Pour /20, c'est le 3ᵉ octet — pas le 4ᵉ. Écris le masque en entier (255.255.240.0) tant que le réflexe n'est pas acquis.
+**Calculer l'incrément dans le mauvais octet.** L'incrément s'applique dans l'octet où le masque n'est ni 255 ni 0. Pour /20, c'est le 3ᵉ octet, pas le 4ᵉ. Écris le masque en entier (255.255.240.0) tant que le réflexe n'est pas acquis.
 :::
 
 :::erreur
@@ -166,4 +166,4 @@ Une règle de pare-feu autorise `192.168.20.0/22` mais l'administrateur croyait 
 
 ## Validation
 
-Chronomètre-toi : réseau + broadcast de 172.19.200.77/21 en moins d'une minute (réponse : 172.19.200.0 / 172.19.207.255 — incrément 8 dans le 3ᵉ octet). Si c'est fluide, enchaîne sur le quiz puis sur la leçon VLSM, où tu vas concevoir un vrai plan d'adressage.
+Chronomètre-toi : réseau + broadcast de 172.19.200.77/21 en moins d'une minute (réponse : 172.19.200.0 / 172.19.207.255, incrément 8 dans le 3ᵉ octet). Si c'est fluide, enchaîne sur le quiz puis sur la leçon VLSM, où tu vas concevoir un vrai plan d'adressage.

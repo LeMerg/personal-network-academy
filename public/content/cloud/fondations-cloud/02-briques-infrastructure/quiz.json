@@ -1,6 +1,6 @@
 {
   "id": "cloud.f.briques.quiz",
-  "title": "Quiz — Les briques d'une infrastructure cloud",
+  "title": "Quiz, Les briques d'une infrastructure cloud",
   "xp": 50,
   "questions": [
     {
@@ -14,7 +14,7 @@
         { "id": "d", "text": "Une GPO Active Directory" }
       ],
       "correct": ["a"],
-      "explanation": "Une VM cloud, c'est exactement ta VM VirtualBox : on choisit une image (Ubuntu, Windows Server), une taille (vCPU/RAM), un disque, un réseau — et on s'y connecte en SSH ou RDP. La différence : elle se crée en minutes et se facture à l'heure d'allumage.",
+      "explanation": "Une VM cloud, c'est exactement ta VM VirtualBox : on choisit une image (Ubuntu, Windows Server), une taille (vCPU/RAM), un disque, un réseau, et on s'y connecte en SSH ou RDP. La différence : elle se crée en minutes et se facture à l'heure d'allumage.",
       "skillIds": ["cloud.aws", "cloud.azure"]
     },
     {
@@ -23,12 +23,12 @@
       "prompt": "Un réseau virtuel cloud (VPC chez AWS, VNet chez Azure) correspond à quoi ?",
       "choices": [
         { "id": "a", "text": "Un disque dur virtuel" },
-        { "id": "b", "text": "Ton réseau privé isolé : plage CIDR, sous-réseaux, routage — comme ton module réseau" },
+        { "id": "b", "text": "Ton réseau privé isolé : plage CIDR, sous-réseaux, routage, comme ton module réseau" },
         { "id": "c", "text": "Un compte utilisateur" },
         { "id": "d", "text": "Une image Docker" }
       ],
       "correct": ["b"],
-      "explanation": "Le VPC/VNet est ton réseau privé dans le cloud : on lui donne une plage CIDR (10.0.0.0/16), on le découpe en sous-réseaux public/privé (ton VLSM), on route et on filtre. Tout ton domaine Réseaux se transpose directement — les mêmes idées, une nouvelle console.",
+      "explanation": "Le VPC/VNet est ton réseau privé dans le cloud : on lui donne une plage CIDR (10.0.0.0/16), on le découpe en sous-réseaux public/privé (ton VLSM), on route et on filtre. Tout ton domaine Réseaux se transpose directement, les mêmes idées, une nouvelle console.",
       "skillIds": ["cloud.network"]
     },
     {
@@ -70,7 +70,7 @@
         { "id": "d", "text": "L'hyperviseur" }
       ],
       "correct": ["a"],
-      "explanation": "IAM / Entra ID gère qui peut faire quoi sur les ressources cloud : utilisateurs, groupes, rôles, politiques — l'esprit d'AD et d'AGDLP, avec le principe du moindre privilège. Détail clé : MFA sur le compte root et utilisateurs limités pour le quotidien, comme le « jamais de root permanent » de Linux.",
+      "explanation": "IAM / Entra ID gère qui peut faire quoi sur les ressources cloud : utilisateurs, groupes, rôles, politiques, l'esprit d'AD et d'AGDLP, avec le principe du moindre privilège. Détail clé : MFA sur le compte root et utilisateurs limités pour le quotidien, comme le « jamais de root permanent » de Linux.",
       "skillIds": ["cloud.aws", "cloud.azure"]
     },
     {
@@ -100,15 +100,15 @@
       "id": "clb-q8",
       "prompt": "Les concepts d'infrastructure sont globalement identiques entre AWS et Azure ; seuls les noms des services changent.",
       "answer": true,
-      "explanation": "Vrai : une VM reste une VM (EC2 / Azure VM), un réseau virtuel reste un réseau virtuel (VPC / VNet), un stockage objet reste un stockage objet (S3 / Blob). Apprends les concepts une fois, tu les transposes chez n'importe quel fournisseur — seul le vocabulaire et la console diffèrent.",
+      "explanation": "Vrai : une VM reste une VM (EC2 / Azure VM), un réseau virtuel reste un réseau virtuel (VPC / VNet), un stockage objet reste un stockage objet (S3 / Blob). Apprends les concepts une fois, tu les transposes chez n'importe quel fournisseur, seul le vocabulaire et la console diffèrent.",
       "skillIds": ["cloud.aws", "cloud.azure"]
     },
     {
       "type": "open",
       "id": "clb-q9",
       "prompt": "On te demande de concevoir l'architecture cloud d'un site web avec base de données. Décris les briques que tu mets en place et fais le lien avec ce que tu as appris dans tes modules précédents.",
-      "modelAnswer": "Je crée d'abord un réseau virtuel (VPC/VNet) avec une plage CIDR, par exemple 10.0.0.0/16 — c'est mon subnetting appliqué au cloud. Je le découpe en deux sous-réseaux : un public 10.0.1.0/24 pour le serveur web, un privé 10.0.2.0/24 pour la base de données (mon VLSM et l'esprit de la DMZ du module sécurité). Le serveur web est une VM cloud (EC2 / Azure VM), dans le sous-réseau public, avec une IP publique ; je m'y connecte en SSH comme sur ma VM Ubuntu. La base est dans le sous-réseau privé, sans IP publique, injoignable depuis Internet. Je pose des groupes de sécurité (mes ACL/pare-feu) : autoriser 443 depuis Internet et 22 depuis ma seule IP vers le web, et autoriser le port de la base uniquement depuis le sous-réseau web vers la base — ma matrice de flux. Une passerelle Internet et des tables de routage connectent le public au monde (mon module routage). Pour les accès, j'utilise IAM/Entra ID avec le moindre privilège et le MFA sur le compte root (mon AD et le durcissement). Les sauvegardes iraient dans du stockage objet (S3/Blob). En somme : c'est exactement l'architecture Delacroix, déployée à la demande.",
-      "explanation": "Les attendus : VPC/VNet avec CIDR (subnetting), sous-réseaux public/privé (VLSM + DMZ), VM web publique + base privée, groupes de sécurité (ACL/matrice de flux), passerelle/routage, IAM avec moindre privilège et MFA — le tout en reliant explicitement chaque brique à un module déjà étudié.",
+      "modelAnswer": "Je crée d'abord un réseau virtuel (VPC/VNet) avec une plage CIDR, par exemple 10.0.0.0/16, c'est mon subnetting appliqué au cloud. Je le découpe en deux sous-réseaux : un public 10.0.1.0/24 pour le serveur web, un privé 10.0.2.0/24 pour la base de données (mon VLSM et l'esprit de la DMZ du module sécurité). Le serveur web est une VM cloud (EC2 / Azure VM), dans le sous-réseau public, avec une IP publique ; je m'y connecte en SSH comme sur ma VM Ubuntu. La base est dans le sous-réseau privé, sans IP publique, injoignable depuis Internet. Je pose des groupes de sécurité (mes ACL/pare-feu) : autoriser 443 depuis Internet et 22 depuis ma seule IP vers le web, et autoriser le port de la base uniquement depuis le sous-réseau web vers la base, ma matrice de flux. Une passerelle Internet et des tables de routage connectent le public au monde (mon module routage). Pour les accès, j'utilise IAM/Entra ID avec le moindre privilège et le MFA sur le compte root (mon AD et le durcissement). Les sauvegardes iraient dans du stockage objet (S3/Blob). En somme : c'est exactement l'architecture Delacroix, déployée à la demande.",
+      "explanation": "Les attendus : VPC/VNet avec CIDR (subnetting), sous-réseaux public/privé (VLSM + DMZ), VM web publique + base privée, groupes de sécurité (ACL/matrice de flux), passerelle/routage, IAM avec moindre privilège et MFA, le tout en reliant explicitement chaque brique à un module déjà étudié.",
       "skillIds": ["cloud.network", "cloud.aws", "cloud.azure"]
     }
   ]

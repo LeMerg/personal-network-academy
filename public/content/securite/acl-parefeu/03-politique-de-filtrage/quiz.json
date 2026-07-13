@@ -1,6 +1,6 @@
 {
   "id": "sec.fw.politique.quiz",
-  "title": "Quiz — Politique de filtrage",
+  "title": "Quiz, Politique de filtrage",
   "xp": 40,
   "questions": [
     {
@@ -23,12 +23,12 @@
       "prompt": "Qu'est-ce qu'une matrice de flux ?",
       "choices": [
         { "id": "a", "text": "Le tableau de routage du pare-feu" },
-        { "id": "b", "text": "Un document qui recense qui doit parler à qui, sur quel service, et pourquoi — avant toute configuration" },
+        { "id": "b", "text": "Un document qui recense qui doit parler à qui, sur quel service, et pourquoi, avant toute configuration" },
         { "id": "c", "text": "L'historique des connexions du pare-feu" },
         { "id": "d", "text": "La liste des VLAN du réseau" }
       ],
       "correct": ["b"],
-      "explanation": "La matrice de flux est la politique elle-même : source, destination, service, action, justification. Elle se conçoit sur le papier avant de toucher aux équipements, et reste le document de référence — la configuration n'en est que la traduction.",
+      "explanation": "La matrice de flux est la politique elle-même : source, destination, service, action, justification. Elle se conçoit sur le papier avant de toucher aux équipements, et reste le document de référence, la configuration n'en est que la traduction.",
       "skillIds": ["sec.firewall"]
     },
     {
@@ -52,11 +52,11 @@
       "choices": [
         { "id": "a", "text": "Pour ralentir les attaquants" },
         { "id": "b", "text": "Parce que c'est une obligation légale universelle" },
-        { "id": "c", "text": "Pour détecter scans, infections et erreurs de configuration — le filtrage devient aussi un capteur" },
+        { "id": "c", "text": "Pour détecter scans, infections et erreurs de configuration, le filtrage devient aussi un capteur" },
         { "id": "d", "text": "Pour facturer les services aux utilisateurs" }
       ],
       "correct": ["c"],
-      "explanation": "Un deny silencieux protège sans prévenir. Journalisé, il révèle le poste qui scanne, le malware qui tente de sortir, ou l'application légitime bloquée par erreur — souvent avant même le ticket de l'utilisateur. Les logs de deny sont la moitié de la valeur du filtrage.",
+      "explanation": "Un deny silencieux protège sans prévenir. Journalisé, il révèle le poste qui scanne, le malware qui tente de sortir, ou l'application légitime bloquée par erreur, souvent avant même le ticket de l'utilisateur. Les logs de deny sont la moitié de la valeur du filtrage.",
       "skillIds": ["sec.firewall"]
     },
     {
@@ -64,7 +64,7 @@
       "id": "pol-q5",
       "prompt": "Ajouter une règle « allow any any » en fin de politique est acceptable temporairement pour éviter les tickets pendant une migration.",
       "answer": false,
-      "explanation": "Faux — c'est l'anti-modèle par excellence : cette règle annule toute la politique (le deny final ne voit plus jamais un paquet), et les « temporaires » de migration ont la fâcheuse habitude de devenir éternels. Si une application casse, on identifie son flux exact et on l'autorise précisément, avec une justification.",
+      "explanation": "Faux, c'est l'anti-modèle par excellence : cette règle annule toute la politique (le deny final ne voit plus jamais un paquet), et les « temporaires » de migration ont la fâcheuse habitude de devenir éternels. Si une application casse, on identifie son flux exact et on l'autorise précisément, avec une justification.",
       "skillIds": ["sec.firewall"]
     },
     {
@@ -93,8 +93,8 @@
       "type": "open",
       "id": "pol-q8",
       "prompt": "Rédige les lignes de la matrice de flux pour le Wi-Fi invités et pour les caméras du bâtiment 2 (sources, destinations, services, actions, justifications).",
-      "modelAnswer": "Invités : (1) Invités → Internet, services HTTP/HTTPS/DNS, allow — navigation des visiteurs ; (2) Invités → tout le réseau interne 10.20.0.0/22, tous services, deny + log — isolation totale, aucun besoin métier. Caméras : (3) Caméras → serveur NVR (zone management), flux vidéo, allow — enregistrement, c'est leur unique fonction ; (4) Caméras → tout le reste, Internet compris, deny + log — une caméra compromise ne doit ni se propager ni téléphoner à l'extérieur. Dans les deux cas, les deny sont journalisés pour détecter les comportements anormaux.",
-      "explanation": "Les attendus : allow minimal justifié (Internet pour les invités, NVR seul pour les caméras), deny + log sur tout le reste, et l'esprit moindre privilège — en particulier le blocage de la sortie Internet des caméras, le piège que la plupart des débutants oublient.",
+      "modelAnswer": "Invités : (1) Invités → Internet, services HTTP/HTTPS/DNS, allow, navigation des visiteurs ; (2) Invités → tout le réseau interne 10.20.0.0/22, tous services, deny + log, isolation totale, aucun besoin métier. Caméras : (3) Caméras → serveur NVR (zone management), flux vidéo, allow, enregistrement, c'est leur unique fonction ; (4) Caméras → tout le reste, Internet compris, deny + log, une caméra compromise ne doit ni se propager ni téléphoner à l'extérieur. Dans les deux cas, les deny sont journalisés pour détecter les comportements anormaux.",
+      "explanation": "Les attendus : allow minimal justifié (Internet pour les invités, NVR seul pour les caméras), deny + log sur tout le reste, et l'esprit moindre privilège, en particulier le blocage de la sortie Internet des caméras, le piège que la plupart des débutants oublient.",
       "skillIds": ["sec.firewall"]
     }
   ]

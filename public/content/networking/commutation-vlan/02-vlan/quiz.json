@@ -1,6 +1,6 @@
 {
   "id": "net.comm.vlan.quiz",
-  "title": "Quiz — Les VLAN",
+  "title": "Quiz, Les VLAN",
   "xp": 40,
   "questions": [
     {
@@ -14,7 +14,7 @@
         { "id": "d", "text": "Un sous-réseau IP" }
       ],
       "correct": ["b"],
-      "explanation": "Le VLAN découpe le domaine de broadcast au niveau 2 : les trames restent confinées dans leur VLAN. Le tunnel chiffré, c'est le VPN (une lettre de différence, deux mondes). Et le sous-réseau IP est le pendant couche 3 du VLAN — associés par convention, mais distincts.",
+      "explanation": "Le VLAN découpe le domaine de broadcast au niveau 2 : les trames restent confinées dans leur VLAN. Le tunnel chiffré, c'est le VPN (une lettre de différence, deux mondes). Et le sous-réseau IP est le pendant couche 3 du VLAN, associés par convention, mais distincts.",
       "skillIds": ["net.vlan"]
     },
     {
@@ -42,7 +42,7 @@
         { "id": "d", "text": "Le switch fusionne automatiquement les deux VLAN" }
       ],
       "correct": ["b"],
-      "explanation": "Les trames ne franchissent jamais la frontière d'un VLAN — même ARP n'y parvient pas. Pour que deux VLAN communiquent, il faut un équipement de couche 3 (routeur ou switch L3) : c'est le routage inter-VLAN, objet de la leçon suivante.",
+      "explanation": "Les trames ne franchissent jamais la frontière d'un VLAN, même ARP n'y parvient pas. Pour que deux VLAN communiquent, il faut un équipement de couche 3 (routeur ou switch L3) : c'est le routage inter-VLAN, objet de la leçon suivante.",
       "skillIds": ["net.vlan"]
     },
     {
@@ -71,7 +71,7 @@
         { "id": "e", "text": "Chiffrer le trafic des utilisateurs" }
       ],
       "correct": ["a", "b", "d"],
-      "explanation": "Les VLAN réduisent les domaines de broadcast, cloisonnent logiquement, et permettent de changer un poste de « réseau » par simple configuration du port. Ils n'accélèrent pas les câbles et ne chiffrent rien — la confusion VLAN/VPN est un grand classique.",
+      "explanation": "Les VLAN réduisent les domaines de broadcast, cloisonnent logiquement, et permettent de changer un poste de « réseau » par simple configuration du port. Ils n'accélèrent pas les câbles et ne chiffrent rien, la confusion VLAN/VPN est un grand classique.",
       "skillIds": ["net.vlan"]
     },
     {

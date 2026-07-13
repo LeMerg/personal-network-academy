@@ -1,6 +1,6 @@
 {
   "id": "net.srv.dns.quiz",
-  "title": "Quiz — DNS",
+  "title": "Quiz, DNS",
   "xp": 40,
   "questions": [
     {
@@ -14,7 +14,7 @@
         { "id": "d", "text": "Du milieu vers les extrémités" }
       ],
       "correct": ["b"],
-      "explanation": "La hiérarchie se lit de droite à gauche : racine (.), TLD (.fr), domaine (delacroix), hôte (www). Chaque niveau ne connaît que le suivant et lui délègue — c'est ce qui rend le DNS mondial sans autorité centrale unique.",
+      "explanation": "La hiérarchie se lit de droite à gauche : racine (.), TLD (.fr), domaine (delacroix), hôte (www). Chaque niveau ne connaît que le suivant et lui délègue, c'est ce qui rend le DNS mondial sans autorité centrale unique.",
       "skillIds": ["net.dns"]
     },
     {
@@ -70,7 +70,7 @@
         { "id": "d", "text": "À définir la priorité entre plusieurs serveurs" }
       ],
       "correct": ["b"],
-      "explanation": "Le TTL fixe la durée de vie en cache : tant qu'il n'a pas expiré, résolveurs et systèmes réutilisent la réponse sans réinterroger. C'est pourquoi un changement d'enregistrement ne devient visible partout qu'après expiration du TTL — la fameuse « propagation ».",
+      "explanation": "Le TTL fixe la durée de vie en cache : tant qu'il n'a pas expiré, résolveurs et systèmes réutilisent la réponse sans réinterroger. C'est pourquoi un changement d'enregistrement ne devient visible partout qu'après expiration du TTL, la fameuse « propagation ».",
       "skillIds": ["net.dns"]
     },
     {
@@ -78,7 +78,7 @@
       "id": "dns-q6",
       "prompt": "La « propagation DNS » après un changement d'enregistrement est un délai d'acheminement sur le réseau.",
       "answer": false,
-      "explanation": "Faux : rien ne « voyage ». L'ancienne valeur reste simplement dans les caches jusqu'à expiration de leur TTL. Pour rendre un changement quasi instantané, on abaisse le TTL quelques jours AVANT la modification — la « propagation » n'est que de l'expiration de cache.",
+      "explanation": "Faux : rien ne « voyage ». L'ancienne valeur reste simplement dans les caches jusqu'à expiration de leur TTL. Pour rendre un changement quasi instantané, on abaisse le TTL quelques jours AVANT la modification, la « propagation » n'est que de l'expiration de cache.",
       "skillIds": ["net.dns"]
     },
     {
@@ -107,7 +107,7 @@
       "type": "open",
       "id": "dns-q9",
       "prompt": "Explique à un collègue, étape par étape, ce qui se passe entre le moment où il tape « www.exemple.fr » et l'affichage de la page (partie DNS uniquement). Suppose que rien n'est en cache.",
-      "modelAnswer": "Son PC demande www.exemple.fr à son résolveur DNS (celui reçu par DHCP). Le résolveur, ne connaissant pas la réponse, interroge d'abord un serveur racine, qui répond « je ne sais pas, mais voici les serveurs du TLD .fr ». Il interroge un serveur .fr, qui répond « voici les serveurs faisant autorité pour exemple.fr ». Il interroge enfin le serveur faisant autorité d'exemple.fr, qui renvoie l'enregistrement A : www.exemple.fr = 203.0.113.10. Le résolveur met la réponse en cache (selon le TTL) et la transmet au PC. Le navigateur ouvre alors une connexion TCP vers 203.0.113.10 — et la partie DNS est terminée. Prochaines visites : la réponse sort du cache, sans repasser par toute la chaîne.",
+      "modelAnswer": "Son PC demande www.exemple.fr à son résolveur DNS (celui reçu par DHCP). Le résolveur, ne connaissant pas la réponse, interroge d'abord un serveur racine, qui répond « je ne sais pas, mais voici les serveurs du TLD .fr ». Il interroge un serveur .fr, qui répond « voici les serveurs faisant autorité pour exemple.fr ». Il interroge enfin le serveur faisant autorité d'exemple.fr, qui renvoie l'enregistrement A : www.exemple.fr = 203.0.113.10. Le résolveur met la réponse en cache (selon le TTL) et la transmet au PC. Le navigateur ouvre alors une connexion TCP vers 203.0.113.10, et la partie DNS est terminée. Prochaines visites : la réponse sort du cache, sans repasser par toute la chaîne.",
       "explanation": "Les attendus : le rôle du résolveur qui interroge pour le client, la descente racine → TLD → serveur faisant autorité, la récupération de l'enregistrement A, la mise en cache selon le TTL, et le passage de relais au navigateur une fois l'IP obtenue.",
       "skillIds": ["net.dns"]
     }

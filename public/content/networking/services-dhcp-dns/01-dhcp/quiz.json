@@ -1,6 +1,6 @@
 {
   "id": "net.srv.dhcp.quiz",
-  "title": "Quiz — DHCP",
+  "title": "Quiz, DHCP",
   "xp": 40,
   "questions": [
     {
@@ -28,7 +28,7 @@
         { "id": "d", "text": "Parce que UDP ne supporte pas l'unicast" }
       ],
       "correct": ["b"],
-      "explanation": "Le client démarre avec 0.0.0.0 : il ne peut ni avoir d'adresse source normale, ni connaître l'adresse du serveur. Le broadcast (255.255.255.255, UDP 68 → 67) est le seul moyen de crier « à l'aide » dans son réseau local — d'où le problème des VLAN, que le relais résout.",
+      "explanation": "Le client démarre avec 0.0.0.0 : il ne peut ni avoir d'adresse source normale, ni connaître l'adresse du serveur. Le broadcast (255.255.255.255, UDP 68 → 67) est le seul moyen de crier « à l'aide » dans son réseau local, d'où le problème des VLAN, que le relais résout.",
       "skillIds": ["net.dhcp"]
     },
     {
@@ -43,7 +43,7 @@
         { "id": "e", "text": "Le mot de passe du Wi-Fi" }
       ],
       "correct": ["a", "b", "c", "d"],
-      "explanation": "DHCP livre l'identité réseau complète : adresse, masque, passerelle, DNS, durée du bail (et d'autres options : domaine, NTP…). Le mot de passe Wi-Fi, lui, relève de l'authentification 802.11 — bien avant que DHCP n'entre en scène.",
+      "explanation": "DHCP livre l'identité réseau complète : adresse, masque, passerelle, DNS, durée du bail (et d'autres options : domaine, NTP…). Le mot de passe Wi-Fi, lui, relève de l'authentification 802.11, bien avant que DHCP n'entre en scène.",
       "skillIds": ["net.dhcp"]
     },
     {
@@ -57,7 +57,7 @@
         { "id": "d", "text": "Il ne fait rien avant l'expiration complète" }
       ],
       "correct": ["b"],
-      "explanation": "À T1 (50 %), renouvellement discret en unicast auprès du serveur d'origine — dans l'immense majorité des cas, tout s'arrête là et le bail repart. Sans réponse, à T2 (87,5 %), le client repasse en broadcast pour trouver n'importe quel serveur. À 100 % : adresse rendue, retour à DORA.",
+      "explanation": "À T1 (50 %), renouvellement discret en unicast auprès du serveur d'origine, dans l'immense majorité des cas, tout s'arrête là et le bail repart. Sans réponse, à T2 (87,5 %), le client repasse en broadcast pour trouver n'importe quel serveur. À 100 % : adresse rendue, retour à DORA.",
       "skillIds": ["net.dhcp"]
     },
     {
@@ -71,7 +71,7 @@
         { "id": "d", "text": "À bloquer les serveurs DHCP pirates" }
       ],
       "correct": ["b"],
-      "explanation": "Le Discover est un broadcast, qui ne franchit jamais la passerelle. Le relais l'intercepte, le convertit en unicast vers 10.20.2.20 et renseigne giaddr (l'adresse de la sous-interface d'origine) — c'est ce champ qui permet au serveur de choisir la bonne étendue. Un seul serveur peut ainsi servir tous les VLAN.",
+      "explanation": "Le Discover est un broadcast, qui ne franchit jamais la passerelle. Le relais l'intercepte, le convertit en unicast vers 10.20.2.20 et renseigne giaddr (l'adresse de la sous-interface d'origine), c'est ce champ qui permet au serveur de choisir la bonne étendue. Un seul serveur peut ainsi servir tous les VLAN.",
       "skillIds": ["net.dhcp", "net.vlan"]
     },
     {
@@ -85,7 +85,7 @@
         { "id": "d", "text": "La réservation retire des adresses, l'exclusion les attribue" }
       ],
       "correct": ["b"],
-      "explanation": "L'exclusion dit « ne distribue jamais .1 à .49 » (la zone statique du plan). La réservation dit « cette MAC reçoit toujours .31 » — l'imprimante garde son adresse à vie, mais gérée centralement au serveur. Deux outils complémentaires d'un plan d'adressage propre.",
+      "explanation": "L'exclusion dit « ne distribue jamais .1 à .49 » (la zone statique du plan). La réservation dit « cette MAC reçoit toujours .31 », l'imprimante garde son adresse à vie, mais gérée centralement au serveur. Deux outils complémentaires d'un plan d'adressage propre.",
       "skillIds": ["net.dhcp"]
     },
     {
@@ -93,7 +93,7 @@
       "id": "dhcp-q7",
       "prompt": "Si le serveur DHCP répond au ping depuis un VLAN, les clients de ce VLAN obtiendront forcément une adresse.",
       "answer": false,
-      "explanation": "Faux — c'est LE piège. Le ping est de l'unicast, routé normalement entre VLAN. Le Discover est un broadcast, qui meurt à la frontière de son VLAN : sans ip helper-address sur la passerelle, le serveur parfaitement joignable ne recevra jamais la demande.",
+      "explanation": "Faux, c'est LE piège. Le ping est de l'unicast, routé normalement entre VLAN. Le Discover est un broadcast, qui meurt à la frontière de son VLAN : sans ip helper-address sur la passerelle, le serveur parfaitement joignable ne recevra jamais la demande.",
       "skillIds": ["net.dhcp", "net.vlan"]
     },
     {
@@ -101,14 +101,14 @@
       "id": "dhcp-q8",
       "prompt": "Un serveur DHCP pirate peut permettre d'intercepter le trafic des victimes.",
       "answer": true,
-      "explanation": "Vrai : en distribuant sa propre machine comme passerelle (et comme DNS), l'attaquant fait transiter tout le trafic des victimes par lui — position dite d'homme du milieu. Parade côté switches : DHCP snooping, qui ne tolère les réponses DHCP que sur les ports de confiance (serveur, trunks).",
+      "explanation": "Vrai : en distribuant sa propre machine comme passerelle (et comme DNS), l'attaquant fait transiter tout le trafic des victimes par lui, position dite d'homme du milieu. Parade côté switches : DHCP snooping, qui ne tolère les réponses DHCP que sur les ports de confiance (serveur, trunks).",
       "skillIds": ["net.dhcp", "sec.hardening"]
     },
     {
       "type": "open",
       "id": "dhcp-q9",
       "prompt": "Vingt utilisateurs du VLAN 20 sont en 169.254.x.x ce matin. Déroule ta démarche de diagnostic complète, du client jusqu'au serveur.",
-      "modelAnswer": "169.254 = APIPA : les clients n'ont reçu aucune réponse DHCP. Côté client : ipconfig /release puis /renew sur un poste témoin pour reproduire. Ensuite je remonte la chaîne : (1) le VLAN — le port du poste est-il dans le bon VLAN (sinon le broadcast part au mauvais endroit) ; (2) le relais — ip helper-address est-il présent sur la sous-interface gi0/0.20 et pointe-t-il vers la bonne adresse ; (3) le filtrage — une ACL bloque-t-elle l'UDP 67 vers le serveur ; (4) le serveur — service démarré, étendue du 10.20.0.0/24 active et non pleine (baux épuisés = symptôme identique). Le fait que 20 postes soient touchés d'un coup oriente vers le relais, le serveur ou l'étendue pleine plutôt que vers un problème de poste individuel.",
+      "modelAnswer": "169.254 = APIPA : les clients n'ont reçu aucune réponse DHCP. Côté client : ipconfig /release puis /renew sur un poste témoin pour reproduire. Ensuite je remonte la chaîne : (1) le VLAN, le port du poste est-il dans le bon VLAN (sinon le broadcast part au mauvais endroit) ; (2) le relais, ip helper-address est-il présent sur la sous-interface gi0/0.20 et pointe-t-il vers la bonne adresse ; (3) le filtrage, une ACL bloque-t-elle l'UDP 67 vers le serveur ; (4) le serveur, service démarré, étendue du 10.20.0.0/24 active et non pleine (baux épuisés = symptôme identique). Le fait que 20 postes soient touchés d'un coup oriente vers le relais, le serveur ou l'étendue pleine plutôt que vers un problème de poste individuel.",
       "explanation": "Les attendus : identifier APIPA, raisonner en chaîne (client → VLAN du port → relais → filtrage → service → étendue), et utiliser l'ampleur de la panne (20 postes simultanés) pour écarter les causes individuelles. C'est la méthode par couches appliquée à un service.",
       "skillIds": ["net.dhcp"]
     }

@@ -41,7 +41,7 @@ export function Mermaid({ code }: { code: string }) {
   }
   return (
     <div
-      className="my-4 overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 [&_svg]:mx-auto [&_svg]:max-w-full"
+      className="my-4 min-w-0 overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:max-w-full"
       dangerouslySetInnerHTML={{ __html: svg }}
     />
   );

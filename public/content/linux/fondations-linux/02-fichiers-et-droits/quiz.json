@@ -1,6 +1,6 @@
 {
   "id": "linux.f.droits.quiz",
-  "title": "Quiz — Système de fichiers et permissions",
+  "title": "Quiz, Système de fichiers et permissions",
   "xp": 50,
   "questions": [
     {
@@ -70,7 +70,7 @@
         { "id": "d", "text": "rm deploiement.sh" }
       ],
       "correct": ["a"],
-      "explanation": "Il manque le bit d'exécution : chmod +x l'ajoute. C'est LE premier « permission denied » de tout apprenti Linux — un ls -l montrant -rw-r--r-- (pas de x) confirme le diagnostic.",
+      "explanation": "Il manque le bit d'exécution : chmod +x l'ajoute. C'est LE premier « permission denied » de tout apprenti Linux, un ls -l montrant -rw-r--r-- (pas de x) confirme le diagnostic.",
       "skillIds": ["linux.fs"]
     },
     {
@@ -79,7 +79,7 @@
       "prompt": "Pourquoi utilise-t-on sudo plutôt que de travailler directement en root ?",
       "choices": [
         { "id": "a", "text": "sudo est plus rapide que root" },
-        { "id": "b", "text": "sudo accorde le privilège commande par commande, de façon tracée — moindre privilège et sécurité" },
+        { "id": "b", "text": "sudo accorde le privilège commande par commande, de façon tracée, moindre privilège et sécurité" },
         { "id": "c", "text": "root n'existe pas sur Linux" },
         { "id": "d", "text": "sudo contourne les permissions" }
       ],
@@ -106,15 +106,15 @@
       "id": "lxdr-q8",
       "prompt": "Lancer chmod -R 777 est une bonne façon de régler définitivement les problèmes de permissions.",
       "answer": false,
-      "explanation": "Faux : 777 donne tous les droits à tout le monde — c'est un trou de sécurité, pas une correction. La bonne démarche : identifier si le problème est la propriété (chown) ou un droit précis (chmod ciblé), et corriger juste ce qu'il faut. 777 est un signal d'alarme dans tout audit.",
+      "explanation": "Faux : 777 donne tous les droits à tout le monde, c'est un trou de sécurité, pas une correction. La bonne démarche : identifier si le problème est la propriété (chown) ou un droit précis (chmod ciblé), et corriger juste ce qu'il faut. 777 est un signal d'alarme dans tout audit.",
       "skillIds": ["linux.fs"]
     },
     {
       "type": "open",
       "id": "lxdr-q9",
       "prompt": "Explique la règle « on ne travaille jamais en root au quotidien » à un débutant tenté de tout faire en root pour éviter les « permission denied ». Donne au moins deux arguments concrets.",
-      "modelAnswer": "root ignore toutes les protections du système : c'est justement ce qui le rend dangereux. Premier argument : l'irréversibilité — une faute de frappe comme rm -rf sur le mauvais chemin efface tout sans corbeille ni confirmation, alors qu'un utilisateur normal aurait été bloqué par un « permission denied » salvateur. Deuxième argument : la surface d'attaque — un logiciel ou un script malveillant lancé en root hérite du pouvoir total sur la machine, tandis qu'en utilisateur normal ses dégâts restent limités. Troisième bénéfice : la traçabilité — sudo journalise chaque commande privilégiée, ce qui permet de savoir qui a fait quoi. La bonne pratique est donc d'utiliser sudo commande par commande : on demande le pouvoir pour une action précise et tracée, au lieu de le détenir en permanence. C'est exactement le principe du moindre privilège vu en sécurité.",
-      "explanation": "Les attendus : au moins deux arguments parmi l'irréversibilité des erreurs (rm -rf), la surface d'attaque d'un processus root, et la traçabilité de sudo — le tout relié au moindre privilège, avec la conclusion « sudo commande par commande ».",
+      "modelAnswer": "root ignore toutes les protections du système : c'est justement ce qui le rend dangereux. Premier argument : l'irréversibilité, une faute de frappe comme rm -rf sur le mauvais chemin efface tout sans corbeille ni confirmation, alors qu'un utilisateur normal aurait été bloqué par un « permission denied » salvateur. Deuxième argument : la surface d'attaque, un logiciel ou un script malveillant lancé en root hérite du pouvoir total sur la machine, tandis qu'en utilisateur normal ses dégâts restent limités. Troisième bénéfice : la traçabilité, sudo journalise chaque commande privilégiée, ce qui permet de savoir qui a fait quoi. La bonne pratique est donc d'utiliser sudo commande par commande : on demande le pouvoir pour une action précise et tracée, au lieu de le détenir en permanence. C'est exactement le principe du moindre privilège vu en sécurité.",
+      "explanation": "Les attendus : au moins deux arguments parmi l'irréversibilité des erreurs (rm -rf), la surface d'attaque d'un processus root, et la traçabilité de sudo, le tout relié au moindre privilège, avec la conclusion « sudo commande par commande ».",
       "skillIds": ["linux.users", "linux.fs"]
     }
   ]

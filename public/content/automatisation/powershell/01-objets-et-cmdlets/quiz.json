@@ -1,6 +1,6 @@
 {
   "id": "auto.ps.bases.quiz",
-  "title": "Quiz — Objets et cmdlets",
+  "title": "Quiz, Objets et cmdlets",
   "xp": 40,
   "questions": [
     {
@@ -14,7 +14,7 @@
         { "id": "d", "text": "PowerShell ne permet pas de scripts" }
       ],
       "correct": ["b"],
-      "explanation": "C'est LA grande idée : Get-Service renvoie des objets Service avec propriétés (Status, Name…) et méthodes, pas des lignes de texte. On demande une propriété par son nom au lieu de découper des chaînes — fiable, typé, indépendant de la langue d'affichage.",
+      "explanation": "C'est LA grande idée : Get-Service renvoie des objets Service avec propriétés (Status, Name…) et méthodes, pas des lignes de texte. On demande une propriété par son nom au lieu de découper des chaînes, fiable, typé, indépendant de la langue d'affichage.",
       "skillIds": ["auto.powershell"]
     },
     {
@@ -42,7 +42,7 @@
         { "id": "d", "text": "Get-Content" }
       ],
       "correct": ["c"],
-      "explanation": "Get-Member (ex. Get-Service | Get-Member) est la clé de l'exploration : il montre le type de l'objet et tout ce qu'il contient — y compris les dizaines de propriétés que l'affichage par défaut cache. Get-Command cherche des cmdlets, Get-Help documente leur usage.",
+      "explanation": "Get-Member (ex. Get-Service | Get-Member) est la clé de l'exploration : il montre le type de l'objet et tout ce qu'il contient, y compris les dizaines de propriétés que l'affichage par défaut cache. Get-Command cherche des cmdlets, Get-Help documente leur usage.",
       "skillIds": ["auto.powershell"]
     },
     {
@@ -78,7 +78,7 @@
       "id": "psb-q6",
       "prompt": "L'affichage par défaut d'une cmdlet montre toutes les propriétés de l'objet renvoyé.",
       "answer": false,
-      "explanation": "Faux : l'affichage par défaut ne montre que quelques propriétés choisies pour la lisibilité. L'objet en contient souvent des dizaines d'autres — | Get-Member les révèle. Ne jamais conclure « cette information n'existe pas » sans avoir exploré l'objet.",
+      "explanation": "Faux : l'affichage par défaut ne montre que quelques propriétés choisies pour la lisibilité. L'objet en contient souvent des dizaines d'autres, | Get-Member les révèle. Ne jamais conclure « cette information n'existe pas » sans avoir exploré l'objet.",
       "skillIds": ["auto.powershell"]
     },
     {
@@ -93,7 +93,7 @@
       "type": "open",
       "id": "psb-q8",
       "prompt": "Un collègue habitué au shell Linux te demande pourquoi il devrait s'intéresser à « ce truc d'objets » alors que grep et awk lui suffisent. Réponds-lui en 3-4 phrases avec un exemple.",
-      "modelAnswer": "Avec grep et awk, tu extrais des informations en découpant du texte : ton traitement dépend du format d'affichage, de l'ordre des colonnes, voire de la langue du système — un changement d'affichage casse le script. En PowerShell, Get-Service renvoie de vrais objets : je demande directement $_.Status ou $_.StartType par leur nom, sans me soucier de la position dans une colonne. Exemple : « les services arrêtés en démarrage automatique » s'écrit Get-Service | Where-Object { $_.Status -eq 'Stopped' -and $_.StartType -eq 'Automatic' } — aucune expression régulière, aucun découpage, et le même code marche sur n'importe quel Windows. Et si je ne sais pas quelles propriétés existent, Get-Member me les liste : le système est explorable au lieu d'être à mémoriser.",
+      "modelAnswer": "Avec grep et awk, tu extrais des informations en découpant du texte : ton traitement dépend du format d'affichage, de l'ordre des colonnes, voire de la langue du système, un changement d'affichage casse le script. En PowerShell, Get-Service renvoie de vrais objets : je demande directement $_.Status ou $_.StartType par leur nom, sans me soucier de la position dans une colonne. Exemple : « les services arrêtés en démarrage automatique » s'écrit Get-Service | Where-Object { $_.Status -eq 'Stopped' -and $_.StartType -eq 'Automatic' }, aucune expression régulière, aucun découpage, et le même code marche sur n'importe quel Windows. Et si je ne sais pas quelles propriétés existent, Get-Member me les liste : le système est explorable au lieu d'être à mémoriser.",
       "explanation": "Les points attendus : la fragilité du découpage de texte (format, ordre, langue), l'accès direct aux propriétés par leur nom, un exemple concret de filtre sur propriété, et l'explorabilité via Get-Member.",
       "skillIds": ["auto.powershell"]
     }

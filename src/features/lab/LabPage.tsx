@@ -150,7 +150,7 @@ export function LabPage() {
       ))}
 
       <h2 className="mt-6 mb-3 text-sm font-semibold tracking-wide text-zinc-400 uppercase">
-        Validation — coche honnêtement
+        Validation, coche honnêtement
       </h2>
       <Card className="p-5">
         <div className="space-y-2.5">

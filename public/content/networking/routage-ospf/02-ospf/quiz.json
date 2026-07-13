@@ -1,6 +1,6 @@
 {
   "id": "net.rt.ospf.quiz",
-  "title": "Quiz — OSPF",
+  "title": "Quiz, OSPF",
   "xp": 50,
   "questions": [
     {
@@ -56,7 +56,7 @@
         { "id": "d", "text": "Bande passante du lien × 100" }
       ],
       "correct": ["b"],
-      "explanation": "Coût = bande passante de référence (100 Mbps) ÷ bande passante du lien : plus le lien est rapide, plus le coût est faible. Le coût d'un chemin est la somme des coûts des liens traversés. OSPF choisit la somme la plus faible — pas le moins de sauts.",
+      "explanation": "Coût = bande passante de référence (100 Mbps) ÷ bande passante du lien : plus le lien est rapide, plus le coût est faible. Le coût d'un chemin est la somme des coûts des liens traversés. OSPF choisit la somme la plus faible, pas le moins de sauts.",
       "skillIds": ["net.routing"]
     },
     {
@@ -70,7 +70,7 @@
         { "id": "d", "text": "Le nombre de voisins autorisés" }
       ],
       "correct": ["b"],
-      "explanation": "La commande network d'OSPF prend un wildcard (comme les ACL), pas un masque. 0.0.0.3 correspond à un /30 : elle active OSPF sur les interfaces dont l'adresse tombe dans 10.20.2.32–35 et annonce ce réseau. Mettre un masque ici est l'erreur classique.",
+      "explanation": "La commande network d'OSPF prend un wildcard (comme les ACL), pas un masque. 0.0.0.3 correspond à un /30 : elle active OSPF sur les interfaces dont l'adresse tombe dans la plage 10.20.2.32 à .35 et annonce ce réseau. Mettre un masque ici est l'erreur classique.",
       "skillIds": ["net.routing"]
     },
     {
@@ -84,7 +84,7 @@
         { "id": "d", "text": "ping" }
       ],
       "correct": ["b"],
-      "explanation": "Pas d'adjacence = pas d'échange de LSA = pas de routes. show ip ospf neighbor doit montrer les voisins en état FULL. Un voisin bloqué en INIT/EXSTART/2-WAY (ou absent) oriente vers Hello/timers/area/authentification/ACL — la cause de la moitié des pannes OSPF.",
+      "explanation": "Pas d'adjacence = pas d'échange de LSA = pas de routes. show ip ospf neighbor doit montrer les voisins en état FULL. Un voisin bloqué en INIT/EXSTART/2-WAY (ou absent) oriente vers Hello/timers/area/authentification/ACL, la cause de la moitié des pannes OSPF.",
       "skillIds": ["net.routing"]
     },
     {
@@ -107,7 +107,7 @@
       "id": "ospf-q8",
       "prompt": "Lorsqu'un lien tombe, OSPF détecte la panne et recalcule automatiquement de nouvelles routes en quelques secondes.",
       "answer": true,
-      "explanation": "Vrai — c'est l'apport majeur du routage dynamique. La perte des Hello (ou du signal d'interface) change l'état de liens, un nouveau LSA est inondé, chaque routeur relance SPF et le trafic se réachemine sans intervention. C'est précisément ce que le routage statique ne sait pas faire.",
+      "explanation": "Vrai, c'est l'apport majeur du routage dynamique. La perte des Hello (ou du signal d'interface) change l'état de liens, un nouveau LSA est inondé, chaque routeur relance SPF et le trafic se réachemine sans intervention. C'est précisément ce que le routage statique ne sait pas faire.",
       "skillIds": ["net.routing"]
     },
     {
@@ -115,7 +115,7 @@
       "id": "ospf-q9",
       "prompt": "Avec la référence par défaut, OSPF distingue correctement un lien 1 Gbps d'un lien 10 Gbps.",
       "answer": false,
-      "explanation": "Faux : la référence de 100 Mbps donne un coût de 1 à tout lien ≥ 100 Mbps, donc 1 Gbps et 10 Gbps ont le même coût. Il faut relever la référence (auto-cost reference-bandwidth 10000, cohérente sur tous les routeurs) pour qu'OSPF différencie les liens rapides — une optimisation classique.",
+      "explanation": "Faux : la référence de 100 Mbps donne un coût de 1 à tout lien ≥ 100 Mbps, donc 1 Gbps et 10 Gbps ont le même coût. Il faut relever la référence (auto-cost reference-bandwidth 10000, cohérente sur tous les routeurs) pour qu'OSPF différencie les liens rapides, une optimisation classique.",
       "skillIds": ["net.routing"]
     },
     {

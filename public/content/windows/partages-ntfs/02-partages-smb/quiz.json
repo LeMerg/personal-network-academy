@@ -1,6 +1,6 @@
 {
   "id": "win.fs.smb.quiz",
-  "title": "Quiz — Les partages SMB",
+  "title": "Quiz, Les partages SMB",
   "xp": 40,
   "questions": [
     {
@@ -56,7 +56,7 @@
         { "id": "d", "text": "Le partage est en lecture seule" }
       ],
       "correct": ["b"],
-      "explanation": "Le $ masque le partage de la navigation, sans le protéger : le chemin \\\\SRV\\Compta$ reste accessible et le nom se devine. Ce n'est PAS une mesure de sécurité — seul NTFS sécurise. C'est du rangement visuel. (C$, D$, ADMIN$ sont les partages administratifs automatiques.)",
+      "explanation": "Le $ masque le partage de la navigation, sans le protéger : le chemin \\\\SRV\\Compta$ reste accessible et le nom se devine. Ce n'est PAS une mesure de sécurité, seul NTFS sécurise. C'est du rangement visuel. (C$, D$, ADMIN$ sont les partages administratifs automatiques.)",
       "skillIds": ["win.services"]
     },
     {
@@ -78,7 +78,7 @@
       "id": "smb-q6",
       "prompt": "Les permissions de partage s'appliquent aussi à un administrateur connecté localement sur la console du serveur.",
       "answer": false,
-      "explanation": "Faux : les permissions de partage ne s'appliquent QU'aux accès réseau. Quelqu'un connecté localement au serveur les ignore totalement — seul NTFS le contrôle. C'est une raison de plus de porter toute la sécurité sur NTFS, actif dans les deux cas.",
+      "explanation": "Faux : les permissions de partage ne s'appliquent QU'aux accès réseau. Quelqu'un connecté localement au serveur les ignore totalement, seul NTFS le contrôle. C'est une raison de plus de porter toute la sécurité sur NTFS, actif dans les deux cas.",
       "skillIds": ["win.services"]
     },
     {
@@ -93,7 +93,7 @@
       "type": "open",
       "id": "smb-q8",
       "prompt": "Un utilisateur se plaint : il ouvre les fichiers du partage \\\\SRV-FIC\\Projets mais ne peut enregistrer aucune modification. Côté NTFS, son groupe a bien « Modification ». Où chercher, et comment corriger durablement ?",
-      "modelAnswer": "Le blocage vient de l'autre porte : les permissions de PARTAGE. Comme NTFS accorde Modification mais que l'accès réseau est l'intersection des deux jeux, le partage est probablement resté en « Lecture » (créé via l'assistant rapide, qui met souvent Lecture par défaut). Le plus restrictif gagne : Lecture. Vérification : Propriétés du partage → onglet Partage → Autorisations, et l'onglet Sécurité pour NTFS, puis comparer. Correction durable : appliquer la stratégie « partage large, NTFS fin » — mettre le partage en Contrôle total (ou Modification) pour le groupe concerné, et laisser NTFS porter la finesse. Ainsi le partage ne bloquera plus jamais, et il n'y aura qu'un seul endroit (NTFS) à raisonner pour les droits.",
+      "modelAnswer": "Le blocage vient de l'autre porte : les permissions de PARTAGE. Comme NTFS accorde Modification mais que l'accès réseau est l'intersection des deux jeux, le partage est probablement resté en « Lecture » (créé via l'assistant rapide, qui met souvent Lecture par défaut). Le plus restrictif gagne : Lecture. Vérification : Propriétés du partage → onglet Partage → Autorisations, et l'onglet Sécurité pour NTFS, puis comparer. Correction durable : appliquer la stratégie « partage large, NTFS fin », mettre le partage en Contrôle total (ou Modification) pour le groupe concerné, et laisser NTFS porter la finesse. Ainsi le partage ne bloquera plus jamais, et il n'y aura qu'un seul endroit (NTFS) à raisonner pour les droits.",
       "explanation": "Les attendus : identifier les permissions de partage comme cause (l'intersection avec NTFS, le plus restrictif gagne), vérifier les deux onglets, et corriger durablement via la convention partage large / NTFS fin plutôt que par un rustine ponctuelle.",
       "skillIds": ["win.services"]
     }

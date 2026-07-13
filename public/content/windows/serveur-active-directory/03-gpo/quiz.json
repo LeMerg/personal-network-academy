@@ -1,6 +1,6 @@
 {
   "id": "win.srv.gpo.quiz",
-  "title": "Quiz — Les GPO",
+  "title": "Quiz, Les GPO",
   "xp": 40,
   "questions": [
     {
@@ -14,7 +14,7 @@
         { "id": "d", "text": "Site → Local → OU → Domaine" }
       ],
       "correct": ["b"],
-      "explanation": "LSDOU : Local, Site, Domaine, OU (de la plus haute à la plus profonde). Et la dernière appliquée écrase les précédentes en cas de conflit — donc la GPO liée à l'OU la plus proche de l'objet l'emporte.",
+      "explanation": "LSDOU : Local, Site, Domaine, OU (de la plus haute à la plus profonde). Et la dernière appliquée écrase les précédentes en cas de conflit, donc la GPO liée à l'OU la plus proche de l'objet l'emporte.",
       "skillIds": ["win.gpo"]
     },
     {
@@ -42,7 +42,7 @@
         { "id": "d", "text": "L'OU est automatiquement supprimée" }
       ],
       "correct": ["b"],
-      "explanation": "Enforced bat Bloquer l'héritage — c'est précisément sa raison d'être : imposer les règles non négociables (sécurité) même aux OU qui se sont isolées. Retenir ce couple est un incontournable de certification.",
+      "explanation": "Enforced bat Bloquer l'héritage, c'est précisément sa raison d'être : imposer les règles non négociables (sécurité) même aux OU qui se sont isolées. Retenir ce couple est un incontournable de certification.",
       "skillIds": ["win.gpo"]
     },
     {
@@ -100,14 +100,14 @@
       "id": "gpo-q8",
       "prompt": "Le filtrage de sécurité permet de restreindre l'application d'une GPO à certains groupes ou comptes.",
       "answer": true,
-      "explanation": "Vrai : plutôt que de créer une OU dédiée, on lie la GPO à un conteneur large et on filtre sur un groupe de sécurité. Utile pour cibler un sous-ensemble — et c'est aussi la première cause de « GPO refusée » dans gpresult, quand le filtrage est mal réglé.",
+      "explanation": "Vrai : plutôt que de créer une OU dédiée, on lie la GPO à un conteneur large et on filtre sur un groupe de sécurité. Utile pour cibler un sous-ensemble, et c'est aussi la première cause de « GPO refusée » dans gpresult, quand le filtrage est mal réglé.",
       "skillIds": ["win.gpo"]
     },
     {
       "type": "open",
       "id": "gpo-q9",
       "prompt": "Un utilisateur signale que le lecteur réseau P: n'apparaît plus chez lui, alors qu'il fonctionne pour ses collègues du même service. Décris ta démarche de diagnostic.",
-      "modelAnswer": "Je commence par lancer gpresult /r sur SON poste, connecté avec SON compte : c'est le seul moyen de voir ce qui s'applique réellement à ce couple utilisateur/machine. Je regarde d'abord si la GPO du lecteur réseau figure dans les GPO utilisateur appliquées. Si elle est absente, je consulte la section des GPO refusées et son motif : filtrage de sécurité (le compte n'est pas dans le groupe ciblé), GPO liée à une OU dont l'utilisateur ne fait pas partie (a-t-il été déplacé d'OU récemment ?), ou branche utilisateur désactivée. Je vérifie aussi son appartenance aux groupes du service, car les collègues fonctionnent : la différence est donc propre à ce compte. Enfin, gpupdate /force puis reconnexion pour valider la correction — le mappage de lecteur s'applique à l'ouverture de session.",
+      "modelAnswer": "Je commence par lancer gpresult /r sur SON poste, connecté avec SON compte : c'est le seul moyen de voir ce qui s'applique réellement à ce couple utilisateur/machine. Je regarde d'abord si la GPO du lecteur réseau figure dans les GPO utilisateur appliquées. Si elle est absente, je consulte la section des GPO refusées et son motif : filtrage de sécurité (le compte n'est pas dans le groupe ciblé), GPO liée à une OU dont l'utilisateur ne fait pas partie (a-t-il été déplacé d'OU récemment ?), ou branche utilisateur désactivée. Je vérifie aussi son appartenance aux groupes du service, car les collègues fonctionnent : la différence est donc propre à ce compte. Enfin, gpupdate /force puis reconnexion pour valider la correction, le mappage de lecteur s'applique à l'ouverture de session.",
       "explanation": "Les attendus : lancer gpresult sur le bon poste avec le bon compte, lire la section des GPO refusées et son motif, comparer avec les collègues pour isoler la différence (OU, groupe, filtrage), puis valider par gpupdate /force + reconnexion.",
       "skillIds": ["win.gpo"]
     }

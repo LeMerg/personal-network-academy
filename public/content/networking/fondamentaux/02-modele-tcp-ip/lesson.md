@@ -4,7 +4,7 @@ title: Le modèle TCP/IP
 order: 2
 xp: 60
 estimatedMinutes: 30
-summary: Le modèle qui fait réellement tourner Internet — ses 4 couches, la correspondance avec OSI, TCP vs UDP et les ports.
+summary: Le modèle qui fait réellement tourner Internet, ses 4 couches, la correspondance avec OSI, TCP vs UDP et les ports.
 skills:
   - id: net.tcpip
     weight: 1
@@ -15,7 +15,7 @@ prerequisites: [net.fond.osi]
 
 ## Introduction
 
-Le modèle OSI est la grille de lecture théorique ; **TCP/IP est la réalité**. C'est la pile de protocoles née dans les années 1970 des travaux de la DARPA, celle qui fait fonctionner Internet et la quasi-totalité des réseaux d'entreprise aujourd'hui. Pendant qu'OSI était méticuleusement standardisé dans les comités, TCP/IP était déjà déployé, fonctionnel et gratuit — et le pragmatisme a gagné.
+Le modèle OSI est la grille de lecture théorique ; **TCP/IP est la réalité**. C'est la pile de protocoles née dans les années 1970 des travaux de la DARPA, celle qui fait fonctionner Internet et la quasi-totalité des réseaux d'entreprise aujourd'hui. Pendant qu'OSI était méticuleusement standardisé dans les comités, TCP/IP était déjà déployé, fonctionnel et gratuit, et le pragmatisme a gagné.
 
 Comprendre TCP/IP, c'est comprendre comment ton trafic circule *vraiment* : pourquoi une visioconférence saccade mais ne se coupe pas, pourquoi un téléchargement arrive toujours intact, et ce que signifient ces fameux « ports » que les pare-feu passent leur temps à ouvrir et fermer.
 
@@ -69,18 +69,18 @@ sequenceDiagram
     participant S as Serveur
     C->>S: SYN (je veux ouvrir une connexion, mon numéro de départ est X)
     S->>C: SYN-ACK (d'accord, mon numéro est Y, j'ai bien reçu X)
-    C->>S: ACK (bien reçu Y — la connexion est ouverte)
+    C->>S: ACK (bien reçu Y, la connexion est ouverte)
 ```
 
 Ensuite, chaque octet envoyé est **numéroté** et **acquitté**. Si un accusé de réception n'arrive pas à temps, TCP retransmet. Il adapte aussi son débit à la capacité du récepteur (contrôle de flux) et du réseau (contrôle de congestion). C'est pour cela qu'un téléchargement ralentit mais n'est jamais corrompu.
 
-**Usages typiques** : web (HTTP/HTTPS), mail (SMTP, IMAP), transfert de fichiers, SSH — partout où chaque octet compte.
+**Usages typiques** : web (HTTP/HTTPS), mail (SMTP, IMAP), transfert de fichiers, SSH, partout où chaque octet compte.
 
 ### UDP : la vitesse avant tout
 
 UDP (*User Datagram Protocol*) fait le strict minimum : un port source, un port destination, une longueur, une somme de contrôle. Pas de connexion, pas d'accusé de réception, pas de retransmission, pas d'ordre garanti.
 
-Pourquoi vouloir « moins bien » ? Parce que dans certains usages, **une donnée en retard ne vaut plus rien**. En visioconférence, retransmettre une image d'il y a deux secondes est inutile — mieux vaut la sauter. UDP offre une latence minimale et laisse l'application gérer (ou ignorer) les pertes.
+Pourquoi vouloir « moins bien » ? Parce que dans certains usages, **une donnée en retard ne vaut plus rien**. En visioconférence, retransmettre une image d'il y a deux secondes est inutile, mieux vaut la sauter. UDP offre une latence minimale et laisse l'application gérer (ou ignorer) les pertes.
 
 **Usages typiques** : streaming, VoIP, visioconférence, jeux en ligne, DNS (requêtes courtes), DHCP.
 
@@ -101,7 +101,7 @@ Question réflexe pour choisir : « si un morceau se perd, faut-il le renvoyer ?
 | 443 | TCP | HTTPS (web chiffré) |
 | 3389 | TCP | RDP (bureau à distance Windows) |
 
-Ces numéros reviennent partout : règles de pare-feu, scans de ports, configuration de services. Les connaître te fait gagner un temps considérable au quotidien — et ils tombent à tous les entretiens d'embauche.
+Ces numéros reviennent partout : règles de pare-feu, scans de ports, configuration de services. Les connaître te fait gagner un temps considérable au quotidien, et ils tombent à tous les entretiens d'embauche.
 
 ## Exemples réels
 
@@ -109,7 +109,7 @@ Ces numéros reviennent partout : règles de pare-feu, scans de ports, configura
 
 Quand tu ouvres `https://exemple.fr`, il se passe en réalité trois échanges successifs :
 
-1. **DNS (UDP port 53)** : « quelle est l'adresse IP de exemple.fr ? » → réponse en quelques millisecondes, un aller-retour suffit — UDP est parfait.
+1. **DNS (UDP port 53)** : « quelle est l'adresse IP de exemple.fr ? » → réponse en quelques millisecondes, un aller-retour suffit, UDP est parfait.
 2. **TCP handshake (port 443)** : ouverture de la connexion fiable vers le serveur.
 3. **TLS puis HTTP** : chiffrement de la session, puis requête et réponse web sur la connexion TCP établie.
 
@@ -136,9 +136,9 @@ En dépannage, cette décomposition te dit exactement quoi tester : la résoluti
 ## Résumé
 
 :::resume
-- TCP/IP est le modèle **réellement implémenté** : 4 couches — Accès réseau, Internet, Transport, Application.
-- **TCP** : connecté, fiable, ordonné, avec retransmission — web, mail, fichiers.
-- **UDP** : sans connexion, minimal, rapide — streaming, VoIP, DNS, jeux.
+- TCP/IP est le modèle **réellement implémenté** : 4 couches, Accès réseau, Internet, Transport, Application.
+- **TCP** : connecté, fiable, ordonné, avec retransmission, web, mail, fichiers.
+- **UDP** : sans connexion, minimal, rapide, streaming, VoIP, DNS, jeux.
 - Le *three-way handshake* (SYN, SYN-ACK, ACK) ouvre toute connexion TCP.
 - Les **ports** identifient les applications : 22 SSH, 53 DNS, 80 HTTP, 443 HTTPS… à connaître par cœur.
 :::

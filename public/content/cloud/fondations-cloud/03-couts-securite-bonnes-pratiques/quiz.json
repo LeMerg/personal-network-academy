@@ -1,6 +1,6 @@
 {
   "id": "cloud.f.couts.quiz",
-  "title": "Quiz — Coûts, sécurité et bonnes pratiques",
+  "title": "Quiz, Coûts, sécurité et bonnes pratiques",
   "xp": 50,
   "questions": [
     {
@@ -14,7 +14,7 @@
         { "id": "d", "text": "Partager ses clés d'accès avec l'équipe" }
       ],
       "correct": ["a"],
-      "explanation": "L'alerte de budget est la ceinture de sécurité du cloud : un seuil à quelques euros et on reçoit un mail dès qu'on l'approche, au lieu de découvrir la facture en fin de mois. On l'attache AVANT de démarrer — jamais on ne déploie sans budget configuré.",
+      "explanation": "L'alerte de budget est la ceinture de sécurité du cloud : un seuil à quelques euros et on reçoit un mail dès qu'on l'approche, au lieu de découvrir la facture en fin de mois. On l'attache AVANT de démarrer, jamais on ne déploie sans budget configuré.",
       "skillIds": ["cloud.azure", "cloud.aws"]
     },
     {
@@ -28,7 +28,7 @@
         { "id": "d", "text": "Un cloud réservé aux étudiants" }
       ],
       "correct": ["b"],
-      "explanation": "Le free tier offre certaines ressources gratuitement dans des limites (petite VM, stockage plafonné, durée). Dépasser un quota, choisir une plus grosse taille ou oublier une ressource déclenche la facturation. La gratuité est conditionnelle, jamais automatique — et une carte bancaire est exigée à l'inscription.",
+      "explanation": "Le free tier offre certaines ressources gratuitement dans des limites (petite VM, stockage plafonné, durée). Dépasser un quota, choisir une plus grosse taille ou oublier une ressource déclenche la facturation. La gratuité est conditionnelle, jamais automatique, et une carte bancaire est exigée à l'inscription.",
       "skillIds": ["cloud.azure", "cloud.aws"]
     },
     {
@@ -56,7 +56,7 @@
         { "id": "d", "text": "Le fournisseur cloud rembourse toujours" }
       ],
       "correct": ["b"],
-      "explanation": "Des robots scannent GitHub en permanence : une clé exposée est trouvée et exploitée en minutes, typiquement pour lancer de grosses VM de minage — facture de milliers d'euros en une nuit. Les clés ne vivent JAMAIS dans le code (ton réflexe PowerShell/Bash), et on les révoque au moindre doute.",
+      "explanation": "Des robots scannent GitHub en permanence : une clé exposée est trouvée et exploitée en minutes, typiquement pour lancer de grosses VM de minage, facture de milliers d'euros en une nuit. Les clés ne vivent JAMAIS dans le code (ton réflexe PowerShell/Bash), et on les révoque au moindre doute.",
       "skillIds": ["cloud.aws", "sec.hardening"]
     },
     {
@@ -79,7 +79,7 @@
       "id": "clk-q6",
       "prompt": "Éteindre une VM cloud garantit qu'elle ne coûte plus rien du tout.",
       "answer": false,
-      "explanation": "Faux : éteindre arrête la facturation du calcul, mais le disque attaché (et une éventuelle IP publique réservée) peut continuer à facturer. Pour garantir zéro coût après un lab, il faut DÉTRUIRE les ressources — VM, disques, IP — et vérifier qu'il ne reste rien.",
+      "explanation": "Faux : éteindre arrête la facturation du calcul, mais le disque attaché (et une éventuelle IP publique réservée) peut continuer à facturer. Pour garantir zéro coût après un lab, il faut DÉTRUIRE les ressources, VM, disques, IP, et vérifier qu'il ne reste rien.",
       "skillIds": ["cloud.azure", "cloud.aws"]
     },
     {
@@ -94,7 +94,7 @@
       "type": "open",
       "id": "clk-q8",
       "prompt": "Un ami veut se lancer sur AWS ou Azure pour apprendre, mais a peur de recevoir une grosse facture. Donne-lui la marche à suivre pour apprendre sereinement, en 4-5 points concrets.",
-      "modelAnswer": "1) Avant tout, dès la création du compte : activer le MFA sur le compte principal et configurer une alerte de budget à un petit montant (par exemple 5 €) — c'est la ceinture de sécurité qui préviendra par mail au moindre dérapage. 2) Ne travailler qu'avec le free tier : choisir systématiquement la plus petite taille de VM éligible et rester dans les quotas gratuits ; la performance n'est pas le but en apprentissage. 3) Choisir une région proche (Europe de l'Ouest) et garder toutes ses ressources dans la même région pour éviter le trafic inter-régions. 4) Protéger ses accès : ne jamais mettre de clés dans le code ou sur GitHub, créer un utilisateur limité plutôt que d'utiliser le compte root au quotidien. 5) Discipline anti-facture : à la fin de chaque session, DÉTRUIRE toutes les ressources créées (VM, disques, IP publiques) — pas seulement les éteindre — et vérifier dans la console de facturation qu'il ne reste rien. En résumé : budget et MFA d'abord, free tier et petite taille, région proche, clés protégées, et « je crée, j'utilise, je détruis ».",
+      "modelAnswer": "1) Avant tout, dès la création du compte : activer le MFA sur le compte principal et configurer une alerte de budget à un petit montant (par exemple 5 €), c'est la ceinture de sécurité qui préviendra par mail au moindre dérapage. 2) Ne travailler qu'avec le free tier : choisir systématiquement la plus petite taille de VM éligible et rester dans les quotas gratuits ; la performance n'est pas le but en apprentissage. 3) Choisir une région proche (Europe de l'Ouest) et garder toutes ses ressources dans la même région pour éviter le trafic inter-régions. 4) Protéger ses accès : ne jamais mettre de clés dans le code ou sur GitHub, créer un utilisateur limité plutôt que d'utiliser le compte root au quotidien. 5) Discipline anti-facture : à la fin de chaque session, DÉTRUIRE toutes les ressources créées (VM, disques, IP publiques), pas seulement les éteindre, et vérifier dans la console de facturation qu'il ne reste rien. En résumé : budget et MFA d'abord, free tier et petite taille, région proche, clés protégées, et « je crée, j'utilise, je détruis ».",
       "explanation": "Les attendus : alerte de budget + MFA en premier, rester en free tier avec la plus petite taille, région proche/cohérente, protection des clés et compte limité, et la discipline de destruction des ressources après usage (pas seulement extinction). L'esprit « je crée, j'utilise, je détruis ».",
       "skillIds": ["cloud.azure", "cloud.aws"]
     }

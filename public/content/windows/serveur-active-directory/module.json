@@ -1,7 +1,7 @@
 {
   "id": "win.fondations",
   "title": "Windows Server & Active Directory",
-  "description": "Le système qui fait tourner les entreprises : rôles Windows Server, l'annuaire Active Directory, les GPO qui gouvernent le parc — et ton premier contrôleur de domaine monté de A à Z en machines virtuelles.",
+  "description": "Le système qui fait tourner les entreprises : rôles Windows Server, l'annuaire Active Directory, les GPO qui gouvernent le parc, et ton premier contrôleur de domaine monté de A à Z en machines virtuelles.",
   "order": 1,
   "prerequisites": ["net.services"]
 }
