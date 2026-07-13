@@ -1,0 +1,115 @@
+{
+  "id": "cloud.f.briques.quiz",
+  "title": "Quiz — Les briques d'une infrastructure cloud",
+  "xp": 50,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "clb-q1",
+      "prompt": "Une VM cloud (AWS EC2, Azure Virtual Machine) correspond à quel élément de tes labs ?",
+      "choices": [
+        { "id": "a", "text": "Ta VM VirtualBox, mais tournant dans un datacenter et facturée à l'heure" },
+        { "id": "b", "text": "Un conteneur Docker" },
+        { "id": "c", "text": "Un partage de fichiers SMB" },
+        { "id": "d", "text": "Une GPO Active Directory" }
+      ],
+      "correct": ["a"],
+      "explanation": "Une VM cloud, c'est exactement ta VM VirtualBox : on choisit une image (Ubuntu, Windows Server), une taille (vCPU/RAM), un disque, un réseau — et on s'y connecte en SSH ou RDP. La différence : elle se crée en minutes et se facture à l'heure d'allumage.",
+      "skillIds": ["cloud.aws", "cloud.azure"]
+    },
+    {
+      "type": "mcq",
+      "id": "clb-q2",
+      "prompt": "Un réseau virtuel cloud (VPC chez AWS, VNet chez Azure) correspond à quoi ?",
+      "choices": [
+        { "id": "a", "text": "Un disque dur virtuel" },
+        { "id": "b", "text": "Ton réseau privé isolé : plage CIDR, sous-réseaux, routage — comme ton module réseau" },
+        { "id": "c", "text": "Un compte utilisateur" },
+        { "id": "d", "text": "Une image Docker" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le VPC/VNet est ton réseau privé dans le cloud : on lui donne une plage CIDR (10.0.0.0/16), on le découpe en sous-réseaux public/privé (ton VLSM), on route et on filtre. Tout ton domaine Réseaux se transpose directement — les mêmes idées, une nouvelle console.",
+      "skillIds": ["cloud.network"]
+    },
+    {
+      "type": "mcq",
+      "id": "clb-q3",
+      "prompt": "Un groupe de sécurité (Security Group / NSG) joue le rôle de quel élément que tu connais ?",
+      "choices": [
+        { "id": "a", "text": "D'un serveur DNS" },
+        { "id": "b", "text": "D'un pare-feu / d'ACL : des règles autorisant certains ports depuis certaines sources" },
+        { "id": "c", "text": "D'un disque de sauvegarde" },
+        { "id": "d", "text": "D'un contrôleur de domaine" }
+      ],
+      "correct": ["b"],
+      "explanation": "Les groupes de sécurité filtrent le trafic avec des règles « autoriser TCP 443 depuis Internet », « autoriser TCP 22 depuis mon IP » : ce sont tes ACL et ton pare-feu stateful, en console web. Ta matrice de flux du module sécurité s'applique telle quelle.",
+      "skillIds": ["cloud.network"]
+    },
+    {
+      "type": "mcq",
+      "id": "clb-q4",
+      "prompt": "Pour héberger des sauvegardes, des images et un site statique à moindre coût, quel type de stockage utilise-t-on ?",
+      "choices": [
+        { "id": "a", "text": "Stockage bloc (EBS / Managed Disks)" },
+        { "id": "b", "text": "Stockage objet (S3 / Blob)" },
+        { "id": "c", "text": "Stockage fichier (EFS / Azure Files)" },
+        { "id": "d", "text": "La mémoire vive de la VM" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le stockage objet (S3, Blob) range des fichiers dans des buckets/conteneurs accessibles par URL : idéal pour sauvegardes, images, gros volumes et sites statiques, infiniment extensible et peu coûteux. Le bloc sert de disque à une VM, le fichier est un partage réseau.",
+      "skillIds": ["cloud.aws", "cloud.azure"]
+    },
+    {
+      "type": "mcq",
+      "id": "clb-q5",
+      "prompt": "IAM (AWS) ou Entra ID + rôles (Azure) correspond à quel élément de ton parcours ?",
+      "choices": [
+        { "id": "a", "text": "Active Directory : utilisateurs, groupes, rôles, et moindre privilège" },
+        { "id": "b", "text": "Le pare-feu réseau" },
+        { "id": "c", "text": "Le stockage objet" },
+        { "id": "d", "text": "L'hyperviseur" }
+      ],
+      "correct": ["a"],
+      "explanation": "IAM / Entra ID gère qui peut faire quoi sur les ressources cloud : utilisateurs, groupes, rôles, politiques — l'esprit d'AD et d'AGDLP, avec le principe du moindre privilège. Détail clé : MFA sur le compte root et utilisateurs limités pour le quotidien, comme le « jamais de root permanent » de Linux.",
+      "skillIds": ["cloud.aws", "cloud.azure"]
+    },
+    {
+      "type": "mcq",
+      "id": "clb-q6",
+      "prompt": "Dans une architecture web cloud, où place-t-on la base de données ?",
+      "choices": [
+        { "id": "a", "text": "Dans le sous-réseau public, avec une IP publique" },
+        { "id": "b", "text": "Dans le sous-réseau privé, joignable uniquement depuis le serveur web" },
+        { "id": "c", "text": "Directement sur Internet pour un accès facile" },
+        { "id": "d", "text": "Dans le même bucket S3 que le site" }
+      ],
+      "correct": ["b"],
+      "explanation": "Comme dans ta DMZ : seul le serveur web est exposé (sous-réseau public, port 443) ; la base vit dans le sous-réseau privé, injoignable depuis Internet, accessible seulement depuis le web via un groupe de sécurité. Une base exposée à Internet est une invitation au désastre.",
+      "skillIds": ["cloud.network"]
+    },
+    {
+      "type": "truefalse",
+      "id": "clb-q7",
+      "prompt": "Le stockage objet (S3/Blob) peut servir de disque système pour une machine virtuelle.",
+      "answer": false,
+      "explanation": "Faux : le disque d'une VM, c'est du stockage BLOC (EBS / Managed Disks). Le stockage objet (S3/Blob) est fait pour des fichiers accessibles par URL (sauvegardes, images, sites statiques), pas pour servir de disque système. Chaque type de stockage a son usage.",
+      "skillIds": ["cloud.aws", "cloud.azure"]
+    },
+    {
+      "type": "truefalse",
+      "id": "clb-q8",
+      "prompt": "Les concepts d'infrastructure sont globalement identiques entre AWS et Azure ; seuls les noms des services changent.",
+      "answer": true,
+      "explanation": "Vrai : une VM reste une VM (EC2 / Azure VM), un réseau virtuel reste un réseau virtuel (VPC / VNet), un stockage objet reste un stockage objet (S3 / Blob). Apprends les concepts une fois, tu les transposes chez n'importe quel fournisseur — seul le vocabulaire et la console diffèrent.",
+      "skillIds": ["cloud.aws", "cloud.azure"]
+    },
+    {
+      "type": "open",
+      "id": "clb-q9",
+      "prompt": "On te demande de concevoir l'architecture cloud d'un site web avec base de données. Décris les briques que tu mets en place et fais le lien avec ce que tu as appris dans tes modules précédents.",
+      "modelAnswer": "Je crée d'abord un réseau virtuel (VPC/VNet) avec une plage CIDR, par exemple 10.0.0.0/16 — c'est mon subnetting appliqué au cloud. Je le découpe en deux sous-réseaux : un public 10.0.1.0/24 pour le serveur web, un privé 10.0.2.0/24 pour la base de données (mon VLSM et l'esprit de la DMZ du module sécurité). Le serveur web est une VM cloud (EC2 / Azure VM), dans le sous-réseau public, avec une IP publique ; je m'y connecte en SSH comme sur ma VM Ubuntu. La base est dans le sous-réseau privé, sans IP publique, injoignable depuis Internet. Je pose des groupes de sécurité (mes ACL/pare-feu) : autoriser 443 depuis Internet et 22 depuis ma seule IP vers le web, et autoriser le port de la base uniquement depuis le sous-réseau web vers la base — ma matrice de flux. Une passerelle Internet et des tables de routage connectent le public au monde (mon module routage). Pour les accès, j'utilise IAM/Entra ID avec le moindre privilège et le MFA sur le compte root (mon AD et le durcissement). Les sauvegardes iraient dans du stockage objet (S3/Blob). En somme : c'est exactement l'architecture Delacroix, déployée à la demande.",
+      "explanation": "Les attendus : VPC/VNet avec CIDR (subnetting), sous-réseaux public/privé (VLSM + DMZ), VM web publique + base privée, groupes de sécurité (ACL/matrice de flux), passerelle/routage, IAM avec moindre privilège et MFA — le tout en reliant explicitement chaque brique à un module déjà étudié.",
+      "skillIds": ["cloud.network", "cloud.aws", "cloud.azure"]
+    }
+  ]
+}

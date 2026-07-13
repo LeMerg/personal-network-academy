@@ -1,0 +1,7 @@
+{
+  "id": "cloud.fondations",
+  "title": "Cloud : Azure & AWS",
+  "description": "Le cloud n'est pas magique : c'est l'infrastructure que tu connais déjà (VM, réseau, stockage, identités), louée à la demande chez quelqu'un d'autre. Modèles de service, briques Azure/AWS, maîtrise des coûts — et le lab où tu déploies un vrai serveur dans le cloud sans exploser ta facture.",
+  "order": 1,
+  "prerequisites": ["virt.fondations"]
+}

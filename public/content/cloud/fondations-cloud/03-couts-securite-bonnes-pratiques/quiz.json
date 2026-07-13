@@ -1,0 +1,102 @@
+{
+  "id": "cloud.f.couts.quiz",
+  "title": "Quiz — Coûts, sécurité et bonnes pratiques",
+  "xp": 50,
+  "questions": [
+    {
+      "type": "mcq",
+      "id": "clk-q1",
+      "prompt": "Quel est le tout premier réflexe à avoir AVANT de créer la moindre ressource cloud ?",
+      "choices": [
+        { "id": "a", "text": "Configurer une alerte de budget" },
+        { "id": "b", "text": "Choisir la plus grosse VM disponible" },
+        { "id": "c", "text": "Désactiver le pare-feu" },
+        { "id": "d", "text": "Partager ses clés d'accès avec l'équipe" }
+      ],
+      "correct": ["a"],
+      "explanation": "L'alerte de budget est la ceinture de sécurité du cloud : un seuil à quelques euros et on reçoit un mail dès qu'on l'approche, au lieu de découvrir la facture en fin de mois. On l'attache AVANT de démarrer — jamais on ne déploie sans budget configuré.",
+      "skillIds": ["cloud.azure", "cloud.aws"]
+    },
+    {
+      "type": "mcq",
+      "id": "clk-q2",
+      "prompt": "Que signifie « free tier » exactement ?",
+      "choices": [
+        { "id": "a", "text": "Tout est gratuit, impossible d'être facturé" },
+        { "id": "b", "text": "Une offre gratuite CONDITIONNELLE : certaines ressources dans des limites précises (taille, quotas, durée)" },
+        { "id": "c", "text": "Un compte sans carte bancaire" },
+        { "id": "d", "text": "Un cloud réservé aux étudiants" }
+      ],
+      "correct": ["b"],
+      "explanation": "Le free tier offre certaines ressources gratuitement dans des limites (petite VM, stockage plafonné, durée). Dépasser un quota, choisir une plus grosse taille ou oublier une ressource déclenche la facturation. La gratuité est conditionnelle, jamais automatique — et une carte bancaire est exigée à l'inscription.",
+      "skillIds": ["cloud.azure", "cloud.aws"]
+    },
+    {
+      "type": "mcq",
+      "id": "clk-q3",
+      "prompt": "Pourquoi le choix de la région est-il important pour des données personnelles de clients européens ?",
+      "choices": [
+        { "id": "a", "text": "Uniquement pour la couleur de la console" },
+        { "id": "b", "text": "Pour la latence, le prix, et surtout la conformité (le RGPD impose souvent de garder les données dans l'UE)" },
+        { "id": "c", "text": "Cela n'a aucune importance" },
+        { "id": "d", "text": "Parce que seules les régions US fonctionnent" }
+      ],
+      "correct": ["b"],
+      "explanation": "La région détermine la latence (proximité des utilisateurs), le prix (il varie), et la souveraineté : le RGPD impose souvent de stocker les données personnelles dans l'UE. Réflexe : région proche et cohérente (garder les ressources liées dans la même région pour éviter le trafic inter-régions).",
+      "skillIds": ["cloud.network"]
+    },
+    {
+      "type": "mcq",
+      "id": "clk-q4",
+      "prompt": "Une clé d'accès (API) est publiée par erreur sur un dépôt GitHub public. Que se passe-t-il typiquement ?",
+      "choices": [
+        { "id": "a", "text": "Rien, personne ne la remarquera" },
+        { "id": "b", "text": "Des robots la détectent en minutes et l'exploitent, souvent pour miner de la crypto à tes frais" },
+        { "id": "c", "text": "GitHub la chiffre automatiquement" },
+        { "id": "d", "text": "Le fournisseur cloud rembourse toujours" }
+      ],
+      "correct": ["b"],
+      "explanation": "Des robots scannent GitHub en permanence : une clé exposée est trouvée et exploitée en minutes, typiquement pour lancer de grosses VM de minage — facture de milliers d'euros en une nuit. Les clés ne vivent JAMAIS dans le code (ton réflexe PowerShell/Bash), et on les révoque au moindre doute.",
+      "skillIds": ["cloud.aws", "sec.hardening"]
+    },
+    {
+      "type": "mcq",
+      "id": "clk-q5",
+      "prompt": "Quels sont de bons réflexes de sécurité cloud ? (plusieurs réponses)",
+      "choices": [
+        { "id": "a", "text": "Activer le MFA sur le compte principal (root/administrateur)" },
+        { "id": "b", "text": "Créer des utilisateurs/rôles à privilèges limités pour le quotidien" },
+        { "id": "c", "text": "Ne jamais mettre de clés d'accès dans le code" },
+        { "id": "d", "text": "Appliquer le moindre privilège dans IAM" },
+        { "id": "e", "text": "Utiliser le compte root pour toutes les tâches" }
+      ],
+      "correct": ["a", "b", "c", "d"],
+      "explanation": "MFA sur le compte tout-puissant, utilisateurs limités pour le travail, clés hors du code, moindre privilège : ce sont tes réflexes de Linux (jamais de root permanent), d'AD (AGDLP) et d'automatisation, transposés au cloud. Tout faire en root (réponse e) est exactement l'anti-pratique.",
+      "skillIds": ["cloud.aws", "cloud.azure", "sec.hardening"]
+    },
+    {
+      "type": "truefalse",
+      "id": "clk-q6",
+      "prompt": "Éteindre une VM cloud garantit qu'elle ne coûte plus rien du tout.",
+      "answer": false,
+      "explanation": "Faux : éteindre arrête la facturation du calcul, mais le disque attaché (et une éventuelle IP publique réservée) peut continuer à facturer. Pour garantir zéro coût après un lab, il faut DÉTRUIRE les ressources — VM, disques, IP — et vérifier qu'il ne reste rien.",
+      "skillIds": ["cloud.azure", "cloud.aws"]
+    },
+    {
+      "type": "truefalse",
+      "id": "clk-q7",
+      "prompt": "Pour apprendre, mieux vaut choisir la plus petite taille de VM disponible.",
+      "answer": true,
+      "explanation": "Vrai : le free tier ne couvre que les petites tailles, et la performance n'est pas l'objectif d'un lab d'apprentissage. Une petite VM suffit amplement à installer nginx et à comprendre les concepts. Choisir plus gros « pour aller vite » sort de la gratuité et facture immédiatement.",
+      "skillIds": ["cloud.azure", "cloud.aws"]
+    },
+    {
+      "type": "open",
+      "id": "clk-q8",
+      "prompt": "Un ami veut se lancer sur AWS ou Azure pour apprendre, mais a peur de recevoir une grosse facture. Donne-lui la marche à suivre pour apprendre sereinement, en 4-5 points concrets.",
+      "modelAnswer": "1) Avant tout, dès la création du compte : activer le MFA sur le compte principal et configurer une alerte de budget à un petit montant (par exemple 5 €) — c'est la ceinture de sécurité qui préviendra par mail au moindre dérapage. 2) Ne travailler qu'avec le free tier : choisir systématiquement la plus petite taille de VM éligible et rester dans les quotas gratuits ; la performance n'est pas le but en apprentissage. 3) Choisir une région proche (Europe de l'Ouest) et garder toutes ses ressources dans la même région pour éviter le trafic inter-régions. 4) Protéger ses accès : ne jamais mettre de clés dans le code ou sur GitHub, créer un utilisateur limité plutôt que d'utiliser le compte root au quotidien. 5) Discipline anti-facture : à la fin de chaque session, DÉTRUIRE toutes les ressources créées (VM, disques, IP publiques) — pas seulement les éteindre — et vérifier dans la console de facturation qu'il ne reste rien. En résumé : budget et MFA d'abord, free tier et petite taille, région proche, clés protégées, et « je crée, j'utilise, je détruis ».",
+      "explanation": "Les attendus : alerte de budget + MFA en premier, rester en free tier avec la plus petite taille, région proche/cohérente, protection des clés et compte limité, et la discipline de destruction des ressources après usage (pas seulement extinction). L'esprit « je crée, j'utilise, je détruis ».",
+      "skillIds": ["cloud.azure", "cloud.aws"]
+    }
+  ]
+}
