@@ -1,39 +1,43 @@
 # Personal Network Academy
 
-Ma plateforme d'apprentissage perso pour l'IT : réseaux, systèmes, cloud et sécurité.
-Un mélange entre un cours en ligne et un RPG : on gagne de l'XP, des niveaux et des badges en avançant.
+My personal learning platform for IT: networking, systems, cloud and security.
+Half online course, half RPG: you earn XP, levels and badges as you progress.
 
-Elle tourne entièrement en local, en application de bureau Windows.
+It runs fully offline as a Windows desktop app. The course content is in French.
 
-## Contenu
+![Dashboard](screenshots/dashboard.png)
+![Learning path](screenshots/path.png)
+![Lesson](screenshots/lesson.png)
 
-- Fondamentaux réseau (OSI, TCP/IP)
-- Adressage IPv4, subnetting et VLSM
-- Commutation et VLAN
-- Routage statique et OSPF
-- DHCP et DNS
-- ACL et pare-feu
-- Windows Server et Active Directory
-- Partages de fichiers et permissions NTFS
+## Content
+
+- Networking fundamentals (OSI, TCP/IP)
+- IPv4 addressing, subnetting and VLSM
+- Switching and VLANs
+- Static routing and OSPF
+- DHCP and DNS
+- ACLs and firewalls
+- Windows Server and Active Directory
+- File shares and NTFS permissions
 - PowerShell
-- Linux et Bash
-- Virtualisation et Docker
-- Cloud (Azure et AWS)
+- Linux and Bash
+- Virtualization and Docker
+- Cloud (Azure and AWS)
 
-Chaque module a ses leçons, un quiz corrigé et un lab pratique (Packet Tracer, VirtualBox ou cloud), le tout autour d'un fil rouge : le réseau d'une entreprise fictive.
+Each module has lessons, a graded quiz and a hands-on lab (Packet Tracer, VirtualBox or cloud), all built around the same storyline: the network of a fictional company.
 
-## Fonctionnalités
+## Features
 
-- Progression, XP, niveaux et badges
-- Révision espacée des questions ratées
-- Schémas intégrés aux leçons
-- Statistiques de progression
-- Sauvegarde et import de la progression
+- Progress tracking, XP, levels and badges
+- Spaced repetition for missed questions
+- Diagrams built into the lessons
+- Progress statistics
+- Progress backup and import
 
-## Stack
+## Tech stack
 
 React, TypeScript, Vite, Tailwind CSS, Dexie (IndexedDB), Recharts, Electron.
 
 ---
 
-© 2026 LeMerg. Tous droits réservés. Code et contenu pédagogique consultables uniquement, voir [LICENSE](LICENSE).
+© 2026 LeMerg. All rights reserved. Code and course content available for viewing only, see [LICENSE](LICENSE).
